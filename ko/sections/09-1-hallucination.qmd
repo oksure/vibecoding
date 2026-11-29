@@ -89,7 +89,7 @@ def revised(v):
 
 삼각형에서는 네 번째 꼭짓점에 접근하면서 IndexError가 발생한다. 이는 존재하지 않는 목록 또는 문자열의 위치에 접근할 때 발생하는 오류다. 오각형에서는 오류 메시지 없이 네 개의 묶음만 반환하며, 마지막 두 꼭짓점에 대한 처리가 기대 결과와 다르다. 반면 사각형에서는 요청에 포함된 예시와 동일한 결과를 반환한다.
 
-![사각형 ABCD는 생성 출력과 기대 출력이 모두 DAB, ABC, BCD, CDA이다. 오각형 ABCDE는 생성 출력 EAB, ABC, BCD, CDA가 기대 출력 EAB, ABC, BCD, CDE, DEA와 다르다.](images/polygon_prompt_bias.png)
+![사각형 ABCD는 생성 출력과 기대 출력이 모두 DAB, ABC, BCD, CDA이다. 오각형 ABCDE는 생성 출력 EAB, ABC, BCD, CDA가 기대 출력 EAB, ABC, BCD, CDE, DEA와 다르다.](images/09-1-polygon_prompt_bias.png)
 
 그림. 사각형 예시에 의존한 생성 코드의 출력 비교. 사각형에서는 기대 출력과 일치하지만, 오각형에서는 CDE 대신 CDA를 반환하고 DEA를 누락한다. Tambon 등의 연구(Listing 5)를 바탕으로 재구성한 최소 예제의 실행 결과를 도식화하였다.
 
