@@ -200,7 +200,7 @@ bytearray(),  nl=True   → TypeError
 
 [^c102-types]: [Python Software Foundation, Built-in Types: Truth Value Testing and Boolean Operations](https://docs.python.org/3.14/library/stdtypes.html#truth-value-testing) (Python 3.14 문서; 확인: 2026-11-27).
 
-[^c102-idle]: [Python Software Foundation, IDLE: Python editor and shell](https://docs.python.org/3.12/library/idle.html#debug-menu-shell-window-only) (Python 3.12 문서, Debug menu; 확인: 2026-11-27). 그림은 2026-11-25에 Windows 11, Python 및 IDLE 3.12.10에서 본문의 기준 커밋과 재현 코드를 실행해 직접 촬영했다. 297행을 한 줄 실행한 직후의 화면이다. 촬영 조건은 11월 27일 명령행 실습의 조건과 다르다. [김선진, 디버거 화면 촬영 조건](../examples/10-2-click-3487/SCREENSHOTS.md).
+[^c102-idle]: [Python Software Foundation, IDLE: Python editor and shell](https://docs.python.org/3.12/library/idle.html#debug-menu-shell-window-only) (Python 3.12 문서, Debug menu; 확인: 2026-11-27). 그림은 2026-11-25에 Windows 11, Python 및 IDLE 3.12.10에서 본문의 기준 커밋과 재현 코드를 실행해 직접 촬영했다. 297행을 한 줄 실행한 직후의 화면이다. 촬영 조건은 11월 27일 명령행 실습의 조건과 다르다. [김선진, 디버거 화면 촬영 조건](https://github.com/hanliger/vibecoding/blob/e3f5593260dd24dc8442a679b2ad61cb0f3e44db/ko/examples/10-2-click-3487/SCREENSHOTS.md).
 
 [^c102-pdb]: [Python Software Foundation, pdb: The Python Debugger](https://docs.python.org/3.14/library/pdb.html#debugger-commands) (Python 3.14 문서, Debugger commands; 확인: 2026-11-27). 중단점 설정, `where`, `next`, `step`, `p` 명령 참조.
 
@@ -212,12 +212,12 @@ bytearray(),  nl=True   → TypeError
 
 [^c102-swe-comparison]: [John Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/html/2405.15793v3) (4절 및 Table 1; 확인: 2026-11-27). 논문이 명시한 GPT-4 Turbo 식별자는 `gpt-4-1106-preview`다. 비용은 4절의 정의에 따라 성공적으로 해결한 과제들에서의 평균 API 추론 비용이며, 전체 300개 과제의 총비용을 해결 건수로 나눈 값이나 현재 API 요금이 아니다. Shell-only의 시연 예시 없는 설정은 표에서 제외했다.
 
-[^c102-run]: 김선진, 10.2절 Click #3487 재현 실습, 2026-11-27(한국 시각). 실행 기록의 모델 표기는 `gpt-6-astra`, 도구는 Codex 데스크톱이다. 세부 모델 스냅숏과 앱 빌드는 확인하지 못했다. Windows 11 빌드 26200, CPython 3.14.5, pytest 9.2.0, Click 소스 버전 8.4.1.dev0을 사용했다. 별도 체크아웃의 `src`를 `PYTHONPATH`로 지정했고 실제 import 경로를 확인했다. 기존 가상환경의 Python을 사용했으며 새로 editable 설치를 한 실행은 아니다. 코드와 검사 파일, 실행 명령 및 출력은 [김선진, 2026-11-27 실행 자료](../examples/10-2-click-3487/run-20261127/README.md)에 있다. 18개 출력 검사와 기존 유틸리티 검사는 패치 전후 각 1회 실행했다. 요청문별 효과나 사람만 작업한 경우와의 시간 차이는 측정하지 않았다.
+[^c102-run]: 김선진, 10.2절 Click #3487 재현 실습, 2026-11-27(한국 시각). 실행 기록의 모델 표기는 `gpt-6-astra`, 도구는 Codex 데스크톱이다. 세부 모델 스냅숏과 앱 빌드는 확인하지 못했다. Windows 11 빌드 26200, CPython 3.14.5, pytest 9.2.0, Click 소스 버전 8.4.1.dev0을 사용했다. 별도 체크아웃의 `src`를 `PYTHONPATH`로 지정했고 실제 import 경로를 확인했다. 기존 가상환경의 Python을 사용했으며 새로 editable 설치를 한 실행은 아니다. 코드와 검사 파일, 실행 명령 및 출력은 [김선진, 2026-11-27 실행 자료](https://github.com/hanliger/vibecoding/blob/e3f5593260dd24dc8442a679b2ad61cb0f3e44db/ko/examples/10-2-click-3487/run-20261127/README.md)에 있다. 18개 출력 검사와 기존 유틸리티 검사는 패치 전후 각 1회 실행했다. 요청문별 효과나 사람만 작업한 경우와의 시간 차이는 측정하지 않았다.
 
-[^c102-repro]: [김선진, 2026-11-27 실행 자료](../examples/10-2-click-3487/run-20261127/README.md)의 `logs/environment.txt`, `logs/before-repro.txt`, `logs/reproduce-metadata.json`. 본문의 traceback은 절대 경로를 축약한 발췌다.
+[^c102-repro]: [김선진, 2026-11-27 실행 자료](https://github.com/hanliger/vibecoding/blob/e3f5593260dd24dc8442a679b2ad61cb0f3e44db/ko/examples/10-2-click-3487/run-20261127/README.md)의 `logs/environment.txt`, `logs/before-repro.txt`, `logs/reproduce-metadata.json`. 본문의 traceback은 절대 경로를 축약한 발췌다.
 
-[^c102-observe]: [김선진, 2026-11-27 실행 자료](../examples/10-2-click-3487/run-20261127/README.md)의 `logs/before-matrix.txt`, `logs/pdb-observation.txt`, `logs/observe-metadata.json`. 비교 결과는 원래 JSON 출력을 읽기 쉽게 정리했고, 디버거 출력에는 실행 전후라는 설명을 붙였다. 인용한 값은 원 기록과 같다.
+[^c102-observe]: [김선진, 2026-11-27 실행 자료](https://github.com/hanliger/vibecoding/blob/e3f5593260dd24dc8442a679b2ad61cb0f3e44db/ko/examples/10-2-click-3487/run-20261127/README.md)의 `logs/before-matrix.txt`, `logs/pdb-observation.txt`, `logs/observe-metadata.json`. 비교 결과는 원래 JSON 출력을 읽기 쉽게 정리했고, 디버거 출력에는 실행 전후라는 설명을 붙였다. 인용한 값은 원 기록과 같다.
 
 [^c102-fix]: [Pallets, Handle empty bytes in echo, PR #3493](https://github.com/pallets/click/pull/3493/files) (병합: 2026-05-21; 확인: 2026-11-27). 이 절은 이슈 #3487의 한 줄 수정 제안을 재현했으며 공식 병합 패치를 적용한 결과로 표시하지 않는다.
 
-[^c102-verify]: [김선진, 2026-11-27 실행 자료](../examples/10-2-click-3487/run-20261127/README.md)의 `logs/final-diff.txt`, `logs/after-repro.txt`, `logs/before-tests.txt`, `logs/after-tests.txt`, `logs/before-existing.txt`, `logs/after-existing.txt`. 검사 파일 해시는 `logs/reproduce-metadata.json`과 `logs/verify-metadata.json`에서 확인했다. 10.1절의 12개 검사를 다시 실행한 수치나 10.3절의 별도 에이전트 실행 결과를 이 표에 합산하지 않았다.
+[^c102-verify]: [김선진, 2026-11-27 실행 자료](https://github.com/hanliger/vibecoding/blob/e3f5593260dd24dc8442a679b2ad61cb0f3e44db/ko/examples/10-2-click-3487/run-20261127/README.md)의 `logs/final-diff.txt`, `logs/after-repro.txt`, `logs/before-tests.txt`, `logs/after-tests.txt`, `logs/before-existing.txt`, `logs/after-existing.txt`. 검사 파일 해시는 `logs/reproduce-metadata.json`과 `logs/verify-metadata.json`에서 확인했다. 10.1절의 12개 검사를 다시 실행한 수치나 10.3절의 별도 에이전트 실행 결과를 이 표에 합산하지 않았다.
