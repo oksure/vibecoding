@@ -18,7 +18,7 @@ book:
     tools:
       - icon: file-pdf
         text: "PDF 내려받기"
-        href: "/vibecoding/pdf/the-state-of-vibe-coding-ko.pdf"
+        href: "https://oksure.github.io/vibecoding/pdf/the-state-of-vibe-coding-ko.pdf"
   page-footer:
     left: "CC BY-SA 4.0 · 서울대학교 데이터사이언스 특강 〈바이브 코딩〉"
     right: "[GitHub](https://github.com/oksure/vibecoding)"

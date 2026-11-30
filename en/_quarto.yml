@@ -18,10 +18,10 @@ book:
     tools:
       - icon: globe
         text: "한국어판 (원문)"
-        href: "/vibecoding/"
+        href: "https://oksure.github.io/vibecoding/"
       - icon: file-pdf
         text: "Download PDF"
-        href: "/vibecoding/pdf/the-state-of-vibe-coding-en.pdf"
+        href: "https://oksure.github.io/vibecoding/pdf/the-state-of-vibe-coding-en.pdf"
   page-footer:
     left: "CC BY-SA 4.0 · SNU Special Topics in Data Science: Vibe Coding"
     right: "[GitHub](https://github.com/oksure/vibecoding)"
