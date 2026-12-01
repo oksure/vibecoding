@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="f1t f1d" viewbox="0 0 820 300">
+<title id="f1t">변경 하나가 운영에 닿기까지의 경로</title>
+<desc id="f1d">작업 브랜치에서 만든 커밋이 PR, 자동 검사, 사람 승인을 거쳐 main에 들어가고 배포 게이트를 지나 운영에 닿는다. PR부터 배포 게이트까지가 차단 구간이고, 운영에서 main으로 되돌아오는 경로가 복구다.</desc>
+<!-- 구간 라벨 -->
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" x="14" y="26">기록</text>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="14" y="44">되돌릴 단위로 남긴다</text>
+<text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" x="192" y="26">차단</text>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="192" y="44">조건을 통과해야 지나간다</text>
+<text fill="#1F4E79" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" x="640" y="276">복구</text>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="690" y="276">코드, 배포, 데이터를 나눠 되돌린다</text>
+<!-- 차단 구간 괄호 -->
+<path d="M186 58 L186 50 L612 50 L612 58" fill="none" stroke="#A8332B" stroke-width="1.5"></path>
+<!-- 작업 브랜치 -->
+<rect fill="none" height="104" rx="3" stroke="#C2C1B9" stroke-width="1.2" width="140" x="14" y="60"></rect>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" font-weight="600" x="26" y="80">작업 브랜치</text>
+<rect fill="#F2F1ED" height="28" rx="2" stroke="#C2C1B9" stroke-width="1" width="116" x="26" y="90"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="11" text-anchor="middle" x="84" y="108">commit 1</text>
+<rect fill="#F2F1ED" height="28" rx="2" stroke="#C2C1B9" stroke-width="1" width="116" x="26" y="124"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="11" text-anchor="middle" x="84" y="142">commit 2</text>
+<path d="M158 112 L186 112" marker-end="url(#a1)" stroke="#4D545C" stroke-width="1.6"></path>
+<!-- PR -->
+<rect fill="none" height="40" rx="3" stroke="#1C1F23" stroke-width="1.4" width="86" x="192" y="92"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="600" text-anchor="middle" x="235" y="117">PR</text>
+<path d="M282 112 L306 112" marker-end="url(#a1)" stroke="#4D545C" stroke-width="1.6"></path>
+<!-- 자동 검사 -->
+<rect fill="#FBECEA" height="52" rx="3" stroke="#A8332B" stroke-width="1.3" width="124" x="312" y="86"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="374" y="106">자동 검사</text>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="10.5" text-anchor="middle" x="374" y="124">테스트, 린트, 스캔</text>
+<path d="M440 112 L464 112" marker-end="url(#a1)" stroke="#4D545C" stroke-width="1.6"></path>
+<!-- 사람 승인 -->
+<rect fill="#FBECEA" height="52" rx="3" stroke="#A8332B" stroke-width="1.3" width="106" x="470" y="86"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="523" y="106">사람 승인</text>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="10.5" text-anchor="middle" x="523" y="124">§12.2</text>
+<path d="M580 112 L604 112" marker-end="url(#a1)" stroke="#4D545C" stroke-width="1.6"></path>
+<!-- main -->
+<rect fill="none" height="40" rx="3" stroke="#1C1F23" stroke-width="1.6" width="76" x="610" y="92"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="13" font-weight="500" text-anchor="middle" x="648" y="117">main</text>
+<path d="M690 112 L714 112" marker-end="url(#a1)" stroke="#4D545C" stroke-width="1.6"></path>
+<!-- 운영 -->
+<rect fill="#F2F1ED" height="40" rx="3" stroke="#C2C1B9" stroke-width="1.2" width="86" x="720" y="92"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle" x="763" y="117">운영</text>
+<!-- 배포 게이트 라벨 -->
+<text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="10.5" text-anchor="middle" x="702" y="80">배포 게이트</text>
+<path d="M702 86 L702 100" stroke="#A8332B" stroke-dasharray="3 2" stroke-width="1.2"></path>
+<!-- 막힘 경로 -->
+<path d="M374 142 L374 182 L235 182 L235 138" fill="none" marker-end="url(#a2)" stroke="#A8332B" stroke-dasharray="5 3" stroke-width="1.4"></path>
+<text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="10.5" text-anchor="middle" x="304" y="200">실패하면 병합 버튼이 잠긴다</text>
+<!-- 복구 경로 -->
+<path d="M763 138 L763 240 L648 240 L648 138" fill="none" marker-end="url(#a3)" stroke="#1F4E79" stroke-width="1.4"></path>
+<defs>
+<marker id="a1" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7 z" fill="#4D545C"></path>
+</marker>
+<marker id="a2" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7 z" fill="#A8332B"></path>
+</marker>
+<marker id="a3" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7 z" fill="#1F4E79"></path>
+</marker>
+</defs>
+</svg>

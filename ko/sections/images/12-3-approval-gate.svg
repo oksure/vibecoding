@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="f2t f2d" viewbox="0 0 820 300">
+<title id="f2t">승인을 병합의 조건으로 걸었을 때</title>
+<desc id="f2d">에이전트가 올린 PR은 필수 승인 수라는 관문 앞에 선다. 요청한 사람의 승인은 이 수에 계산되지 않고 다른 리뷰어의 승인 한 건이 채워져야 병합으로 넘어간다. 이 관문은 규칙 미설정, 승인 뒤의 새 커밋, 관리자 우회라는 세 자리에서 느슨해진다.</desc>
+<!-- 승인 두 종류 -->
+<rect fill="#F2F1ED" height="50" rx="7" stroke="#C2C1B9" stroke-dasharray="4 3" stroke-width="1" width="196" x="196" y="14"></rect>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" text-anchor="middle" x="294" y="35">요청한 사람의 승인</text>
+<text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="294" y="53">계산되지 않는다</text>
+<rect fill="#E9F2EA" height="50" rx="7" stroke="#2F6B3C" stroke-width="1.2" width="196" x="428" y="14"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" text-anchor="middle" x="526" y="35">다른 리뷰어의 승인</text>
+<text fill="#2F6B3C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="526" y="53">1건, 이것이 센다</text>
+<path d="M294 64 L294 86" fill="none" stroke="#C2C1B9" stroke-dasharray="4 3" stroke-width="1.2"></path>
+<path d="M288 86 L300 96 M300 86 L288 96" stroke="#A8332B" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M526 64 L526 92" fill="none" marker-end="url(#c2)" stroke="#2F6B3C" stroke-width="1.4"></path>
+<!-- 본선 -->
+<rect fill="#FFFFFF" height="44" rx="7" stroke="#C2C1B9" stroke-width="1.2" width="150" x="22" y="104"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" text-anchor="middle" x="97" y="124">에이전트가</text>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" text-anchor="middle" x="97" y="140">PR을 올린다</text>
+<path d="M172 126 L250 126" fill="none" marker-end="url(#c1)" stroke="#4D545C" stroke-width="1.4"></path>
+<rect fill="#F2F1ED" height="60" rx="8" stroke="#1C1F23" stroke-width="1.6" width="304" x="258" y="96"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" x="410" y="120">필수 승인 수: 관문</text>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12" text-anchor="middle" x="410" y="140">채워지기 전에는 병합 버튼이 잠긴다</text>
+<path d="M562 126 L644 126" fill="none" marker-end="url(#c1)" stroke="#4D545C" stroke-width="1.4"></path>
+<rect fill="#FFFFFF" height="44" rx="7" stroke="#C2C1B9" stroke-width="1.2" width="146" x="652" y="104"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="725" y="131">병합</text>
+<!-- 느슨해지는 세 자리 -->
+<path d="M410 156 L410 186" fill="none" marker-end="url(#c3)" stroke="#8A6410" stroke-dasharray="5 4" stroke-width="1.4"></path>
+<rect fill="#FAF1DC" height="96" rx="8" stroke="#8A6410" stroke-width="1" width="776" x="22" y="188"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="700" x="40" y="211">이 관문이 느슨해지는 자리</text>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" x="40" y="236">① 규칙을 걸지 않았다: 요청한 사람이 승인하고 그대로 병합한다</text>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" x="40" y="256">② 승인을 받은 뒤 커밋이 더 올라왔다: 기본값은 그 승인이 살아 있는 쪽이다</text>
+<text fill="#4D545C" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" x="40" y="276">③ 관리자 우회 권한을 썼다: 급할 때 쓰인다</text>
+<defs>
+<marker id="c1" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7 z" fill="#4D545C"></path>
+</marker>
+<marker id="c2" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7 z" fill="#2F6B3C"></path>
+</marker>
+<marker id="c3" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0 0 L7 3.5 L0 7 z" fill="#8A6410"></path>
+</marker>
+</defs>
+</svg>
