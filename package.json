@@ -2,7 +2,7 @@
   "name": "vibecoding-build-tools",
   "private": true,
   "scripts": {
-    "test": "node --test tools/pretranslate.test.mjs",
+    "test": "node --test tools/pretranslate.test.mjs tools/english-pdf.test.mjs",
     "translate:web": "node tools/pretranslate.mjs"
   },
   "dependencies": {

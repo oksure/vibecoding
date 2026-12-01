@@ -49,7 +49,15 @@ build_reviews() {
 build_pdf() {
   local lang="$1"
   echo "== PDF ($lang) =="
-  python3 tools/_pdf_assemble.py "$lang"
+  if [[ "$lang" == "en" ]]; then
+    # Keep the downloadable PDF in sync with the reviewed EN web toggle.
+    if ! node tools/_english_pdf.mjs --check-html; then
+      build_html ko
+    fi
+    node tools/_english_pdf.mjs
+  else
+    python3 tools/_pdf_assemble.py "$lang"
+  fi
   quarto render "_pdfbuild/$lang/main.qmd" --to typst
   mkdir -p dist
   mv "_pdfbuild/$lang/main.pdf" "dist/the-state-of-vibe-coding-$lang.pdf"
