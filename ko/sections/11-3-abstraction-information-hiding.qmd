@@ -20,19 +20,19 @@
 
 > 다른 모듈이 알아야 하는, 그 모듈에 관한 모든 것.
 
-그는 함수의 이름과 입력 형태뿐 아니라 전체 동작, 실행하면서 다른 데이터도 바꾸는지, 사용 조건도 여기에 포함된다고 적었다. 예를 들어 날짜가 잘못되었을 때 빈 목록을 돌려주는지 오류를 알리는지도 약속의 일부다. [John Ousterhout, Modular Design](https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=modularDesign) (CS190, Winter 2018, 「Modular Design」).
+그는 함수의 이름과 입력 형태뿐 아니라 전체 동작, 실행하면서 다른 데이터도 바꾸는지, 사용 조건도 여기에 포함된다고 적었다. 예를 들어 날짜가 잘못되었을 때 빈 목록을 돌려주는지 오류를 알리는지도 약속의 일부다([John Ousterhout, Modular Design](https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=modularDesign) (CS190, Winter 2018, 「Modular Design」)).
 
 구현(implementation)은 그 약속을 실제로 수행하는 안쪽 코드다. 파일을 여는 방식, 열 이름을 찾는 방식, 날짜를 바꾸는 방식이 여기에 들어갈 수 있다. 이용하는 쪽은 인터페이스를 알고 호출하고, 만드는 쪽은 구현을 고친다. 같은 기능에 대해 두 종류의 지식을 구분하는 것이다.
 
 추상화(abstraction)는 지금 사용하는 데 필요한 특징을 남기고 세부 사항을 생략한 표현이다. 예를 들어 `2026-11-01`과 `2026/11/01`은 글자 모양이 다르지만 모두 2026년 11월 1일을 뜻한다. 프로그램 안에서 “어느 연월일인가”라는 의미를 공통으로 전달하면, 집계 코드는 원래 어떤 구분자로 적혀 있었는지 몰라도 된다.
 
-정보 은닉(information hiding)은 바뀔 수 있는 설계 결정에 다른 모듈이 의존하지 않도록 하는 설계 원칙이다. 여기서 설계 결정은 프로그램을 만드는 사람이 선택한 방법을 뜻한다. 날짜를 어떤 표기로 저장할지, 어떤 열 이름으로 전달할지도 그런 선택이다. 이용자가 주문일을 알아야 한다는 사실은 유지하되, 원본 파일의 날짜 표기와 열 이름은 입력 모듈에서 처리한다. David L. Parnas는 1972년 논문에서 각 모듈이 다른 모듈에 감추는 설계 결정을 책임지도록 나누어야 한다고 설명했다. [David L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623) (1972, 「The Criteria」, 1056쪽).
+정보 은닉(information hiding)은 바뀔 수 있는 설계 결정에 다른 모듈이 의존하지 않도록 하는 설계 원칙이다. 여기서 설계 결정은 프로그램을 만드는 사람이 선택한 방법을 뜻한다. 날짜를 어떤 표기로 저장할지, 어떤 열 이름으로 전달할지도 그런 선택이다. 이용자가 주문일을 알아야 한다는 사실은 유지하되, 원본 파일의 날짜 표기와 열 이름은 입력 모듈에서 처리한다. David L. Parnas는 1972년 논문에서 각 모듈이 다른 모듈에 감추는 설계 결정을 책임지도록 나누어야 한다고 설명했다([David L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623) (1972, 「The Criteria」, 1056쪽)).
 
 쇼핑몰 사례로 보안과의 차이를 구분해 보자. 접근 권한은 주문 기록을 누가 열어 볼 수 있는지를 정한다. 암호화는 허용된 방법으로 해독하기 전에는 내용을 읽기 어렵게 만든다. 설계에서 말하는 정보 은닉은 집계 코드가 원본 날짜의 구분자까지 알아야 하는지를 다룬다. 모든 개발자가 평문 CSV를 열 수 있어도 집계 코드가 원본 표기에 의존하지 않으면 그 표기는 설계상 감춰져 있다. 반대로 파일을 암호화했더라도 해독한 행을 넘겨받은 집계와 보고서가 원본 열 이름을 직접 찾는다면, 열 이름이 바뀔 때 두 곳을 함께 고쳐야 한다. 접근을 허용할 대상과 변경에 의존할 코드는 서로 다른 설계 대상이다.
 
 응집도(cohesion)는 한 모듈 안의 일들이 얼마나 밀접하게 관련되어 있는지를, 결합도(coupling)는 다른 모듈과 맺는 의존의 정도를 나타내는 말이다. 입력 형식의 변경을 함께 처리하는 코드가 한곳에 있으면 그 결정에 관한 응집도를 설명할 수 있다. 집계 코드가 원본 열 이름과 날짜의 문자 위치까지 알아야 하면 그 형식에 결합되어 있다. W. P. Stevens 등은 모듈 사이의 연결이 단순하고 내부 요소를 직접 참조하지 않을수록 각 모듈을 이해하고 바꾸기 쉽다고 설명했다([W. P. Stevens 외, Structured Design](https://doi.org/10.1147/sj.132.0115) (IBM Systems Journal 13(2), 1974, 「Coupling and communication」; 1999년 재수록본 232–239쪽)).
 
-깊은 모듈(deep module)은 사용하는 쪽이 알아야 할 약속이 단순하면서, 그 안에서 많은 복잡성을 처리하는 모듈을 뜻한다. 깊이는 파일의 줄 수나 폴더의 단계 수를 재는 수치가 아니다. `load_orders(path)`를 쓰는 사람이 날짜 표기와 빈칸 처리 규칙을 따로 조합하지 않아도 주문 기록을 얻는다면 그 기능이 얼마나 복잡성을 감추는지 살펴볼 수 있다. Ousterhout는 Robert C. Martin과의 공개 토론에서, 사용하는 사람이 복잡한 구현 대신 간단한 인터페이스만 익혀도 많은 기능을 쓸 수 있을 때 그런 함수를 깊다고 부른다고 말했다. [John Ousterhout, Robert C. Martin, A Philosophy of Software Design vs Clean Code](https://github.com/johnousterhout/aposd-vs-clean-code#method-length) (토론: 2024-09–2025-02, 「Method Length」).
+깊은 모듈(deep module)은 사용하는 쪽이 알아야 할 약속이 단순하면서, 그 안에서 많은 복잡성을 처리하는 모듈을 뜻한다. 깊이는 파일의 줄 수나 폴더의 단계 수를 재는 수치가 아니다. `load_orders(path)`를 쓰는 사람이 날짜 표기와 빈칸 처리 규칙을 따로 조합하지 않아도 주문 기록을 얻는다면 그 기능이 얼마나 복잡성을 감추는지 살펴볼 수 있다. Ousterhout는 Robert C. Martin과의 공개 토론에서, 사용하는 사람이 복잡한 구현 대신 간단한 인터페이스만 익혀도 많은 기능을 쓸 수 있을 때 그런 함수를 깊다고 부른다고 말했다([John Ousterhout, Robert C. Martin, A Philosophy of Software Design vs Clean Code](https://github.com/johnousterhout/aposd-vs-clean-code#method-length) (토론: 2024-09–2025-02, 「Method Length」)).
 
 | 용어 | 같은 쇼핑몰 사례로 다시 읽기 |
 |---|---|
@@ -97,11 +97,11 @@ def monthly_counts(orders):
 
 원본 날짜가 `2026-11-01`에서 `2026/11/01`로 바뀌어도 입력 모듈이 같은 주문 기록을 만들어 준다면 이 집계 코드는 유지된다. 입력 모듈은 두 형식을 동시에 자동 판별할 필요도 없다. 사례의 두 버전에서는 공급자가 쓰는 형식에 맞춰 읽는 규칙을 각각 정했다. 형식의 차이를 다루는 위치를 정하는 일과 모든 형식을 지원하는 일은 별개의 선택이다.
 
-앞에서 살펴본 주문 통계의 경계를 §11.2에서 예고한 두 원칙으로 다시 읽어 보자. **의존 역전 원칙(DIP)**은 핵심 업무 규칙이 구체적인 구현의 세부 사항에 직접 의존하지 않도록 하는 기준이다. Robert C. Martin은 「Solid Relevance」에서 상위 수준의 업무 규칙을 하위 수준의 구현으로부터 분리하고, 의존이 추상화를 향하도록 관리해야 한다고 설명했다. [Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「DIP」).
+앞에서 살펴본 주문 통계의 경계를 §11.2에서 예고한 두 원칙으로 다시 읽어 보자. **의존 역전 원칙(DIP)**은 핵심 업무 규칙이 구체적인 구현의 세부 사항에 직접 의존하지 않도록 하는 기준이다. Robert C. Martin은 「Solid Relevance」에서 상위 수준의 업무 규칙을 하위 수준의 구현으로부터 분리하고, 의존이 추상화를 향하도록 관리해야 한다고 설명했다([Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「DIP」)).
 
 이 사례에서 핵심 업무 규칙은 월별 주문 건수를 세는 것이고, 구체적인 구현은 CSV 파일을 열고 날짜 표기를 해석하는 것이다. DIP의 관점에서는 집계를 CSV 판독기가 제공하는 형식에 맞추기보다, 집계에 필요한 주문 기록의 약속을 정하고 입력 구현이 그 약속을 따르도록 한다. 같은 약속을 지키는 데이터베이스 입력으로 교체하더라도 집계 규칙을 유지하려는 것이다. 이를 위해서는 공통 기록의 형식과 함께, 집계 코드가 특정 CSV 판독기를 직접 참조하는지도 확인해야 한다.
 
-**인터페이스 분리 원칙(ISP)**은 사용하는 쪽이 필요 없는 기능에까지 의존하지 않도록 하는 기준이다. 가령 주문 입력의 필수 규격에 기록 읽기뿐 아니라 주문 취소와 환불 처리까지 들어 있다고 하자. 읽기 전용 CSV 입력기도 그 규격을 만족시키려면 사용하지 않을 기능을 구현해야 한다. 통계에 필요한 읽기 기능을 별도의 약속으로 제공하면 이런 부담을 줄일 수 있다. Martin은 사용하는 쪽이 불필요한 기능에 의존하지 않도록 인터페이스를 작게 유지해야 한다고 설명했다. [Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「ISP」).
+**인터페이스 분리 원칙(ISP)**은 사용하는 쪽이 필요 없는 기능에까지 의존하지 않도록 하는 기준이다. 가령 주문 입력의 필수 규격에 기록 읽기뿐 아니라 주문 취소와 환불 처리까지 들어 있다고 하자. 읽기 전용 CSV 입력기도 그 규격을 만족시키려면 사용하지 않을 기능을 구현해야 한다. 통계에 필요한 읽기 기능을 별도의 약속으로 제공하면 이런 부담을 줄일 수 있다. Martin은 사용하는 쪽이 불필요한 기능에 의존하지 않도록 인터페이스를 작게 유지해야 한다고 설명했다([Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「ISP」)).
 
 이렇게 보면 DIP는 **집계가 어떤 구현에 의존하는지**를, ISP는 **집계가 사용하는 약속에 어떤 기능까지 포함되는지**를 점검하는 기준이다. 이 사례에서는 이미 발생한 입력 형식 변경을 입력 모듈이 책임지게 하면서, 집계에 필요한 약속을 분명히 하는 데 초점을 둔다. 경계를 더 나눌 때에는 변경을 줄이는 이득과 읽고 관리할 코드가 늘어나는 비용을 함께 따져야 한다.
 
@@ -111,7 +111,7 @@ def monthly_counts(orders):
 
 Martin은 의미 있는 이름을 붙여 따로 꺼낼 수 있는 일이 있다면 분리할 이유가 있다고 말했다. 토론에서는 누적 금액과 포인트를 0으로 만드는 두 줄을 `clearTotals()`라는 함수로 묶는 예를 들었다. 초기화한다는 의도가 이름에 드러나므로 더 큰 함수는 보고서 작성의 흐름을 따라 읽을 수 있다는 입장이다. 아무 이름이나 붙이면 된다는 뜻은 아니며, 그는 원래 함수보다 작은 역할을 설명하는 이름과 설계자의 판단이 필요하다고 덧붙였다.
 
-Ousterhout는 같은 예에서 두 줄 자체가 명확한데 별도 함수를 읽게 해서 무엇을 얻는지 물었다. 그는 함수가 줄어들어도 그것을 이해하려고 다른 함수의 내부를 계속 오가야 한다면, 머릿속에 함께 둘 정보가 여러 곳으로 흩어진다고 지적했다. Martin도 과도한 분해가 가능하다는 데 동의했다. 다만 역할을 나누고 이름을 붙이는 이점이 일부 얽힘을 상쇄할 수 있다고 보았고, Ousterhout는 그 비용을 더 크게 평가했다고 말했다. [John Ousterhout, Robert C. Martin, A Philosophy of Software Design vs Clean Code](https://github.com/johnousterhout/aposd-vs-clean-code#method-length-summary) (「Method Length」와 「Method Length Summary」).
+Ousterhout는 같은 예에서 두 줄 자체가 명확한데 별도 함수를 읽게 해서 무엇을 얻는지 물었다. 그는 함수가 줄어들어도 그것을 이해하려고 다른 함수의 내부를 계속 오가야 한다면, 머릿속에 함께 둘 정보가 여러 곳으로 흩어진다고 지적했다. Martin도 과도한 분해가 가능하다는 데 동의했다. 다만 역할을 나누고 이름을 붙이는 이점이 일부 얽힘을 상쇄할 수 있다고 보았고, Ousterhout는 그 비용을 더 크게 평가했다고 말했다([John Ousterhout, Robert C. Martin, A Philosophy of Software Design vs Clean Code](https://github.com/johnousterhout/aposd-vs-clean-code#method-length-summary) (「Method Length」와 「Method Length Summary」)).
 
 이 차이를 쇼핑몰 사례에 적용해 보자. 날짜 표기를 읽고 빈 값을 검사해 정상 주문 기록을 만드는 부분을 `load_orders`로 묶으면 호출자는 변환 순서를 조합할 필요가 없다. 반면 날짜의 앞 네 글자를 꺼내는 함수와 뒤의 월을 꺼내는 함수만 따로 만들어 집계가 조합하게 하면, 원본의 어느 위치에 월이 있는지 여전히 알아야 한다. 이는 토론의 기준을 우리 사례에 적용한 해석이다.
 
@@ -128,25 +128,25 @@ Ousterhout는 같은 예에서 두 줄 자체가 명확한데 별도 함수를 �
 | Agentless | 정해진 순서로 위치 찾기, 수정, 검증을 수행하는 자동 수정 방식 | 전체 저장소에서 고칠 몇 줄까지 어떻게 좁히는가? |
 | SWE-agent | 검색, 파일 보기, 편집, 실행 도구를 쓰는 코딩 에이전트 | 같은 코드도 도구가 보여 주는 방식에 따라 결과가 달라지는가? |
 
-정보를 많이 넣는 것만으로 읽기 문제가 끝나지는 않는다. Liu 등의 「Lost in the Middle」은 여러 문서에서 답을 찾는 과제 등에서, 필요한 정보가 입력의 중간에 놓이면 일부 평가 조건의 성능이 낮아지는 경향을 보고했다. 코드 경계를 비교한 실험은 아니지만 필요한 정보의 포함과 활용을 구별할 이유를 보여 준다. [Nelson F. Liu 외, Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/) (TACL 12, 2024, §2–§3).
+정보를 많이 넣는 것만으로 읽기 문제가 끝나지는 않는다. Liu 등의 「Lost in the Middle」은 여러 문서에서 답을 찾는 과제 등에서, 필요한 정보가 입력의 중간에 놓이면 일부 평가 조건의 성능이 낮아지는 경향을 보고했다. 코드 경계를 비교한 실험은 아니지만 필요한 정보의 포함과 활용을 구별할 이유를 보여 준다([Nelson F. Liu 외, Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/) (TACL 12, 2024, §2–§3)).
 
-RepoCoder의 논문 그림 2에는 사진을 복사하고 크기를 줄인 뒤 COLMAP이라는 도구를 실행할 코드를 완성하는 상황이 나온다. 처음 검색은 사진 처리와 비슷한 코드를 가져왔지만, 정작 도구를 호출하는 방법은 알려 주지 못했다. 모델은 `COLMAP(...)` 호출과 입력값을 그럴듯하게 만들어 냈으나 틀렸다. 다음 검색에서는 그 생성 결과도 단서로 써서 다른 파일의 `run_colmap` 함수를 찾았다. 그곳에는 실제 함수 이름과 이미지 경로, COLMAP 경로 등 받을 입력이 적혀 있었다. 두 번째 완성은 실제 함수 이름과 입력에 맞춰졌다. [Fengji Zhang 외, RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](https://aclanthology.org/2023.emnlp-main.151/) (EMNLP 2023, 2472쪽 Figure 2, §2).
+RepoCoder의 논문 그림 2에는 사진을 복사하고 크기를 줄인 뒤 COLMAP이라는 도구를 실행할 코드를 완성하는 상황이 나온다. 처음 검색은 사진 처리와 비슷한 코드를 가져왔지만, 정작 도구를 호출하는 방법은 알려 주지 못했다. 모델은 `COLMAP(...)` 호출과 입력값을 그럴듯하게 만들어 냈으나 틀렸다. 다음 검색에서는 그 생성 결과도 단서로 써서 다른 파일의 `run_colmap` 함수를 찾았다. 그곳에는 실제 함수 이름과 이미지 경로, COLMAP 경로 등 받을 입력이 적혀 있었다. 두 번째 완성은 실제 함수 이름과 입력에 맞춰졌다([Fengji Zhang 외, RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](https://aclanthology.org/2023.emnlp-main.151/) (EMNLP 2023, 2472쪽 Figure 2, §2)).
 
 이 예에서 필요한 것은 사진을 다룬다는 점이 비슷한 코드보다, 지금 부르려는 기능의 실제 약속이었다. 주문 집계를 작성하는 모델도 `load_orders`가 무엇을 돌려주는지 찾아야 한다. 이름이 비슷한 CSV 코드를 참고해 원본 행을 받는다고 짐작하면 공통 주문 기록을 잘못 사용할 수 있다. RepoCoder는 이처럼 작성 중인 코드를 채우는 방식이며 버그 수정 전 과정을 수행한 실험은 아니다.
 
-SWE-bench는 코드를 고치는 프로그램의 이름이 아니라, 수정 능력을 평가하기 위한 문제 모음이다. GitHub는 프로젝트의 코드를 공유하는 서비스이고, 이슈(issue)는 사용자가 버그나 기능 요청을 적어 둔 게시물이다. SWE-bench는 그 설명과 수정 전 코드를 제공하고 모델이 만든 수정안을 실제 테스트로 검사한다. 논문 그림 6의 `sphinx-doc/sphinx-8713`은 코드의 설명문으로 문서를 만드는 Sphinx의 문제다. 문서의 ‘Other Parameters’ 항목이 설정을 따르지 않고 늘 같은 방식으로 표시됐다. 원하는 수정은 설정이 켜졌을 때와 꺼졌을 때를 각각 올바르게 처리하는 것이었다.
+SWE-bench는 코드를 고치는 프로그램의 이름이 아니라, 수정 능력을 평가하기 위한 문제 모음이다. SWE-bench는 실제 오픈소스 프로젝트의 이슈 설명과 수정 전 코드를 제공하고, 모델이 만든 수정안을 실제 테스트로 검사한다. 논문 그림 6의 `sphinx-doc/sphinx-8713`은 코드의 설명문으로 문서를 만드는 Sphinx의 문제다. 문서의 ‘Other Parameters’ 항목이 설정을 따르지 않고 늘 같은 방식으로 표시됐다. 원하는 수정은 설정이 켜졌을 때와 꺼졌을 때를 각각 올바르게 처리하는 것이었다.
 
-이 사례에서는 연구진이 수정할 파일을 미리 골라 그 파일의 수정 전 내용을 SWE-Llama에 제공했다. 모델은 그 안의 올바른 함수를 수정했지만 설정이 언제나 켜진 것처럼 바꿨다. 사람이 작성한 정답 수정안은 설정을 확인한 뒤 두 방식으로 나눴다. 모델의 수정은 설정을 끈 경우를 검사하는 테스트에서 실패했다. 이 사례의 핵심은 수정할 위치를 알려주어도 그 기능이 지켜야 할 동작까지 읽고 반영해야 한다는 점이다. [Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) (ICLR 2024, 확인본 v3 §5.1, 8–9쪽 Figure 6과 사례 설명). 쇼핑몰에서도 입력 변환이 어느 파일에 있는지 아는 것과, 잘못된 날짜를 어떻게 처리하기로 했는지 아는 것은 별개의 일이다.
+이 사례에서는 연구진이 수정할 파일을 미리 골라 그 파일의 수정 전 내용을 SWE-Llama에 제공했다. 모델은 그 안의 올바른 함수를 수정했지만 설정이 언제나 켜진 것처럼 바꿨다. 사람이 작성한 정답 수정안은 설정을 확인한 뒤 두 방식으로 나눴다. 모델의 수정은 설정을 끈 경우를 검사하는 테스트에서 실패했다. 이 사례의 핵심은 수정할 위치를 알려주어도 그 기능이 지켜야 할 동작까지 읽고 반영해야 한다는 점이다([Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) (ICLR 2024, 확인본 v3 §5.1, 8–9쪽 Figure 6과 사례 설명)). 쇼핑몰에서도 입력 변환이 어느 파일에 있는지 아는 것과, 잘못된 날짜를 어떻게 처리하기로 했는지 아는 것은 별개의 일이다.
 
 Agentless는 이런 수정 문제를 위치 찾기, 수정안 만들기, 검사라는 정해진 순서로 푸는 방식이다. 모델이 매번 다음 행동을 자유롭게 고르는 에이전트와는 다르다. 먼저 폴더와 파일 이름을 살펴보고 관련 코드를 검색해 의심되는 파일을 고른다. 다음에는 그 파일에 있는 함수의 이름, 입력 형태, 주석 등을 간추린 목록을 보고 관련 부분을 고른다. 마지막으로 실제 코드에서 수정할 줄을 좁힌다. 쇼핑몰 사례에 빗대면 저장소 전체에서 `order_source.py`를 찾고, 그 안의 `load_orders`를 고른 다음 날짜를 변환하는 줄을 읽는 순서다.
 
-연구진은 두 번째 단계에서 전체 파일을 보여 주는 조건과 간추린 목록을 보여 주는 조건을 비교했다. 비교 기준은 후보를 좁힌 뒤에도 사람이 실제 고친 위치가 그 안에 남아 있는지였다. 간추린 목록 조건은 그 위치를 더 자주 남겼고 비용도 낮았다. 여기서 확인한 것은 수정 위치를 찾는 효과다. 코드를 더 잘게 나눠 성공률이 높아졌다는 실험은 아니다. [Chunqiu Steven Xia 외, Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489v2) (arXiv v2, 2024-10-29, §3.1, §5.2.1 Table 2). 이 결과는 구조를 바꾸지 않아도 관련 기능의 위치와 약속을 먼저 보여 주는 방식이 탐색에 영향을 줄 수 있음을 보여 준다.
+연구진은 두 번째 단계에서 전체 파일을 보여 주는 조건과 간추린 목록을 보여 주는 조건을 비교했다. 비교 기준은 후보를 좁힌 뒤에도 사람이 실제 고친 위치가 그 안에 남아 있는지였다. 간추린 목록 조건은 그 위치를 더 자주 남겼고 비용도 낮았다. 여기서 확인한 것은 수정 위치를 찾는 효과다. 코드를 더 잘게 나눠 성공률이 높아졌다는 실험은 아니다([Chunqiu Steven Xia 외, Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489v2) (arXiv v2, 2024-10-29, §3.1, §5.2.1 Table 2)). 이 결과는 구조를 바꾸지 않아도 관련 기능의 위치와 약속을 먼저 보여 주는 방식이 탐색에 영향을 줄 수 있음을 보여 준다.
 
-SWE-agent는 모델이 검색하고, 파일을 열고, 코드를 고치고, 테스트를 실행할 수 있게 만든 시스템이다. 연구진은 이 도구들의 모양을 바꿔 결과를 비교했다. 파일 보기 도구에서는 한 번에 보여 주는 범위를 바꿨다. GPT-4 Turbo(`gpt-4-1106-preview`)로 SWE-bench의 버그 수정 문제 300개를 추린 Lite를 푼 실험에서 100줄을 보여 준 기준 조건에서 문제를 고친 비율은 18.0%, 30줄은 14.3%, 전체 파일은 12.7%였다. [John Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793) (NeurIPS 2024, 확인본 v3 §3–§4, §5.1 Table 3). 필요한 주변 코드를 너무 적게 보여 주거나 많은 코드와 한꺼번에 섞어 보여 주는 것 모두 부담이 될 수 있다는 결과다. 100줄짜리 파일이 가장 좋다는 뜻은 아니다. 같은 저장소를 어떤 도구로 읽게 했는지도 결과에 관여했다.
+SWE-agent는 모델이 검색하고, 파일을 열고, 코드를 고치고, 테스트를 실행할 수 있게 만든 시스템이다. 연구진은 이 도구들의 모양을 바꿔 결과를 비교했다. 파일 보기 도구에서는 한 번에 보여 주는 범위를 바꿨다. GPT-4 Turbo(`gpt-4-1106-preview`)로 SWE-bench의 버그 수정 문제 300개를 추린 Lite를 푼 실험에서 100줄을 보여 준 기준 조건에서 문제를 고친 비율은 18.0%, 30줄은 14.3%, 전체 파일은 12.7%였다([John Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793) (NeurIPS 2024, 확인본 v3 §3–§4, §5.1 Table 3)). 필요한 주변 코드를 너무 적게 보여 주거나 많은 코드와 한꺼번에 섞어 보여 주는 것 모두 부담이 될 수 있다는 결과다. 100줄짜리 파일이 가장 좋다는 뜻은 아니다. 같은 저장소를 어떤 도구로 읽게 했는지도 결과에 관여했다.
 
 따라서 이 연구들을 ‘작게 나누면 에이전트가 잘 고친다’는 주장으로 묶을 수는 없다. RepoCoder는 실제 호출 방법을 찾는 일, SWE-bench는 찾은 코드의 동작을 지키는 일, Agentless는 수정 위치를 좁히는 일, SWE-agent는 읽고 편집하는 도구의 설계를 보여 준다. 경계를 평가할 때도 무엇을 바꿨는지와 함께 어떤 약속을 찾아 읽었고 어디서 헤맸는지를 구분해야 한다.
 
-Bouzenia와 Pradel은 세 에이전트의 실행 기록 120개를 검색, 탐색, 수정, 검사 등의 행동으로 나누어 분석했다. [Islem Bouzenia, Michael Pradel, Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories](https://arxiv.org/abs/2506.18824v2) (2025-10-08, §II, §III-B, §IV). 이런 기록은 경계가 실제 작업에 준 부담을 살필 자료이며, 기록 자체가 좋은 경계의 정의는 아니다. 경계를 바꾼 덕분에 수정이 쉬워졌는지 검증하려면 같은 변경 요청에서 코드 구조만 달리하고 모델과 도구, 검사 조건 등을 맞춰 비교해야 한다. 앞의 연구들은 우리 쇼핑몰의 A와 B를 그렇게 비교하지 않았다.
+Bouzenia와 Pradel은 세 에이전트의 실행 기록 120개를 검색, 탐색, 수정, 검사 등의 행동으로 나누어 분석했다([Islem Bouzenia, Michael Pradel, Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories](https://arxiv.org/abs/2506.18824v2) (2025-10-08, §II, §III-B, §IV)). 이런 기록은 경계가 실제 작업에 준 부담을 살필 자료이며, 기록 자체가 좋은 경계의 정의는 아니다. 경계를 바꾼 덕분에 수정이 쉬워졌는지 검증하려면 같은 변경 요청에서 코드 구조만 달리하고 모델과 도구, 검사 조건 등을 맞춰 비교해야 한다. 앞의 연구들은 우리 쇼핑몰의 A와 B를 그렇게 비교하지 않았다.
 
 ## 같은 변경으로 좋은 경계를 판단하기 {#sec-abstraction-evaluate-boundary}
 
