@@ -4,20 +4,20 @@
 <rect width="1200" height="1120" fill="#fff"/>
 <text x="48" y="62.6" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="36" font-weight="700" text-anchor="start" fill="#182b3d">입력 표기가 바뀌면 어느 코드가 바뀔까?</text>
 <rect x="48" y="96" width="1104" height="115" rx="14" fill="#f1f5f9" stroke="#d7e0e8" stroke-width="2"/>
-<text x="70" y="135.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#182b3d">같은 대출 기록, 달라진 CSV 표기</text>
-<text x="70" y="177.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#182b3d">열 이름: book_id, loan_date  →  item_code, checked_out</text>
+<text x="70" y="135.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#182b3d">같은 주문 기록, 달라진 CSV 표기</text>
+<text x="70" y="177.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#182b3d">열 이름: product_id, order_date  →  sku, ordered_at</text>
 <text x="70" y="202.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#182b3d">날짜: 2026-11-01  →  2026/11/01</text>
 <rect x="48" y="246" width="1104" height="353" rx="14" fill="#f8fafc" stroke="#d7e0e8" stroke-width="2"/>
 <text x="72" y="291.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#182b3d">A  원본 행을 그대로 전달</text>
 <rect x="85" y="370" width="245" height="98" rx="14" fill="#fff" stroke="#234d6a" stroke-width="2"/>
 <text x="207.5" y="406.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">입력</text>
-<text x="207.5" y="439.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">loan_source.py</text>
+<text x="207.5" y="439.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">order_source.py</text>
 <rect x="263" y="352" width="62" height="31" rx="6" fill="#234d6a" stroke="#234d6a" stroke-width="1"/>
 <text x="294" y="374.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">유지</text>
 <rect x="390" y="358" width="350" height="128" rx="14" fill="#eaf3fa" stroke="#9eb9ce" stroke-width="2"/>
 <text x="565.0" y="391.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#182b3d">원본 CSV 행</text>
-<text x="565.0" y="431.6" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#182b3d">item_code: &quot;0007&quot;</text>
-<text x="565.0" y="467.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">checked_out: &quot;2026/11/01&quot;</text>
+<text x="565.0" y="431.6" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#182b3d">sku: &quot;0007&quot;</text>
+<text x="565.0" y="467.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">ordered_at: &quot;2026/11/01&quot;</text>
 <rect x="865" y="324" width="245" height="98" rx="14" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
 <text x="987.5" y="360.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">월별 집계</text>
 <text x="987.5" y="393.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">monthly.py</text>
@@ -36,13 +36,13 @@
 <text x="72" y="678.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#182b3d">B  입력에서 공통 기록으로 변환</text>
 <rect x="85" y="757" width="245" height="98" rx="14" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
 <text x="207.5" y="793.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">입력</text>
-<text x="207.5" y="826.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">loan_source.py</text>
+<text x="207.5" y="826.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">order_source.py</text>
 <rect x="263" y="739" width="62" height="31" rx="6" fill="#a52b2b" stroke="#a52b2b" stroke-width="1"/>
 <text x="294" y="761.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">수정</text>
 <rect x="390" y="745" width="350" height="128" rx="14" fill="#eaf3fa" stroke="#9eb9ce" stroke-width="2"/>
-<text x="565.0" y="778.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#182b3d">공통 대출 기록</text>
-<text x="565.0" y="818.5" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#182b3d">도서 번호: &quot;0007&quot;</text>
-<text x="565.0" y="854.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">대출일: 연월일을 담은 날짜값</text>
+<text x="565.0" y="778.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#182b3d">공통 주문 기록</text>
+<text x="565.0" y="818.5" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#182b3d">상품 코드: &quot;0007&quot;</text>
+<text x="565.0" y="854.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">주문일: 연월일을 담은 날짜값</text>
 <rect x="865" y="711" width="245" height="98" rx="14" fill="#fff" stroke="#234d6a" stroke-width="2"/>
 <text x="987.5" y="747.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">월별 집계</text>
 <text x="987.5" y="780.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">monthly.py</text>
@@ -62,5 +62,5 @@
 <rect x="48" y="1024" width="30" height="29" rx="5" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
 <text x="93" y="1045.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#182b3d">붉은 테두리와 ‘수정’: 이번 변경에서 바뀐 소스</text>
 <polyline points="50,1081 105,1081" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="105.0,1081.0 94.2,1086.2 94.2,1075.8" fill="#63788c"/>
-<text x="120" y="1088.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#182b3d">화살표: 대출 기록의 흐름   |   두 설계 모두 입력, 집계, 보고서 세 모듈</text>
+<text x="120" y="1088.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#182b3d">화살표: 주문 기록의 흐름   |   두 설계 모두 입력, 집계, 보고서 세 모듈</text>
 </svg>
