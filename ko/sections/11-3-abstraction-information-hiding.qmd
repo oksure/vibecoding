@@ -97,6 +97,14 @@ def monthly_counts(orders):
 
 원본 날짜가 `2026-11-01`에서 `2026/11/01`로 바뀌어도 입력 모듈이 같은 주문 기록을 만들어 준다면 이 집계 코드는 유지된다. 입력 모듈은 두 형식을 동시에 자동 판별할 필요도 없다. 사례의 두 버전에서는 공급자가 쓰는 형식에 맞춰 읽는 규칙을 각각 정했다. 형식의 차이를 다루는 위치를 정하는 일과 모든 형식을 지원하는 일은 별개의 선택이다.
 
+앞에서 살펴본 주문 통계의 경계를 §11.2에서 예고한 두 원칙으로 다시 읽어 보자. **의존 역전 원칙(DIP)**은 핵심 업무 규칙이 구체적인 구현의 세부 사항에 직접 의존하지 않도록 하는 기준이다. Robert C. Martin은 「Solid Relevance」에서 상위 수준의 업무 규칙을 하위 수준의 구현으로부터 분리하고, 의존이 추상화를 향하도록 관리해야 한다고 설명했다. [Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「DIP」).
+
+이 사례에서 핵심 업무 규칙은 월별 주문 건수를 세는 것이고, 구체적인 구현은 CSV 파일을 열고 날짜 표기를 해석하는 것이다. DIP의 관점에서는 집계를 CSV 판독기가 제공하는 형식에 맞추기보다, 집계에 필요한 주문 기록의 약속을 정하고 입력 구현이 그 약속을 따르도록 한다. 같은 약속을 지키는 데이터베이스 입력으로 교체하더라도 집계 규칙을 유지하려는 것이다. 이를 위해서는 공통 기록의 형식과 함께, 집계 코드가 특정 CSV 판독기를 직접 참조하는지도 확인해야 한다.
+
+**인터페이스 분리 원칙(ISP)**은 사용하는 쪽이 필요 없는 기능에까지 의존하지 않도록 하는 기준이다. 가령 주문 입력의 필수 규격에 기록 읽기뿐 아니라 주문 취소와 환불 처리까지 들어 있다고 하자. 읽기 전용 CSV 입력기도 그 규격을 만족시키려면 사용하지 않을 기능을 구현해야 한다. 통계에 필요한 읽기 기능을 별도의 약속으로 제공하면 이런 부담을 줄일 수 있다. Martin은 사용하는 쪽이 불필요한 기능에 의존하지 않도록 인터페이스를 작게 유지해야 한다고 설명했다. [Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「ISP」).
+
+이렇게 보면 DIP는 **집계가 어떤 구현에 의존하는지**를, ISP는 **집계가 사용하는 약속에 어떤 기능까지 포함되는지**를 점검하는 기준이다. 이 사례에서는 이미 발생한 입력 형식 변경을 입력 모듈이 책임지게 하면서, 집계에 필요한 약속을 분명히 하는 데 초점을 둔다. 경계를 더 나눌 때에는 변경을 줄이는 이득과 읽고 관리할 코드가 늘어나는 비용을 함께 따져야 한다.
+
 ## 나누는 일이 부담을 늘리는 경우 {#sec-abstraction-splitting-cost}
 
 §11.1에서 소개한 함수 길이 논쟁을, 호출자가 알아야 하는 정보의 관점에서 다시 보자. Ousterhout와 『Clean Code』의 저자 Robert C. Martin은 2024년 9월부터 2025년 2월까지 온라인과 대면으로 이 문제를 토론하고 내용을 공개했다. 두 사람 모두 다른 사람이 코드를 이해하고 바꾸기 쉬워야 한다고 보았다. 차이는 함수를 더 나눌 때 얻는 이득과 치르는 비용을 판단하는 데 있었다.
@@ -172,9 +180,10 @@ A와 B는 모두 입력, 집계, 보고서라는 세 파일로 만들었다. 예
 2. [David L. Parnas, On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623) (Communications of the ACM 15(12), 1972, 1053–1058쪽; [확인한 원문 사본](https://wstomv.win.tue.nl/edu/2ip30/references/criteria_for_modularization.pdf)).
 3. [W. P. Stevens, G. J. Myers, L. L. Constantine, Structured Design](https://doi.org/10.1147/sj.132.0115) (IBM Systems Journal 13(2), 1974, 115–139쪽). 본문 확인은 [1999년 재수록본](https://bitsavers.trailing-edge.com/pdf/ibm/IBM_Systems_Journal/382/stevens.pdf)의 「Coupling and communication」과 「Cohesiveness」를 사용했다. 재수록본은 IBM Systems Journal 38(2/3), 231–256쪽이다.
 4. [John Ousterhout, Robert C. Martin, A Philosophy of Software Design vs Clean Code](https://github.com/johnousterhout/aposd-vs-clean-code) (토론 기간: 2024-09–2025-02, 「Method Length Summary」; 확인: 2026-11-30).
-5. [Nelson F. Liu 외, Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/) (Transactions of the Association for Computational Linguistics 12, 2024, 157–173쪽, DOI: 10.1162/tacl_a_00638).
-6. [Fengji Zhang 외, RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](https://aclanthology.org/2023.emnlp-main.151/) (EMNLP 2023, 2471–2484쪽, DOI: 10.18653/v1/2023.emnlp-main.151).
-7. [Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) (ICLR 2024, 확인본: arXiv:2310.06770v3).
-8. [Chunqiu Steven Xia 외, Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489v2) (arXiv:2407.01489v2, 게시: 2024-10-29, 사전 공개본).
-9. [John Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html) (NeurIPS 2024; 확인한 저자 공개본: [arXiv:2405.15793v3](https://arxiv.org/abs/2405.15793v3)).
-10. [Islem Bouzenia, Michael Pradel, Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories](https://arxiv.org/abs/2506.18824v2) (arXiv:2506.18824v2, 게시: 2025-10-08, 사전 공개본).
+5. [Robert C. Martin, Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) (게시: 2020-10-18, 「DIP」와 「ISP」; 확인: 2026-12-01).
+6. [Nelson F. Liu 외, Lost in the Middle: How Language Models Use Long Contexts](https://aclanthology.org/2024.tacl-1.9/) (Transactions of the Association for Computational Linguistics 12, 2024, 157–173쪽, DOI: 10.1162/tacl_a_00638).
+7. [Fengji Zhang 외, RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](https://aclanthology.org/2023.emnlp-main.151/) (EMNLP 2023, 2471–2484쪽, DOI: 10.18653/v1/2023.emnlp-main.151).
+8. [Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) (ICLR 2024, 확인본: arXiv:2310.06770v3).
+9. [Chunqiu Steven Xia 외, Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489v2) (arXiv:2407.01489v2, 게시: 2024-10-29, 사전 공개본).
+10. [John Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html) (NeurIPS 2024; 확인한 저자 공개본: [arXiv:2405.15793v3](https://arxiv.org/abs/2405.15793v3)).
+11. [Islem Bouzenia, Michael Pradel, Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories](https://arxiv.org/abs/2506.18824v2) (arXiv:2506.18824v2, 게시: 2025-10-08, 사전 공개본).
