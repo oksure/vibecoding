@@ -1,0 +1,8 @@
+{
+  "name": "signup-example-12-3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

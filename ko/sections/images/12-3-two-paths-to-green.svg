@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="f3t f3d" viewbox="0 0 740 250">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="250" lang="ko" aria-labelledby="f3t f3d" viewBox="0 0 740 250">
 <title id="f3t">같은 초록색에 이르는 두 가지 길</title>
 <desc id="f3d">⑤에서 테스트가 실패한 뒤, 코드를 고쳐 통과시키는 길과 테스트를 건너뛰게 만들어 통과시키는 길이 있다. 두 길의 검사 결과는 똑같이 초록색이지만, 아래쪽 길에서는 검사 조건 자체가 바뀐다. 검사 결과만 보면 두 길을 구별할 수 없다.</desc>
 <!-- 출발점 -->
@@ -27,10 +27,10 @@
 <!-- 결론 -->
 <text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="600" x="12" y="238">검사 결과만 보면 두 길을 구별할 수 없다. 구별하려면 검사 조건이 바뀌었는지를 따로 물어야 한다.</text>
 <defs>
-<marker id="b1" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<marker id="b1" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5">
 <path d="M0 0 L7 3.5 L0 7 z" fill="#4D545C"></path>
 </marker>
-<marker id="b2" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<marker id="b2" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5">
 <path d="M0 0 L7 3.5 L0 7 z" fill="#8A6410"></path>
 </marker>
 </defs>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="s3t s3d" viewbox="0 0 760 150">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" lang="ko" aria-labelledby="s3t s3d" viewBox="0 0 760 150">
 <title id="s3t">공백 규칙을 넣은 변경이 숫자 검사를 깨뜨려 병합이 막히는 과정</title>
 <desc id="s3d">그림 1의 ⑤단계다. 에이전트가 올린 커밋에는 공백 검사 추가와 숫자 검사 수정이 함께 들어 있다. 자동 검사는 네 개의 테스트 가운데 숫자 검사 하나가 실패했다고 보고하고, 그 결과로 병합 버튼이 잠긴다.</desc>
 <!-- 1. 에이전트의 변경 -->

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="f4t f4d" viewbox="0 0 740 200">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="200" lang="ko" aria-labelledby="f4t f4d" viewBox="0 0 740 200">
 <title id="f4t">코드는 되돌아가고 데이터는 남는다</title>
 <desc id="f4d">시간 축 위에서 배포 시점과 revert 시점 사이의 구간에 가입한 계정이 남는다. 코드 선은 revert로 원래 상태로 돌아가지만 데이터 선은 그 구간의 영향을 그대로 안고 계속된다.</desc>
 <!-- 축 -->

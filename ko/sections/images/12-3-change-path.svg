@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="f1t f1d" viewbox="0 0 820 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" lang="ko" aria-labelledby="f1t f1d" viewBox="0 0 820 300">
 <title id="f1t">변경 하나가 운영에 닿기까지의 경로</title>
 <desc id="f1d">작업 브랜치에서 만든 커밋이 PR, 자동 검사, 사람 승인을 거쳐 main에 들어가고 배포 게이트를 지나 운영에 닿는다. PR부터 배포 게이트까지가 차단 구간이고, 운영에서 main으로 되돌아오는 경로가 복구다.</desc>
 <!-- 구간 라벨 -->
@@ -7,8 +7,8 @@
 <text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="14" y="44">되돌릴 단위로 남긴다</text>
 <text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" x="192" y="26">차단</text>
 <text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="192" y="44">조건을 통과해야 지나간다</text>
-<text fill="#1F4E79" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" x="640" y="276">복구</text>
-<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="690" y="276">코드, 배포, 데이터를 나눠 되돌린다</text>
+<text fill="#1F4E79" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="13" font-weight="700" x="560" y="276">복구</text>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" x="608" y="276">코드, 배포, 데이터를 나눠 되돌린다</text>
 <!-- 차단 구간 괄호 -->
 <path d="M186 58 L186 50 L612 50 L612 58" fill="none" stroke="#A8332B" stroke-width="1.5"></path>
 <!-- 작업 브랜치 -->
@@ -49,13 +49,13 @@
 <!-- 복구 경로 -->
 <path d="M763 138 L763 240 L648 240 L648 138" fill="none" marker-end="url(#a3)" stroke="#1F4E79" stroke-width="1.4"></path>
 <defs>
-<marker id="a1" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<marker id="a1" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5">
 <path d="M0 0 L7 3.5 L0 7 z" fill="#4D545C"></path>
 </marker>
-<marker id="a2" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<marker id="a2" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5">
 <path d="M0 0 L7 3.5 L0 7 z" fill="#A8332B"></path>
 </marker>
-<marker id="a3" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<marker id="a3" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5">
 <path d="M0 0 L7 3.5 L0 7 z" fill="#1F4E79"></path>
 </marker>
 </defs>
