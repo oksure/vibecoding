@@ -1,0 +1,15 @@
+이 코드를 실행했더니 에러가 나. 고쳐 줘.
+
+```python
+age = input("나이를 입력하세요: ")
+print("내년 나이:", age + 1)
+```
+
+```
+나이를 입력하세요: 20
+Traceback (most recent call last):
+  File "age.py", line 2, in <module>
+    print("내년 나이:", age + 1)
+                        ~~~~^~~
+TypeError: can only concatenate str (not "int") to str
+```
