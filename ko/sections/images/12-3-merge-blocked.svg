@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" lang="ko" aria-labelledby="s3t s3d" viewBox="0 0 760 150">
+<title id="s3t">공백 규칙을 넣은 변경이 숫자 검사를 깨뜨려 병합이 막히는 과정</title>
+<desc id="s3d">그림 1의 ⑤단계다. 에이전트가 올린 커밋에는 공백 검사 추가와 숫자 검사 수정이 함께 들어 있다. 자동 검사는 네 개의 테스트 가운데 숫자 검사 하나가 실패했다고 보고하고, 그 결과로 병합 버튼이 잠긴다.</desc>
+<!-- 1. 에이전트의 변경 -->
+<rect fill="#FFFFFF" height="104" rx="3" stroke="#C2C1B9" stroke-width="1" width="214" x="2" y="24"></rect>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" font-weight="700" x="16" y="18">① 에이전트가 올린 커밋</text>
+<text fill="#2F6B3C" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="12" x="16" y="50">+ 공백이면 거부</text>
+<text fill="#4D545C" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="12" x="16" y="72">  validatePassword()</text>
+<text fill="#A8332B" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="12" x="16" y="100">~ 숫자 검사 조건 변경</text>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="10.5" x="16" y="118">(시키지 않은 곳이 함께 바뀐다)</text>
+<path d="M220 76 L246 76" stroke="#4D545C" stroke-width="1.5"></path>
+<path d="M246 76 l-7 -4 v8 z" fill="#4D545C"></path>
+<!-- 2. 자동 검사 -->
+<rect fill="#FFFFFF" height="104" rx="3" stroke="#C2C1B9" stroke-width="1" width="252" x="252" y="24"></rect>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" font-weight="700" x="266" y="18">② 자동 검사(CI)가 돌아간다</text>
+<text fill="#2F6B3C" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="11.5" x="266" y="46">✓ 길이 검사</text>
+<text fill="#2F6B3C" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="11.5" x="266" y="66">✓ 공백 검사 (새로 추가)</text>
+<text fill="#A8332B" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="11.5" font-weight="500" x="266" y="86">✗ 숫자 검사 "abcdefgh" 가 통과됨</text>
+<text fill="#2F6B3C" font-family="IBM Plex Mono, D2Coding, Consolas, monospace" font-size="11.5" x="266" y="106">✓ 허용 검사 "abcd1234"</text>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="10.5" x="266" y="124">4개 중 1개 실패, 사람은 아직 읽지 않았다</text>
+<path d="M508 76 L534 76" stroke="#A8332B" stroke-width="1.5"></path>
+<path d="M534 76 l-7 -4 v8 z" fill="#A8332B"></path>
+<!-- 3. 병합 차단 -->
+<rect fill="#FBECEA" height="104" rx="3" stroke="#A8332B" stroke-width="1.4" width="218" x="540" y="24"></rect>
+<text fill="#A8332B" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11" font-weight="700" x="554" y="18">③ 병합이 막힌다</text>
+<rect fill="#F2F1ED" height="30" rx="3" stroke="#C2C1B9" stroke-width="1" width="130" x="554" y="42"></rect>
+<text fill="#6F7780" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" text-anchor="middle" x="619" y="62">병합하기</text>
+<path d="M696 50 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke="#A8332B" stroke-width="1.4"></path>
+<rect fill="#A8332B" height="14" rx="2" width="18" x="694" y="50"></rect>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11.5" x="554" y="92">필수 검사를 통과하지 못해</text>
+<text fill="#1C1F23" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="11.5" x="554" y="110">버튼 자체가 눌리지 않는다.</text>
+</svg>

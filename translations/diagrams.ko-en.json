@@ -1,0 +1,26 @@
+[
+  {
+    "source": "flowchart LR\n  req[요구사항] -->|명세| plan[계획]\n  plan -->|작업 목록| change[변경]\n  change -->|변경 내역| verify{검증}\n  verify -->|테스트 통과| approve[사람 승인]\n  verify -->|실패, 3회 미만| fix[원인 분석과 수정]\n  fix -->|수정 후 재검증| verify\n  verify -->|실패 3회| escalate[에스컬레이션]\n  approve -->|승인| done[완료]\n  approve -->|거절| stop[종료]",
+    "english": "flowchart LR\n  req[Requirements] -->|Specification| plan[Planning]\n  plan -->|Task list| change[Editing]\n  change -->|Diff| verify{Verification}\n  verify -->|Tests pass| approve[Human approval]\n  verify -->|Failure, fewer than 3| fix[Diagnose and revise]\n  fix -->|Verify after revision| verify\n  verify -->|3 failures| escalate[Escalation]\n  approve -->|Approved| done[Complete]\n  approve -->|Rejected| stop[Stop]",
+    "svg": "coding-workflow.en.svg",
+    "alt": "Coding workflow with verification, retry limits, human approval, and escalation."
+  },
+  {
+    "source": "flowchart TD\n  conv[논문 변환] -->|Markdown 본문| model[모델 구현]\n  model -->|모델 코드| train[학습 구현]\n  train -->|학습 코드| smoke{스모크 테스트}\n  smoke -->|통과| review[사람 확인: 탐색 범위와 예산]\n  smoke -->|실패| diag[원인 진단]\n  diag -->|모델 쪽 원인| model\n  diag -->|학습 코드 쪽 원인| train\n  diag -->|논문에 없는 설정, 또는 같은 원인으로 3회 실패| human[사람 판단]\n  human -->|설정 결정 후| model\n  review -->|승인| tune[하이퍼파라미터 튜닝]\n  tune -->|튜닝된 설정| exp[비교 실험]",
+    "english": "flowchart TD\n  conv[Convert paper] -->|Markdown text| model[Implement model]\n  model -->|Model code| train[Implement training]\n  train -->|Training code| smoke{Smoke tests}\n  smoke -->|Pass| review[Human review: search space and budget]\n  smoke -->|Fail| diag[Diagnose cause]\n  diag -->|Model issue| model\n  diag -->|Training code issue| train\n  diag -->|Missing setting, or 3 failures with the same cause| human[Human judgment]\n  human -->|After choosing settings| model\n  review -->|Approved| tune[Hyperparameter tuning]\n  tune -->|Tuned settings| exp[Comparison experiment]",
+    "svg": "paper-implementation.en.svg",
+    "alt": "Paper implementation workflow with smoke tests, diagnosis, human review, and tuning."
+  },
+  {
+    "source": "flowchart LR\n    A[\"문서 링크와 요약 요청\"] --> B[\"AI가 읽기 도구 선택\"]\n    subgraph M[\"문서 MCP\"]\n        C[\"문서 읽기\"]\n        D[\"문서 편집\"]\n        E[\"문서 삭제\"]\n    end\n    B --> C\n    C --> F[\"AI가 받은 본문을 요약\"]\n    style C fill:#e8f3ff,stroke:#3182f6\n    style D fill:#f2f4f6,stroke:#c5cbd3,color:#6b7684\n    style E fill:#f2f4f6,stroke:#c5cbd3,color:#6b7684",
+    "english": "flowchart LR\n    A[\"Document link and summary request\"] --> B[\"AI selects reading tool\"]\n    subgraph M[\"Document MCP\"]\n        C[\"Read document\"]\n        D[\"Edit document\"]\n        E[\"Delete document\"]\n    end\n    B --> C\n    C --> F[\"AI summarizes returned content\"]\n    style C fill:#e8f3ff,stroke:#3182f6\n    style D fill:#f2f4f6,stroke:#c5cbd3,color:#6b7684\n    style E fill:#f2f4f6,stroke:#c5cbd3,color:#6b7684",
+    "svg": "mcp-document-summary.en.svg",
+    "alt": "AI selects only the document reading tool and summarizes the returned content; editing and deletion tools are not used."
+  },
+  {
+    "source": "flowchart TD\n  doc[외부 문서와 도구 결과 읽기] -->|설치 제안| need{새 패키지 필요 여부}\n  need -->|기존 도구로 충족| reject[미도입]\n  need -->|필요| tree[직접과 전이 의존성 확인]\n  tree --> verify[출처, 버전 고정 파일, 무결성 대조]\n  verify --> check{취약점과 라이선스 확인}\n  check -->|취약한 버전 잔존, 출처 또는 라이선스 미확인| hold[설치 보류]\n  check -->|근거와 조건 확인| approve[사람의 별도 설치 승인]\n  approve -->|권한 제한 환경| install[도입 후 재검증]",
+    "english": "flowchart TD\n  doc[Read external documents and tool outputs] -->|Installation proposed| need{Is a new package necessary?}\n  need -->|Existing tools suffice| reject[Do not adopt]\n  need -->|Needed| tree[Inspect direct and transitive dependencies]\n  tree --> verify[Check origin, lockfile, and integrity]\n  verify --> check{Check vulnerabilities and licenses}\n  check -->|Vulnerable version remains, origin or license unverified| hold[Hold installation]\n  check -->|Evidence and conditions verified| approve[Separate human approval to install]\n  approve -->|Restricted permissions| install[Recheck after adoption]",
+    "svg": "package-adoption.en.svg",
+    "alt": "Package adoption workflow: assess necessity, inspect dependencies and evidence, check vulnerabilities and licenses, and obtain separate human approval before installation with restricted permissions."
+  }
+]
