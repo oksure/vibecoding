@@ -104,10 +104,10 @@ book:
         - sections/13-3-conways-law-and-ai-teams.qmd
     - part: "14장 AI가 코드를 써도 배움은 남는다"
       chapters:
-        - sections/14-1-core-programming-skills.qmd
-        - sections/14-2-learning-from-ai-code.qmd
-        - sections/14-3-building-expertise.qmd
-        - sections/14-4-ai-in-education-and-assessment.qmd
+        - sections/14-1-ai-in-education-and-assessment.qmd
+        - sections/14-2-core-programming-skills.qmd
+        - sections/14-3-learning-from-ai-code.qmd
+        - sections/14-4-building-expertise.qmd
     - part: "15장 일과 팀은 어떻게 바뀌는가"
       chapters:
         - sections/15-1-human-ai-workflow.qmd

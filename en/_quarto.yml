@@ -107,10 +107,10 @@ book:
         - sections/13-3-conways-law-and-ai-teams.qmd
     - part: "Chapter 14 · Learning Still Matters When AI Writes Code"
       chapters:
-        - sections/14-1-core-programming-skills.qmd
-        - sections/14-2-learning-from-ai-code.qmd
-        - sections/14-3-building-expertise.qmd
-        - sections/14-4-ai-in-education-and-assessment.qmd
+        - sections/14-1-ai-in-education-and-assessment.qmd
+        - sections/14-2-core-programming-skills.qmd
+        - sections/14-3-learning-from-ai-code.qmd
+        - sections/14-4-building-expertise.qmd
     - part: "Chapter 15 · How Work and Teams Are Changing"
       chapters:
         - sections/15-1-human-ai-workflow.qmd

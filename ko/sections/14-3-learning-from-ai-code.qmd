@@ -1,7 +1,7 @@
 <!-- authoritative-lang: ko -->
 <!-- 담당: 이형석. 집필 상태: 1차 초안 -->
 
-# §14.2 AI가 쓴 코드로 배우기 {#sec-learning-from-ai-code .unnumbered}
+# §14.3 AI가 쓴 코드로 배우기 {#sec-learning-from-ai-code .unnumbered}
 
 ## 돌아가는 코드를 받은 다음 {#sec-learning-from-ai-code-after}
 
@@ -52,11 +52,11 @@ AI에게 받은 코드로 배움이 남지 않는 모습은 크게 네 가지로
 4. [여러 단계를 함께 본 실험](#sec-learning-from-ai-code-studies), [단계를 남기도록 설계한 도구와 수업](#sec-learning-from-ai-code-designs), [훈련의 비용과 남은 문제](#sec-learning-from-ai-code-limits): 근거와 개선의 시도, 한계를 정리한다.
 :::
 
-AI 시대에 어떤 프로그래밍 역량이 남는지는 §14.1, 몇 달에 걸쳐 난이도를 높여 가는 수련은 §14.3, 학교가 AI를 금지하거나 받아들이는 방식과 평가는 §14.4가 다룬다. 이 꼭지의 여섯 단계는 코드 한 덩어리를 받았을 때 밟는 단계이며, §14.3이 다루는 숙련의 단계와는 다르다. 여기서 학습자는 학생만이 아니라 새 언어나 라이브러리를 익히는 현업 개발자도 포함한다.
+학교가 AI를 금지하거나 받아들이는 방식과 평가는 §14.1, AI 시대에 어떤 프로그래밍 역량이 남는지는 §14.2, 몇 달에 걸쳐 난이도를 높여 가는 수련은 §14.4가 다룬다. 이 꼭지의 여섯 단계는 코드 한 덩어리를 받았을 때 밟는 단계이며, §14.4가 다루는 숙련의 단계와는 다르다. 여기서 학습자는 학생만이 아니라 새 언어나 라이브러리를 익히는 현업 개발자도 포함한다.
 
 ## 단어 세기 함수 하나로 여섯 단계 밟기 {#sec-learning-from-ai-code-walkthrough}
 
-다음은 2026년 12월 3일(한국 시간) Claude Code 2.1.334의 비대화형 모드에서 `claude-sonnet-5-5` 모델에 아래 요청을 한 번 보내 받은 코드다. 파일, 명령 실행, 웹 도구를 끈 빈 폴더에서 다시 생성하지 않고 받았다. 요청과 답변 원문, 실행 기록은 저장소의 `ko/examples/14-2-learning-from-ai-code/`에 있다. 같은 요청을 다시 보내도 같은 코드가 나온다는 보장은 없다.
+다음은 2026년 12월 3일(한국 시간) Claude Code 2.1.334의 비대화형 모드에서 `claude-sonnet-5-5` 모델에 아래 요청을 한 번 보내 받은 코드다. 파일, 명령 실행, 웹 도구를 끈 빈 폴더에서 다시 생성하지 않고 받았다. 요청과 답변 원문, 실행 기록은 저장소의 `ko/examples/14-3-learning-from-ai-code/`에 있다. 같은 요청을 다시 보내도 같은 코드가 나온다는 보장은 없다.
 
 > 파이썬으로 문장을 받아서 가장 많이 나온 단어 다섯 개와 그 횟수를 돌려주는 함수를 만들어 줘. 대소문자는 구분하지 않고 문장부호는 빼 줘.
 
@@ -246,7 +246,7 @@ def top_words_mine(text: str, n: int = 5) -> list[tuple[str, int]]:
 | 2019 | 예측, 실행, 탐구, 수정, 제작 순의 수업 PRIMM(Sentance 등) | 적용에서 창안까지 |
 | 2021–2022 | GitHub Copilot 기술 미리보기와 ChatGPT 공개 | 여섯 단계를 AI가 대신할 수 있게 됨 |
 
-프로그래밍 교육은 이 사다리를 위에서부터 거꾸로 확인했다. 2001년 McCracken 등의 국제 작업반이 네 대학의 학생 216명에게 입문 과목을 마칠 무렵 프로그램을 짜는 과제를 냈더니, 110점 만점에 평균이 22.89점이었다([Michael McCracken 외, A multi-national, multi-institutional study of assessment of programming skills of first-year CS students](https://doi.org/10.1145/572139.572181) (SIGCSE Bulletin 33(4), 2001, 125–180쪽; 확인본: [저자 원고](https://kar.kent.ac.uk/13514/) 초록)). 이어 Lister 등과 Lopez 등은 원인을 코드 읽기에서 찾았다. 많은 학생이 짧은 코드를 따라가 결과를 예측하는 데 약했고([Raymond Lister 외, A multi-national study of reading and tracing skills in novice programmers](https://doi.org/10.1145/1044550.1041673) (ITiCSE-WGR '04, 2004, 119–150쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/4126) 초록, §2.1, §3)), 코드를 따라가고 설명하는 점수는 작성 점수와 함께 움직였다([Mike Lopez 외, Relationships between reading, tracing and writing skills in introductory programming](https://doi.org/10.1145/1404520.1404531) (ICER '08, 2008, 101–112쪽 중 109–110쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/10806)); 인과 관계는 아니다). 코드를 읽는 능력과 판단의 관계는 §14.1이 다룬다.
+프로그래밍 교육은 이 사다리를 위에서부터 거꾸로 확인했다. 2001년 McCracken 등의 국제 작업반이 네 대학의 학생 216명에게 입문 과목을 마칠 무렵 프로그램을 짜는 과제를 냈더니, 110점 만점에 평균이 22.89점이었다([Michael McCracken 외, A multi-national, multi-institutional study of assessment of programming skills of first-year CS students](https://doi.org/10.1145/572139.572181) (SIGCSE Bulletin 33(4), 2001, 125–180쪽; 확인본: [저자 원고](https://kar.kent.ac.uk/13514/) 초록)). 이어 Lister 등과 Lopez 등은 원인을 코드 읽기에서 찾았다. 많은 학생이 짧은 코드를 따라가 결과를 예측하는 데 약했고([Raymond Lister 외, A multi-national study of reading and tracing skills in novice programmers](https://doi.org/10.1145/1044550.1041673) (ITiCSE-WGR '04, 2004, 119–150쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/4126) 초록, §2.1, §3)), 코드를 따라가고 설명하는 점수는 작성 점수와 함께 움직였다([Mike Lopez 외, Relationships between reading, tracing and writing skills in introductory programming](https://doi.org/10.1145/1404520.1404531) (ICER '08, 2008, 101–112쪽 중 109–110쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/10806)); 인과 관계는 아니다). 코드를 읽는 능력과 판단의 관계는 §14.2가 다룬다.
 
 그 뒤의 수업 설계는 읽기에서 만들기로 가는 순서를 수업에 옮겼다. Lee 등은 2011년 중고등학생의 컴퓨팅 사고 프로그램들을 살펴본 뒤, 사용하기(use), 고치기(modify), 만들기(create)의 세 국면으로 된 틀을 제안했다([Irene Lee 외, Computational thinking for youth in practice](https://doi.org/10.1145/1929887.1929902) (ACM Inroads 2(1), 2011, 32–37쪽, 초록)). 영국의 PRIMM은 예측(Predict), 실행(Run), 탐구(Investigate), 수정(Modify), 제작(Make) 순으로 수업을 짠다. 13개 학교의 11–14세 학생 493명을 대조 집단 180명과 비교한 준실험에서 PRIMM 쪽의 사후 시험 평균이 높았다(3.284점 대 2.575점, p = .001, 효과 크기 r = .13; [Sue Sentance, Jane Waite, Maria Kallia, Teaching computer programming with PRIMM: a sociocultural perspective](https://doi.org/10.1080/08993408.2019.1608781) (Computer Science Education 29(2–3), 2019; 확인본: [저자 원고](https://qmro.qmul.ac.uk/xmlui/handle/123456789/57800) §4, §5.3, §7.1.2)).
 
@@ -261,7 +261,7 @@ def top_words_mine(text: str, n: int = 5) -> list[tuple[str, int]]:
 여기서는 여섯 단계를 하나씩 다시 본다. 단계마다 AI에게 받은 짧은 코드로 그 단계가 빠지는 장면을 보이고, 코드 밖의 일에서 AI에 기댄 뒤 드러난 실패를 하나씩 붙인다. 이어서 교육이 그 단계를 어떻게 훈련해 왔는지와 AI를 쓰는 환경에서 나온 최근 연구를 든다.
 
 ::: {.callout-note title="이 절의 코드 예시와 근거를 읽을 때"}
-코드 예시는 2026년 12월 3일(한국 시간) Claude Code 2.1.335에 요청 네 개를 앞의 예제와 같은 조건으로 보내 받은 답변이며, 원문과 실행 기록은 `ko/examples/14-2-learning-from-ai-code/failures/`에 있다. 네 답변 모두 이유나 주의할 점을 적었으므로, 아래에서 배움이 빠지는 원인은 AI가 설명하지 않은 데 있지 않다. 학습자가 다시 짠 코드와 예측은 설명을 위해 만든 것이다. 코드 밖의 사례와 AI 이전의 연구는 AI가 쓴 코드를 다루지 않으며, 연구와 사례를 단계에 배정한 것은 저자의 해석이다.
+코드 예시는 2026년 12월 3일(한국 시간) Claude Code 2.1.335에 요청 네 개를 앞의 예제와 같은 조건으로 보내 받은 답변이며, 원문과 실행 기록은 `ko/examples/14-3-learning-from-ai-code/failures/`에 있다. 네 답변 모두 이유나 주의할 점을 적었으므로, 아래에서 배움이 빠지는 원인은 AI가 설명하지 않은 데 있지 않다. 학습자가 다시 짠 코드와 예측은 설명을 위해 만든 것이다. 코드 밖의 사례와 AI 이전의 연구는 AI가 쓴 코드를 다루지 않으며, 연구와 사례를 단계에 배정한 것은 저자의 해석이다.
 :::
 
 ### 기억: 본 코드를 떠올려 쓰는 일 {#sec-learning-from-ai-code-remember}
@@ -483,7 +483,7 @@ def average(scores):
 ::: {.callout-note title="최근 연구: AI가 쓴 코드를 판단할 때 확신은 정확도를 따라가지 않았다"}
 Kaufman 등은 파이썬 프로그래머 86명에게 사람이 쓴 짧은 함수와 LLM이 생성한 검사문(사후 조건)을 보여 주고 검사문이 맞는지 판단하게 했다. 참가자들은 맞는 검사문의 73.9%를 맞다고 했지만 틀린 검사문은 49.0%만 틀렸다고 했다. 판단에 대한 확신은 0–5점 척도에서 3.98–4.14로 고르게 높았고, 검사문이 맞았는지도 참가자가 맞혔는지도 확신에 유의한 영향을 주지 않았다([Zhanna Kaufman 외, Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions](https://arxiv.org/abs/2607.08885v1) (arXiv:2607.08885v1, 게시: 2026-07-09, 동료 평가 전 사전 공개본, §3.1, §5, §6.1)).
 
-AI 코드 도우미를 쓴 참가자들이 덜 안전한 코드를 내고도 자기 답을 더 안전하다고 평가했다는 Perry 등의 실험도 같은 방향이며, 자세한 내용은 §14.1이 다룬다([Neil Perry 외, Do Users Write More Insecure Code with AI Assistants?](https://doi.org/10.1145/3576915.3623157) (CCS '23, 2023, 2785–2799쪽; 확인본: [arXiv:2211.03622v3](https://arxiv.org/abs/2211.03622v3) §4, §5, Figure 2)).
+AI 코드 도우미를 쓴 참가자들이 덜 안전한 코드를 내고도 자기 답을 더 안전하다고 평가했다는 Perry 등의 실험도 같은 방향이며, 자세한 내용은 §14.2가 다룬다([Neil Perry 외, Do Users Write More Insecure Code with AI Assistants?](https://doi.org/10.1145/3576915.3623157) (CCS '23, 2023, 2785–2799쪽; 확인본: [arXiv:2211.03622v3](https://arxiv.org/abs/2211.03622v3) §4, §5, Figure 2)).
 :::
 
 ### 창안: 빈 화면에서 계획하고 만드는 일 {#sec-learning-from-ai-code-create}
@@ -537,9 +537,9 @@ Hak 등은 평소 LLM을 쓰는 미국 서던캘리포니아대학교의 입문 
 
 연구진도 기법마다 블룸의 단계를 붙였고(같은 글 §3), 기법들이 단계에 깔끔하게 나뉜다는 뜻은 아니라고 적었다. 실행을 따라가는 Trace-and-Predict를 적용에 놓은 것은 이 꼭지와 같다. 이 꼭지는 Parsons 퍼즐을 원래 설계 목적에 따라 기억에 놓았으므로, 같은 형식의 Solve-Code-Puzzle에서만 배정이 다르다. AI 없이 푼 사후 과제 점수는 Lead-and-Reveal이 평균 58.3점으로 가장 높았고 Baseline은 31.5점이었지만, 일곱 번 비교한 것을 고려한 유의 기준 0.007에 못 미쳤고(p = .058), 기법을 셋으로 줄인 두 번째 연구(42명)에서도 차이는 유의하지 않았다. 연구진은 첫 연구의 참가자 수가 검정력에 부족했다고 보았다. 사후 과제는 훈련과 같은 날 치렀다(같은 글 §4.2.2, §4.3, §5, §6.2, §6.3, §7.1).
 
-AI를 쓰며 낯선 파이썬 라이브러리를 익힌 개발자 52명의 실험에서도, AI를 쓴 집단 안에서 개념을 묻거나 코드를 받은 뒤 이해를 위한 질문을 이어 간 사람들은 퀴즈 점수가 높았고, 코드 작성이나 디버깅을 통째로 맡긴 사람들은 낮았다([Judy Hanwen Shen, Alex Tamkin, How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245v3) (arXiv:2601.20245v3, 게시: 2026-11-23, §4.1, §4.3, §5.2, §6)). 유형마다 2–7명인 사후 분류이며, 실험의 전체 결과는 §14.1이 다룬다. 저자는 이를 이해를 붙든 사람과 창안(코드 작성)과 분석(디버깅)을 통째로 맡긴 사람의 차이로 읽는다.
+AI를 쓰며 낯선 파이썬 라이브러리를 익힌 개발자 52명의 실험에서도, AI를 쓴 집단 안에서 개념을 묻거나 코드를 받은 뒤 이해를 위한 질문을 이어 간 사람들은 퀴즈 점수가 높았고, 코드 작성이나 디버깅을 통째로 맡긴 사람들은 낮았다([Judy Hanwen Shen, Alex Tamkin, How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245v3) (arXiv:2601.20245v3, 게시: 2026-11-23, §4.1, §4.3, §5.2, §6)). 유형마다 2–7명인 사후 분류이며, 실험의 전체 결과는 §14.2가 다룬다. 저자는 이를 이해를 붙든 사람과 창안(코드 작성)과 분석(디버깅)을 통째로 맡긴 사람의 차이로 읽는다.
 
-<!-- [저자 확인 필요] 2026-12-04 저자 결정: Shen과 Tamkin 2026, Perry 등 2023, Lopez와 Lister의 읽기 연구는 §14.1이 자세히 다루고 §14.2는 한두 문장과 교차 참조만 둔다. §14.1 원고에 실제로 들어가는지 조장, §14.1 저자와 확인한다. v3는 앞선 판과 Anthropic 소개 글의 17%를 15.4%로 고쳤다. -->
+<!-- [저자 확인 필요] 2026-12-04 저자 결정: Shen과 Tamkin 2026, Perry 등 2023, Lopez와 Lister의 읽기 연구는 §14.2가 자세히 다루고 §14.3은 한두 문장과 교차 참조만 둔다. §14.2 원고에 실제로 들어가는지 조장, §14.2 저자와 확인한다. v3는 앞선 판과 Anthropic 소개 글의 17%를 15.4%로 고쳤다. -->
 
 연구 전체를 모은 결과도 아직 뚜렷하지 않다. Maier 등의 메타분석에서 학습 결과를 잰 10개 연구, 1,069명을 합친 효과 크기는 g = 0.14였고, 95% 신뢰구간이 −0.18에서 0.47까지로 0을 포함했다. 평가 때 AI를 쓸 수 없던 연구들만 모으면 g = −0.06이었다([Sebastian Maier 외, A meta-analysis of the effect of generative AI on productivity and learning in programming](https://arxiv.org/abs/2605.04779v1) (arXiv:2605.04779v1, 2026, 동료 평가 전 사전 공개본, 「Results」, Table 2)). 이 꼭지가 단계마다 제안한 활동은 AI 이전 연구의 원리를 AI가 쓴 코드에 옮긴 것이며, 그 효과를 따로 확인한 실험은 아직 찾지 못했다.
 
