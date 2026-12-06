@@ -109,7 +109,9 @@ Claude Certified 시험이 이 네 항목을 채점하는 것은 아니다. 시�
 
 ### 교육: AI를 허용하고 설명 면담을 둔 입문 과목 {#sec-assessment-evidence-education}
 
-AI를 아무 제한 없이 쓰게 하면 학습에 해가 될 수 있다는 실험이 있다. Hamsa Bastani 외가 고등학교 수학 수업에서 한 실험에서, GPT-4 기반 채팅 도구를 제한 없이 쓴 학생들은 연습 문제 점수가 48% 올랐지만 AI 없이 치른 시험에서는 AI를 쓰지 않은 학생들보다 17% 낮은 점수를 받았다([Hamsa Bastani 외, Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) (PNAS 122(26), 게시: 2025-06-25)). 이런 연구들은 §14.2에서 자세히 다룬다. 반대로 AI를 허용하면서 학생에게 자기 코드를 설명하게 한 수업도 있다.
+<!-- [저자 확인 필요] 2026-12-06 14장 중복 정리: Bastani 외 실험과 비슷한 연구들은 §14.2가 아니라 §14.3(「적용」 단계의 연구 상자와 「단계를 남기도록 설계한 도구와 수업」)이 자세히 다루므로, 이 문단의 「§14.2에서 자세히 다룬다」를 「§14.3에서」로 고쳤다. 확인한다. -->
+
+AI를 아무 제한 없이 쓰게 하면 학습에 해가 될 수 있다는 실험이 있다. Hamsa Bastani 외가 고등학교 수학 수업에서 한 실험에서, GPT-4 기반 채팅 도구를 제한 없이 쓴 학생들은 연습 문제 점수가 48% 올랐지만 AI 없이 치른 시험에서는 AI를 쓰지 않은 학생들보다 17% 낮은 점수를 받았다([Hamsa Bastani 외, Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) (PNAS 122(26), 게시: 2025-06-25)). 이런 연구들은 §14.3에서 자세히 다룬다. 반대로 AI를 허용하면서 학생에게 자기 코드를 설명하게 한 수업도 있다.
 
 미국 유타주립대학교의 Peter Fowles 외는 입문 프로그래밍 과목을 세 학기에 걸쳐 비교했다([Peter Fowles 외, Allowing Generative AI in CS1 with Code Review Interviews and a Flipped Classroom](https://arxiv.org/abs/2605.21374) (arXiv, 게시: 2026-05-20, 개정: 2026-10-08)). 2025년 가을 학기에는 수강생 96명에게 과제에서 AI 사용을 허용하는 대신, 매주 과제를 낸 뒤 훈련받은 조교와 15분간 자기 코드를 설명하는 코드 리뷰 면담을 의무로 하고, 개념 학습은 수업 밖에서 하는 거꾸로 수업(flipped classroom)을 함께 도입했다. AI를 금지했던 이전 학기들과 비교했을 때 시험 평균 점수에는 통계적으로 유의한 변화가 없었다. 같은 학기에 과제 입력 중 붙여 넣은 문자의 비율은 크게 늘어, 학생들이 AI를 더 많이 썼음을 보여 주었다. 무작위로 집단을 나눈 실험이 아니고 'AI만 허용하고 면담은 없는' 집단도 없어서 면담만의 효과를 따로 떼어 낼 수는 없다. 따라서 이 결과는 AI를 허용하더라도 설명 면담을 함께 두었을 때 시험 성적이 떨어지지 않았다는 뜻으로만 읽어야 한다.
 

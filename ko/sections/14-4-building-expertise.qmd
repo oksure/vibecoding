@@ -14,9 +14,11 @@ AI의 능력이 눈에 띄게 발전하면서 AI가 짜 준 코드를 그대로 
 
 AI는 이 조건에 양쪽으로 작용한다. 피드백 면에서는 강력한 도구다. 코드를 붙여 넣고 무엇이 문제인지 물으면 몇 초 안에 설명이 돌아오고, 같은 개념을 다른 예로 다시 설명해 달라고 할 수도 있다. 반면 AI를 통해 코드를 짜다 보면 스스로 생각하는 시간이 없어지게 된다. 막히는 순간 답을 요청할 수 있으면, 막힌 상태에서 스스로 원인을 찾아보는 연습이 일어나지 않는다. 실제로 새 라이브러리를 AI와 함께 익힌 개발자들은 직접 코딩한 개발자들보다 코드 읽기, 디버깅, 개념 이해를 묻는 퀴즈에서 낮은 점수를 받았다.[^c144-shen] 이 능력들은 모두 AI가 쓴 코드를 검토하고 고치는 데 필요한 능력이다. AI에 기대어 배우면 AI의 코드를 판단할 능력이 덜 자라고, 판단하지 못하니 다시 AI에 기대게 된다. 이해부채는 이렇게 불어난다.
 
-필자는 이 문제가 쉬운 일을 맡길 때보다 높은 수준의 사고를 맡길 때 더 크다고 본다. 대학생의 Claude 사용 기록을 분석한 Anthropic의 보고서에서도, 학생과의 대화에서 Claude가 수행한 일의 약 70%가 블룸의 교육 목표 분류에서 가장 높은 단계인 창조와 분석에 해당했다.[^c144-anthropic] 전문가와 초보자를 가르는 것은 문법을 아는지보다, 문제가 생겼을 때 어디를 의심해야 하는지 아는 감각이다. 이 감각은 가설을 세우고, 로그를 확인하고, 가설이 틀리면 다른 곳을 의심하는 과정을 여러 번 거치며 생긴다. 그런데 "왜 안 되는지" 자체를 AI에게 물으면 고쳐진 코드는 남지만 원인을 좁혀 가던 사고 과정은 남지 않는다. 설계 판단도 마찬가지다. 왜 이 자료 구조를 골랐는지, 오류를 어디서 처리할지 직접 고민해 본 사람만 다른 상황에서도 비슷한 판단을 내릴 수 있다.
+필자는 이 문제가 쉬운 일을 맡길 때보다 높은 수준의 사고를 맡길 때 더 크다고 본다. 대학생의 Claude 사용 기록을 분석한 Anthropic의 보고서에서도, 학생과의 대화에서 Claude가 수행한 일의 약 70%가 블룸의 교육 목표 분류(§14.3)에서 상위 단계에 속하는 창안과 분석에 해당했다.[^c144-anthropic] 전문가와 초보자를 가르는 것은 문법을 아는지보다, 문제가 생겼을 때 어디를 의심해야 하는지 아는 감각이다. 이 감각은 가설을 세우고, 로그를 확인하고, 가설이 틀리면 다른 곳을 의심하는 과정을 여러 번 거치며 생긴다. 그런데 "왜 안 되는지" 자체를 AI에게 물으면 고쳐진 코드는 남지만 원인을 좁혀 가던 사고 과정은 남지 않는다. 설계 판단도 마찬가지다. 왜 이 자료 구조를 골랐는지, 오류를 어디서 처리할지 직접 고민해 본 사람만 다른 상황에서도 비슷한 판단을 내릴 수 있다.
 
-AI 회사들도 사용자가 AI에 기대어 코드를 숙지하지 못하고 전문성을 기르지 못하는 문제를 해결하기 위해 학습을 돕는 기능을 내놓기 시작했다. OpenAI는 2025년 7월 답 대신 단계별 안내를 주는 ChatGPT 학습 모드를,[^c144-openai] Google은 같은 해 8월 Gemini의 Guided Learning을 공개했다.[^c144-google] 코딩 도구인 Claude Code에도 반복적인 구현은 AI가 맡고 사용자가 직접 써야 할 부분을 비워 두는 Learning 출력 스타일이 있다.[^c144-claude]
+<!-- [저자 확인 필요] 2026-12-06 14장 중복 정리: 이 문단의 ChatGPT study mode, Gemini Guided Learning, Claude Code Learning 출력 스타일은 §14.3 「단계를 남기도록 설계한 도구와 수업」이 1차 출처와 효과 연구까지 자세히 다루므로, 세 문장을 두 문장으로 줄이고 §14.3을 가리키게 했다. 각주 c144-openai, c144-google, c144-claude는 본문에서 쓰지 않게 되어 지웠다. 바로 위 문단은 블룸 분류의 용어를 §14.3에 맞춰 「가장 높은 단계인 창조와 분석」을 「상위 단계에 속하는 창안과 분석」으로 고쳤다(여섯 단계 중 분석은 넷째, 창안은 여섯째). c144-shen 각주에는 실험의 자세한 결과를 다루는 §14.2를 가리키는 문장을 더했다. 주장은 바꾸지 않았다. 확인한다. -->
+
+AI 회사들도 사용자가 AI에 기대어 코드를 숙지하지 못하고 전문성을 기르지 못하는 문제를 해결하기 위해 학습을 돕는 기능을 내놓기 시작했다. 답 대신 질문과 단계별 안내를 주는 학습 모드와, 사용자가 직접 써야 할 부분을 비워 두는 코딩 도구의 출력 스타일이 그 예다. 도구별 동작과 효과를 잰 연구는 §14.3이 다룬다.
 
 이런 기능을 의미 있게 쓰려면, 코딩에 AI를 어떻게 활용할지에 대한 사람의 의식적인 고민이 먼저 있어야 한다. 학습 모드를 켜 두어도 어떤 일을 직접 해 보아야 하는지 모르면, 비워 둔 자리를 다시 AI에게 채워 달라고 하게 된다. 이어지는 절들은 그 고민의 기준을 다룬다.
 
@@ -141,14 +143,8 @@ AI가 써 준 코드를 이해하지 못한 채 쓰면 이해부채가 쌓이고
 
 [^c144-ericsson]: [K. Anders Ericsson, Ralf Th. Krampe, Clemens Tesch-Römer, The role of deliberate practice in the acquisition of expert performance](https://doi.org/10.1037/0033-295X.100.3.363) (Psychological Review 100(3), 1993).
 
-[^c144-shen]: [Judy Hanwen Shen, Alex Tamkin, How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245) (arXiv, 2026, 사전 공개본).
+[^c144-shen]: [Judy Hanwen Shen, Alex Tamkin, How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245) (arXiv, 2026, 사전 공개본). 이 실험의 자세한 결과는 §14.2가 다룬다.
 
 [^c144-anthropic]: [Anthropic, Anthropic Education Report: How university students use Claude](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude) (게시: 2025-04-08). 대학 이메일 계정의 학업 관련 대화 574,740건을 분석했으며, 학습 결과는 측정하지 않았다.
-
-[^c144-openai]: [OpenAI, Introducing study mode](https://openai.com/index/chatgpt-study-mode/) (게시: 2025-07-29).
-
-[^c144-google]: [TechCrunch, Google takes on ChatGPT's Study Mode with new 'Guided Learning' tool in Gemini](https://techcrunch.com/2025/08/06/google-takes-on-chatgpts-study-mode-with-new-guided-learning-tool-in-gemini/) (게시: 2025-08-06).
-
-[^c144-claude]: [Anthropic, Output styles](https://code.claude.com/docs/en/output-styles) (Claude Code Docs, 「Learning」; 확인: 2026-12-01; 문서에 기능 도입 버전 표기 없음).
 
 [^c144-kalyuga]: [Slava Kalyuga, Paul Ayres, Paul Chandler, John Sweller, The Expertise Reversal Effect](https://doi.org/10.1207/S15326985EP3801_4) (Educational Psychologist 38(1), 2003).
