@@ -47,7 +47,7 @@ authoritative-lang: ko
 
 제6부
 - 16장: 
-- 17장: 
+- 17장: 권치혁, 전용주, 정민수, 김현우
 - 18장: 
 
 ::: {.callout-note}
