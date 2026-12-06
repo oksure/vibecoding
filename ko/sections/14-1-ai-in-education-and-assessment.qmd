@@ -1,2 +1,186 @@
-# §14.1 AI 시대의 교육과 평가 {.unnumbered}
+<!-- authoritative-lang: ko -->
+<!-- 담당: 차은성. 집필 상태: 1차 초안 -->
 
+# §14.1 AI 시대의 교육과 평가 {#sec-ai-in-education-and-assessment .unnumbered}
+
+Anthropic의 성능 최적화 팀은 2024년 초부터 지원자에게 집에서 푸는 과제(take-home test)를 냈다. 가상의 가속기에서 돌아가는 코드를 제한 시간 안에 최적화하는 과제였고, 1,000명이 넘는 지원자가 이 과제를 풀었다. 그런데 새 Claude 모델이 나올 때마다 과제를 다시 만들어야 했다. 같은 제한 시간을 주었을 때 Claude Opus 4는 대부분의 지원자보다 높은 점수를 냈고, Claude Opus 4.5는 가장 뛰어난 지원자와 같은 점수를 냈다. 과제를 설계한 Tristan Hume은 제한 시간 안에서는 최상위 지원자의 결과물과 가장 뛰어난 모델의 결과물을 구분할 방법이 없어졌다고 적었다("we no longer had a way to distinguish between the output of our top candidates and our most capable model")([Anthropic, Designing AI-resistant technical evaluations](https://www.anthropic.com/research/AI-resistant-technical-evaluations) (게시: 2026-01-21)).
+
+일부 동료는 AI 사용을 금지하자고 했지만 Hume은 그 제안을 받아들이지 않았다. 금지를 지키게 하기도 어렵고, 실제 업무처럼 AI를 쓸 수 있는 환경에서도 사람이 실력을 드러낼 방법이 있어야 한다고 보았기 때문이다. 세 번째로 만든 과제는 아주 작고 제약이 심한 명령어 집합으로 푸는 퍼즐이다. 모델이 학습 자료에서 비슷한 문제를 많이 보았을 법한 최적화 문제 대신 낯선 문제를 골랐고, 디버깅 도구는 일부러 주지 않았다. 출력문을 직접 넣어 가며 확인할지, 코딩 모델에게 디버거를 만들게 할지 정하는 판단까지 평가에 넣었다.
+
+AI가 결과물을 대신 만들 수 있게 되면 결과물만으로는 그것을 낸 사람의 실력을 알기 어려워진다. 코드를 쓰는 비용이 줄어도 그 코드를 확인하는 비용은 남는다는 점은 §8.4에서 보았다. 사람을 평가할 때도 마찬가지로, 결과물을 받은 뒤 그것을 낸 사람이 내용을 이해하는지 확인하는 일이 남는다. 그렇다면 학교와 기업은 이제 무엇을 보고 사람을 평가하려 하는가? 그리고 바뀐 평가는 실제로 효과가 있는가?
+
+## 한국의 AI 부정행위와 제출물 평가의 한계 {#sec-assessment-output-signal}
+
+2025년 10월 연세대학교의 「자연어처리와 ChatGPT」 과목에서는 수강생 600여 명이 비대면으로 중간고사를 치렀고, AI를 이용한 부정행위가 드러나 40명 정도가 자수했다. 담당 교수는 적발된 학생을 모두 0점 처리하고, 자수 기회를 주었는데도 부인한 학생은 학칙에 따라 유기정학을 추진하겠다고 밝혔다([YTN, 연세대 작년에도 AI 단체 커닝 정황 포착](https://www.ytn.co.kr/_ln/0103_202511101644588132) (게시: 2025-11-10)).
+
+평가하는 쪽도 AI를 쓴다. 서울시교육청교육연구정보원의 조사에서 담임교사 1,779명 중 60.8%가 학급 운영에 생성형 AI를 쓰고 있었고, 이 가운데 58.3%는 학생 활동을 평가하고 의견을 작성할 때 AI를 이용했다([뉴시스, 서울 중·고생 95% "생성형 AI 써봤다"…교사 93% "의존 걱정돼"](https://v.daum.net/v/20260111071208949) (게시: 2026-01-11)). 학교생활기록부(학생부)의 평가 문장은 대학 입시에서 학생을 판단하는 기록이다. 그 문장을 AI의 도움을 받아 쓴다면, 기록이 학생을 얼마나 정확히 보여 주는지도 따져 보아야 한다. 교육부는 학생부를 작성할 때 AI를 보조 수단으로 쓰는 것은 허용하되 기재 내용의 책임은 교사에게 있다고 안내했다([한국경제, 학생부 작성때 AI 허용…책임은 교사 몫](https://www.hankyung.com/article/2025081018181) (게시: 2025-08-10)).
+
+2026년에는 입시 시험장에서도 AI 기기를 쓴 부정행위가 적발되었다. 10월 서울시립대학교와 연세대학교의 수시 논술 시험장에서 AI 기능이 있는 스마트안경을 쓴 수험생이 적발되었고, 교육부는 이를 입학 취소 사유로 명시하는 방안을 추진했다([서울신문, 수시 논술시험장서 'AI 안경' 또 적발… 수능 감독 체계 '경고등'](https://www.seoul.co.kr/news/society/education-news/2026/10/14/20261014008009) (게시: 2026-10-14)). 11월 대학수학능력시험(수능)에서 적발된 부정행위는 474건으로 전년의 279건보다 70%가량 늘었다. 이 가운데 스마트기기 관련 부정행위는 31건에서 112건으로 3.6배가 되었고, 교육부는 시험장 입구에서 금속탐지기 등으로 기기 반입을 막는 방안을 추진한다고 밝혔다([연합뉴스, 올수능 부정행위 474건 70% 급증…스마트기기 적발 작년의 3.6배(종합)](https://supple.kr/news/cmwyl0uqs7dsakwp8nxc3iiv7) (게시: 2026-11-27; 서플 게재본)).
+
+단속도 어렵지만, 더 큰 문제는 제출된 답안과 기록이 그것을 낸 사람의 이해를 얼마나 보여 주는지 알기 어려워졌다는 점이다. 이스라엘 바르일란대학교의 David Sarne 외는 운영체제 수업의 학생 247명에게 자기가 제출한 코드에 대해 AI 시험관과 16분 동안 글로 문답하게 했다([David Sarne 외, Explain Your Code: AI-Based Examination at Class Scale](https://arxiv.org/abs/2611.26836) (arXiv, 게시: 2026-11-19)). 시험관은 제출물의 특정 줄을 짚어 질문 세 개를 던지고, 답에 따라 난이도를 조절했다. 문답 점수는 같은 제출물의 코드 품질 점수와 거의 관계가 없었다(스피어만 상관계수 −0.073). 반면 문답 한 번의 점수는 학생의 학점 평균과 0.419의 상관을 보였다. 연구진은 이를 문답 점수가 코드 품질 점수와 달리 학생의 전반적인 학업 수준과 관련된다는 뜻으로 해석했다. 자동 테스트 점수는 대부분 만점에 가까워 학생을 구분하지 못했다. 사전 공개본이고 한 대학의 한 과목에서 나온 결과이므로 일반화에는 조심해야 한다. 그래도 이 과목에서는 제출한 코드에 매긴 점수와 그 코드에 대한 이해를 물은 점수가 서로 다른 것을 재고 있었다.
+
+## 학교의 평가 변화 {#sec-assessment-schools}
+
+학교의 대응은 크게 두 갈래다. 한쪽은 AI를 쓸 수 없는 자리에서 학생을 직접 확인한다. 다른 쪽은 AI 사용을 허용하는 대신 학생이 자기 결과물을 설명하게 한다.
+
+### AI 없이 직접 확인하는 방식 {#sec-assessment-schools-in-person}
+
+고려대학교에서는 2025년 2학기에 비대면 시험의 부정행위가 잇따라 드러났다. 10월에는 비대면 교양 강의의 시험에서 일부 학생이 카카오톡 오픈채팅방으로 문제와 답을 공유해 시험이 무효가 되었고, 11월에는 공과대학 전공 수업의 온라인 퀴즈에서 일부 학생이 여러 번 다시 응시한 사실이 드러나 시험이 취소되었다([뉴시스, 고려대 AI 부정행위 파문…대자보 "정직한 학생 노력 휴지조각 취급"](https://www.newsis.com/view/NISX20251126_0003418538) (게시: 2025-11-26)). 두 사건의 직접적인 수단은 AI가 아니었다. 그러나 같은 시기 다른 대학의 AI 부정행위와 함께 보도되었고, 이런 논란 속에서 고려대는 2학기 기말고사부터 대면 시험을 원칙으로 내세웠다([헤럴드경제, '커닝'과의 전쟁 벌이는 상아탑…'AI'가 바꾼 기말고사 풍경](https://v.daum.net/v/20251212064653744) (게시: 2025-12-12)).
+
+미국 스탠퍼드대학교는 1921년부터 100년 넘게 학생의 명예 규약(Honor Code)을 믿고 감독관 없이 시험을 치러 왔다. 감독 논의는 ChatGPT가 나오기 전부터 있었지만, 학내 시범 운영안이 통과되는 데 ChatGPT의 등장이 큰 역할을 했다는 한 교수의 말이 학생 신문에 실렸다([Stanford Daily, Stanford to begin proctoring following pilot program](https://stanforddaily.com/2026/05/20/stanford-to-begin-proctoring/) (게시: 2026-05-20)). 2026년 봄 교수평의회와 학부생 의회, 대학원생 의회는 시범 운영 결과를 바탕으로 모든 수업에서 시험 감독을 허용하는 안을 통과시켰고, 2026년 9월 1일부터 교수가 시험을 감독할 수 있게 되었다. 감독을 의무로 정한 것은 아니며, 감독할지는 학과와 교수가 정한다([Stanford Daily, Faculty Senate authorizes exam proctoring, hears questions on White Plaza altercation](https://stanforddaily.com/2026/04/24/faculty-senate-authorizes-exam-proctoring-hears-questions-on-white-plaza-altercation/) (게시: 2026-04-24); [Stanford Student Affairs, Updates to Stanford’s Policy on Proctoring & the Adoption of a Proctoring Bylaw](https://studentaffairs.stanford.edu/news/updates-stanfords-policy-proctoring-adoption-proctoring-bylaw) (게시: 2026-05-29)).
+
+KAIST는 입시에서 대면 확인의 비중을 키웠다. 2027학년도 기준으로 수능 성적만으로 뽑는 수능 우수자 전형은 15명으로 전체 모집 인원의 1% 남짓인데, 2028학년도부터는 이 전형마저 없앤다. 가장 많은 학생을 뽑는 일반전형에서는 서류 통과자를 대상으로 대면 면접을 하고, 면접 반영 비율이 60%에 이른다. 배충식 총장은 그 이유를 이렇게 설명했다. "면접에서도 정답만이 아니라 개념과 풀이과정 같은 사고 과정을 본다. 그 자리에서 자신의 말로 설명해야 하기 때문에 AI가 대신하기 어렵다."([중앙일보, [최준호의 직격인터뷰] "수능 우수자전형 완전 폐지하고, 입학부터 창업 교육할 것"](https://www.koreadaily.com/article/20261125071636409) (게시: 2026-11-25)) 같은 인터뷰에서 그는 교과목을 학습 목표에 따라 AI 없이 배우는 단계, AI를 쓰되 판단은 학생이 하는 단계, AI로 결과물을 만드는 단계로 나누어 2027년 3월부터 적용하려고 준비 중이라고 밝혔다.
+
+### AI를 허용하고 설명을 확인하는 방식 {#sec-assessment-schools-explain}
+
+반대쪽 끝에는 AI를 수업의 기본 도구로 받아들인 과목들이 있다. 스탠퍼드의 CS146S 「The Modern Software Developer」는 코딩 에이전트에게 맥락을 주고, 요구사항을 실행 가능한 명세로 바꾸고, 사람과 에이전트가 함께 계획하고 만들고 평가하는 작업 흐름을 가르치는 3학점 과목이다([Stanford University, CS146S: The Modern Software Developer](https://themodernsoftware.dev/) (확인: 2026-12-06)). 2025년 가을 처음 열렸을 때 성적은 기말 프로젝트 80%, 주간 과제 15%, 참여 5%였다. 2026년 가을에는 기말 프로젝트를 50%로 줄이고 오픈소스 기여 30%를 새로 넣었다. 강사 Mihail Eric을 인터뷰한 Latent Space는 이 변화를 이렇게 소개했다. 코딩 에이전트가 작년 과제를 프롬프트 한 번에 끝낼 수 있게 되자, 학생이 낯선 저장소를 익히고 수정을 제안한 뒤 그 수정을 병합할 사람에게 설명하게 했다는 것이다("Students have to learn an unfamiliar repo, propose a change, and explain the patch to the person who might merge it")([Latent Space, How Stanford Teaches AI-Native Engineering (Mihail Eric 인터뷰)](https://latent.space/p/one_million_ai_engineer_special_how_stanford_teaches_ai-native_engineering_mihail_eric_monaco/) (게시: 2026-11-08)). 강의 사이트에는 협력하는 오픈소스 AI 프로젝트 목록이 따로 있고, 학생의 수정은 수업 조교가 아닌 그 프로젝트의 관리자(maintainer)가 검토한다. 코드는 AI가 써 줄 수 있어도, 학생은 처음 보는 프로젝트의 관리자에게 이 수정이 왜 필요한지 설명하고 리뷰에 답해야 한다. 병합까지 되어야 점수를 받는지 같은 세부 채점 기준은 공개되지 않았다.
+
+카네기멜런대학교(CMU)의 15-113 「Effective Coding with AI」도 AI 사용을 허용한다([Carnegie Mellon University, 15-113 + 15-114: Effective Coding with AI](https://www.cs.cmu.edu/~113/) (확인: 2026-12-06)). 학생은 의미 있는 AI 사용을 코드 주석과 보고서에 기록하고, AI가 만든 코드를 자기 말로 설명해야 한다. 금지되는 것은 설명하지 못하는 AI 코드를 내는 일이다. 성적의 20%를 차지하는 구술 평가는 프로젝트가 끝날 때마다 조교와 모의 취업 면접 형식으로 치르며, 주로 작업 과정과 투명성, 자기 작업에 대한 주인의식을 본다. 강의 계획서는 채점 원칙을 이렇게 적었다. "Code doesn't need to be production-perfect, but you must understand it and be able to explain your choices."(코드가 실서비스 수준으로 완벽할 필요는 없지만, 그 코드를 이해하고 자기 선택을 설명할 수 있어야 한다.)
+
+같은 대학에서 「Machine Learning in Production」을 가르치는 Christian Kästner도 비슷한 결론에 이르렀다. 그는 AI 에이전트가 자기 과목의 과제를 모두 풀 수 있게 되자 평가 대부분을 다시 설계했다고 썼다([Christian Kästner, How I changed teaching after AI managed to do all my homework assignments](https://thelastsoftwareengineer.substack.com/p/how-i-changed-teaching-after-ai-managed) (게시: 2026-09-23)). 필기시험과 구술시험을 뺀 모든 곳에서 AI 사용을 허용하되, 집에서 하는 과제로는 더 이상 이해를 평가하지 않고 조교와의 대화, 시험, 시연 영상으로 확인한다. 그는 학생에게 가르치려는 내용은 거의 바꾸지 않았고, 이해를 확인하는 방법을 바꾸었다고 했다.
+
+| 사례 | AI 사용 | 바꾼 평가 방식 | 확인하려는 것 |
+| --- | --- | --- | --- |
+| 고려대 (2025) | 시험에서 제한 | 2학기 기말고사부터 대면 시험 원칙 | 본인이 직접 푼 답안인가 |
+| 스탠퍼드 대학 전체 (2026) | 시험에서 제한 | 100년 넘은 무감독 시험 전통을 바꿔 감독 허용 | 본인이 직접 푼 답안인가 |
+| KAIST 입시 (2027–2028학년도) | 면접에서 쓸 수 없음 | 수능 우수자 전형 폐지, 대면 면접 비중 확대 | 사고 과정을 자기 말로 설명하는가 |
+| 스탠퍼드 CS146S (2026) | 허용 | 성적의 30%를 실제 오픈소스 기여로 | 관리자에게 설명할 수 있을 만큼 자기 수정을 이해하는가 |
+| CMU 15-113 (2026) | 허용, 사용 기록 필수 | 프로젝트마다 모의 면접식 구술 평가 | 자기 코드와 선택을 설명하는가 |
+
+그렇다면 AI가 이만큼 깊이 들어온 대학은 무엇을 가르치고 무엇을 평가해야 할까? 표의 다섯 사례 가운데 두 곳은 본인이 직접 풀었는지를 확인하고, 세 곳은 학생이 사고 과정이나 자기 코드를 설명하게 한다. 방식은 달라도 학생이 갖춰야 할 것은 비슷하다. AI 없이 직접 풀든 AI와 함께 만든 코드를 설명하든, 학생은 그 내용을 스스로 이해하고 맞는지 판단할 수 있어야 한다. 배충식 총장의 말로는 "기본 원리가 탄탄해야 AI가 틀렸을 때 알아챌 수 있다". AI가 쓴 코드를 읽고 다시 짜 보며 이해로 바꾸는 구체적인 훈련법은 §14.3에서 다룬다.
+
+## 기업의 채용 변화 {#sec-assessment-hiring}
+
+### 청년 고용 지표 {#sec-assessment-hiring-signals}
+
+채용 시장의 변화는 입문 일자리에서 먼저 나타났다. 한국은행에 따르면 2022년부터 2026년까지 4년간 청년층(15–29세) 일자리는 28만 5천 개 줄었고, 이 가운데 26만 8천 개(기여율 94%)가 AI 노출도가 높은 업종에서 줄었다([한국은행, 청년고용 위축, AI탓인가? 변화하는 경력 사다리와 대응 과제](https://www.bok.or.kr/portal/bbs/P0002353/view.do?menuNo=200433&nttId=11063845) (BOK 이슈노트 제2026-19호, 게시: 2026-08-18)). 정보서비스업(−31.4%), 출판업(−27.4%), 컴퓨터 프로그래밍업(−16.6%)에서 청년 고용이 크게 줄었는데, 같은 업종의 50대 고용은 오히려 늘었다. 보고서는 AI가 사람의 일을 대신하는 자동화 방식으로 쓰인 업종일수록 청년 고용이 많이 줄었고, 사람의 일을 보조하는 증강 방식으로 쓰인 업종에서는 이런 패턴이 나타나지 않았다고 분석했다.
+
+미국에서도 비슷한 흐름이 관찰되었다. Erik Brynjolfsson 외는 급여 처리 회사 ADP의 미국 근로자 수백만 명분 자료를 2026년 6월까지 분석했다([Erik Brynjolfsson, Bharat Chandar, Ruyu Chen, Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) (Stanford Digital Economy Lab, 개정: 2026-08-12)). AI 노출 직종의 22–25세 고용은 노출이 적은 직종의 또래와 같은 속도로 움직였다면 있었을 수준보다 19% 낮았고, 경력자에게서는 이런 격차가 보이지 않았다. 연구진은 이 격차가 해고보다 젊은 층을 덜 뽑는 방식으로 생겼고, AI가 일을 대신하는 방식으로 쓰이는 직종에 몰려 있으며, 일을 보조하는 방식으로 쓰이는 직종에서는 고용이 그대로이거나 늘었다고 보고했다. 연구진은 이 결과가 인과 효과를 추정한 것은 아니며, 변화를 일찍 보여 주는 서술적 지표라고 밝혔다.
+
+두 자료는 AI가 사람의 일을 대신하는 곳에서 청년 고용이 줄고, 일을 보조하는 곳에서는 그렇지 않았다는 점에서 같은 모습을 보인다. 둘 다 AI가 원인이라고 단정하지는 않는다. 저자는 이 차이가 기업이 신입을 뽑는 기준과 이어진다고 본다. AI가 혼자 처리할 수 있는 입문 업무를 신입에게 맡길 이유가 줄어들수록, 기업이 신입에게 기대하는 것은 AI와 함께 일하면서 그 결과를 검토하고 책임지는 능력에 가까워진다.
+
+### 채용 절차의 AI 도입 {#sec-assessment-hiring-ai-tools}
+
+AI는 채용 절차 자체에도 들어왔다. 고용노동부와 한국고용정보원이 매출액 상위 500대 기업에 물은 조사에서, 응답한 396개 기업 중 21.7%(86개)가 직원 채용에 AI 도구를 쓰고 있었다([고용노동부, 인공지능(AI) 활용한 채용도 똑똑하고 공정하게!](https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18662) (2025년 기업 채용동향조사 2차 발표, 게시: 2025-11-28)). 주된 용도는 AI 기반 인적성 또는 역량 검사(69.8%), 지원 서류 검토(46.5%), AI 면접과 대면 면접의 결과 활용(46.5%)이었다. 여기서 AI 역량 검사는 AI가 진행하고 분석하는 검사를 말하며, 지원자의 AI 활용 능력을 재는 시험과는 다르다. 같은 조사에서 취업을 준비하며 AI 도구를 써 본 청년은 42.3%였고, 그중 77.2%가 자기소개서와 이력서 작성에 썼다. 서류를 쓰는 지원자와 서류를 검토하는 기업이 모두 AI를 쓰고 있었다.
+
+### 평가 방식을 공개한 회사들 {#sec-assessment-hiring-cases}
+
+대부분의 회사는 평가 방식을 자세히 공개하지 않는다. Canva, Zapier, 크래프톤은 평가 방식을 비교적 구체적으로 공개한 경우다.
+
+호주의 디자인 플랫폼 회사 Canva는 AI 도구에 기존 코딩 면접 문제를 풀게 해 보니 몇 초 만에 정확하고 설명까지 잘 달린 답을 냈다고 밝혔다([Simon Newton, Yes, You Can Use AI in Our Interviews. In fact, we insist](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/) (Canva Engineering Blog, 게시: 2025-06-11)). 그래서 백엔드와 프런트엔드 엔지니어 채용의 컴퓨터 과학 기초 면접을, 지원자가 평소 쓰는 AI 도구로 실제 제품에 가까운 과제를 푸는 면접으로 바꾸었다. 과제는 "붐비는 공항의 이착륙을 관리하는 제어 시스템을 만들라"처럼 일부러 모호하고 복잡하게 낸다. 면접관은 언제 어떻게 AI를 쓰는지, 모호한 요구사항을 나누는지, AI가 만든 코드의 문제를 찾아 고치는지, 결과가 실서비스 기준에 맞는지를 본다. 시범 운영에서 좋은 평가를 받은 지원자는 제품 요구사항을 되묻고, 범위가 분명한 하위 작업에 AI를 쓰면서 전체 해법은 직접 통제하고, AI가 만든 코드를 비판적으로 검토해 고쳤다. Canva는 AI 경험이 적은 지원자가 어려움을 겪은 이유를 코딩 실력에서 찾지 않았다. 이들에게는 AI를 이끌고, AI의 제안이 최선이 아닐 때 이를 알아차리는 판단력이 모자랐다.
+
+업무 자동화 회사 Zapier는 지원서, 1차 면접, 실기 시험, 임원 면접의 네 단계 모두에서 AI 활용 능력을 본다([Zapier, Raising the AI fluency bar for every Zapier hire](https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/) (게시: 2026-03-31)). 평가 요소는 AI에 대한 태도, 활용 전략, 실제로 만드는 능력에 2026년부터 책임(accountability)을 더한 네 가지다. 실기 시험에서는 지원자가 프롬프트를 쓰고, AI의 출력에 반박하고, 결과에 맞춰 방향을 바꾸는 모습을 지켜본다. 책임 항목에 대해서는 시작하기 전에 좋은 결과가 무엇인지 정의하고, 출력을 비판적으로 평가하고, 배포 전에 잘못된 부분을 잡아내고, AI 작업 흐름의 결과를 책임지는 사람을 뽑겠다고 설명했다. 회사가 내세운 문장은 "With AI, you can delegate the work, but not the accountability."(AI에게 일은 맡길 수 있어도 책임은 맡길 수 없다)이다. 책임 항목을 어떻게 채점하는지는 공개하지 않았다.
+
+국내에서는 크래프톤이 자체 개발한 평가 도구 코파 프로브(Cofa-Probe)를 채용 연계형 해커톤에서 처음 시험했다([데일리안, 'AI 일머리' 본다…크래프톤이 만든 AI 시대 인재 검증법](https://www.dailian.co.kr/news/view/1684386/) (게시: 2026-08-31)). 지원자는 현업과 비슷하게 설계된 과제를 여러 AI 에이전트와 함께 수행하고, 이 과정에서 소스코드뿐 아니라 AI와 주고받은 대화, 프롬프트, 도구 설정, 검증 실행 기록이 수집된다. 평가자는 문제 정의와 우선순위, AI 지시의 품질, 근거 탐색과 의사결정, 반복 개선과 오류 복구, 결과 검증을 본다. 보도에 따르면 같은 결과물을 만들더라도 AI에 어떤 역할과 맥락을 주었는지, 잘못된 답을 어떻게 발견하고 접근법을 고쳤는지에 따라 평가가 달라질 수 있다.
+
+| 회사 | 과제와 AI 사용 | 공개된 평가 항목 |
+| --- | --- | --- |
+| Canva | 모호한 실제형 과제, AI 사용 필수 | AI를 쓸 때와 방법, 요구사항 분해, AI 코드의 오류 수정, 실서비스 기준 |
+| Zapier | 지원서부터 임원 면접까지, 실기는 실시간 관찰 | AI 출력에 반박하고 고치는가, 결과를 비판적으로 검토하고 책임지는가 |
+| 크래프톤 | 현업형 과제를 여러 AI 에이전트와 수행 | 문제 정의, AI 지시 품질, 오류 복구, 결과 검증과 그 과정의 기록 |
+
+세 회사 모두 결과물과 함께 그 결과물에 이른 과정을 본다. 도입에서 본 Anthropic의 새 과제가 디버깅 도구를 어떻게 마련할지 정하는 판단까지 평가한 것도 같은 흐름이다. 그렇다면 기업이 말하는 AI 활용 능력은 구체적으로 무엇인가? 공개된 평가 항목을 모아 보면, 어떤 일을 AI에 맡길지 정하고, 모호한 요구를 나누어 지시하고, AI의 출력을 검토해 고치고, 그 결과에 책임지는 능력이다. 이 능력은 결과물만 받아 보아서는 확인할 수 없다. 그래서 회사들은 지원자가 AI와 일하는 모습을 직접 보거나 그 과정의 기록을 모으는 쪽으로 평가를 바꾸었다.
+
+## AI 회사가 정의한 AI 활용 능력 {#sec-assessment-ai-fluency}
+
+AI를 만드는 회사는 이 능력을 자격시험으로 만들었다. Anthropic의 Claude Certified는 고객사에 Claude를 도입하는 사람을 위한 역할별 자격시험으로, Associate, Developer, Architect 등급의 Foundations 시험과 Architect 등급의 Professional 시험으로 나뉜다([Anthropic, Four role-based certifications for the people who put Claude to work for customers](https://claude.com/resources/articles/four-role-based-claude-certifications) (게시: 2026-07-23)). 신원을 확인하고 감독하는 시험으로 Pearson VUE가 운영하며, 발표 시점까지 1,300여 개 조직에서 3만 6천 명 넘게 자격을 받았다. 대상은 Claude 파트너 네트워크 회원사이고 출제 범위도 회원사에만 공개되므로, 시험이 구체적으로 무엇을 재는지는 밖에서 확인하기 어렵다.
+
+같은 회사가 공개 교육과정으로 내놓은 AI Fluency는 AI와 함께 일하는 능력을 네 가지로 정의한다([Rick Dakan, Joseph Feller, AI Fluency: Framework and foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations) (Anthropic Academy, 2025, 확인: 2026-12-06)).
+
+- 위임(Delegation): 목표를 정하고, AI를 쓸지와 언제 어떻게 쓸지 결정한다.
+- 전달(Description): 목표를 AI에 분명히 알려 유용한 출력을 끌어낸다.
+- 분별(Discernment): AI의 출력과 행동이 얼마나 쓸모 있는지 정확히 판단한다.
+- 성실(Diligence): AI로 한 일과 그 방식에 책임을 진다.
+
+이 네 항목은 앞에서 본 회사들의 평가 항목과 겹친다. 아래 표의 대응은 저자가 공개 자료를 비교해 정리한 것이다.
+
+| AI Fluency 항목 | 회사가 공개한 평가 항목 |
+| --- | --- |
+| 위임: 무엇을 언제 맡길지 정한다 | Canva: 언제, 어떻게 AI를 쓰는가 |
+| 전달: 원하는 것을 정확히 전달한다 | 크래프톤: AI 지시의 품질 |
+| 분별: 결과가 쓸 만한지 가려낸다 | Zapier: 출력을 비판적으로 평가한다. Canva: AI 코드의 문제를 찾아 고친다 |
+| 성실: 결과에 책임진다 | Zapier: 일은 맡겨도 책임은 맡길 수 없다 |
+
+Claude Certified 시험이 이 네 항목을 채점하는 것은 아니다. 시험은 역할별 기술 시험이고, 네 항목은 같은 회사 교육과정의 정의다. 특히 책임을 어떻게 점수로 매기는지는 Anthropic도 Zapier도 공개하지 않았다.
+
+## 바뀐 평가의 효과 {#sec-assessment-evidence}
+
+평가 방식이 바뀌었다고 해서 그 효과가 확인된 것은 아니다. 효과를 보려면 바뀐 평가를 거친 학생이 실제로 더 잘 배우는지, 새 방식으로 뽑은 사람이 실제로 일을 더 잘하는지를 따로 확인해야 한다. 교육 쪽에는 일부 근거가 있고, 채용 쪽에는 아직 근거가 거의 없다.
+
+### 교육: AI를 허용하고 설명 면담을 둔 입문 과목 {#sec-assessment-evidence-education}
+
+AI를 아무 제한 없이 쓰게 하면 학습에 해가 될 수 있다는 실험이 있다. Hamsa Bastani 외가 고등학교 수학 수업에서 한 실험에서, GPT-4 기반 채팅 도구를 제한 없이 쓴 학생들은 연습 문제 점수가 48% 올랐지만 AI 없이 치른 시험에서는 AI를 쓰지 않은 학생들보다 17% 낮은 점수를 받았다([Hamsa Bastani 외, Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) (PNAS 122(26), 게시: 2025-06-25)). 이런 연구들은 §14.2에서 자세히 다룬다. 반대로 AI를 허용하면서 학생에게 자기 코드를 설명하게 한 수업도 있다.
+
+미국 유타주립대학교의 Peter Fowles 외는 입문 프로그래밍 과목을 세 학기에 걸쳐 비교했다([Peter Fowles 외, Allowing Generative AI in CS1 with Code Review Interviews and a Flipped Classroom](https://arxiv.org/abs/2605.21374) (arXiv, 게시: 2026-05-20, 개정: 2026-10-08)). 2025년 가을 학기에는 수강생 96명에게 과제에서 AI 사용을 허용하는 대신, 매주 과제를 낸 뒤 훈련받은 조교와 15분간 자기 코드를 설명하는 코드 리뷰 면담을 의무로 하고, 개념 학습은 수업 밖에서 하는 거꾸로 수업(flipped classroom)을 함께 도입했다. AI를 금지했던 이전 학기들과 비교했을 때 시험 평균 점수에는 통계적으로 유의한 변화가 없었다. 같은 학기에 과제 입력 중 붙여 넣은 문자의 비율은 크게 늘어, 학생들이 AI를 더 많이 썼음을 보여 주었다. 무작위로 집단을 나눈 실험이 아니고 'AI만 허용하고 면담은 없는' 집단도 없어서 면담만의 효과를 따로 떼어 낼 수는 없다. 따라서 이 결과는 AI를 허용하더라도 설명 면담을 함께 두었을 때 시험 성적이 떨어지지 않았다는 뜻으로만 읽어야 한다.
+
+이해를 직접 묻는 평가가 이해를 제대로 재는지에 대한 초기 근거도 있다. 앞의 Sarne 외 연구에서 학생 한 명이 두 번 치른 문답 점수의 평균은 학점 평균과 0.468의 상관을 보였다. 연구진은 이 값이 프로그래밍 과제로 성적을 매기는 한 학기 과목 세 개의 성적이 학점 평균과 보이는 상관 범위 안에 있다고 보고했다. 한 번 응시하는 데 든 모델 비용은 평균 1.37달러를 넘지 않았다. 뉴욕대학교 Stern 경영대학원에서는 음성 AI가 학생마다 다른 구술시험을 진행하고 대규모 언어 모델 세 개가 녹취록을 채점하는 방식을 두 학기(36명, 37명) 동안 운영했고, 채점 비용은 시험 한 번에 1달러가 되지 않았다([Panos Ipeirotis, Konstantinos Rizakos, Scalable and Personalized Oral Assessments Using Voice AI](https://arxiv.org/abs/2603.18221) (arXiv, 게시: 2026-03-18, 개정: 2026-07-26)). 구술 평가의 가장 큰 약점은 많은 학생을 평가하기 어렵다는 점이었는데, 두 사례는 AI가 이 비용을 낮출 수 있음을 보여 준다.
+
+### 채용: 직무 성과와의 관계 {#sec-assessment-evidence-hiring}
+
+채용에서 평가가 효과적인지 알려면, 그 평가로 뽑은 사람이 입사 후 실제로 일을 잘하는지까지 보아야 한다. 앞에서 본 평가 방식들은 2025년 이후에 도입되었으므로 이런 장기 자료가 아직 쌓이지 않았다. AI 활용 능력 평가 도구를 파는 회사 Codility도 자사 기술 보고서에서 그 점수가 직무 성과를 예측한다는 근거는 아직 확립되지 않았다고 밝혔다("Evidence that scores predict job performance has not yet been established")([Codility, How valid is our AI skills assessment? 6 studies from our technical report](https://www.codility.com/lab/ai-skills-assessment-technical-report/) (게시: 2026-11-11)).
+
+AI 이전의 연구는 참고가 된다. Paul R. Sackett 외는 기존 메타분석을 다시 계산해, 여러 선발 방법 가운데 질문과 채점 기준을 미리 정해 둔 구조화 면접이 입사 후 직무 성과를 가장 잘 예측한다고 보고했다(타당도 0.42)([Paul R. Sackett 외, Revisiting Meta-Analytic Estimates of Validity in Personnel Selection: Addressing Systematic Overcorrection for Restriction of Range](https://doi.org/10.1037/apl0000994) (Journal of Applied Psychology, 2022)). 그러나 AI와 함께 일하는 모습을 보는 새로운 형식의 평가가 같은 예측력을 가지는지는 아직 검증되지 않았다.
+
+### AI가 평가할 때의 신뢰성과 공정성 {#sec-assessment-evidence-ai-grader}
+
+AI와 함께 만든 결과물을 다시 AI가 평가한다면, 그 평가는 믿을 만할까? 이 질문에 답할 자료도 아직 초기 연구뿐이다. Marcin Jukiewicz는 입문 프로그래밍 과목에서 4년 동안 모은 학생 제출물 6,000여 건을 대규모 언어 모델 18개에 채점하게 했다([Marcin Jukiewicz, A systematic comparison of Large Language Models for automated assignment assessment in programming education: Exploring the importance of architecture and vendor](https://arxiv.org/abs/2509.26483) (arXiv, 게시: 2025-09-30)). 각 모델의 점수는 모델들의 합의 점수와는 잘 맞았지만(급내상관계수 0.599–0.892), 교사가 매긴 점수와는 중간 정도로만 맞았다(0.204–0.470). 모델끼리 점수가 비슷하다는 것만으로 교사의 판단과 맞는다고 볼 수는 없다.
+
+국내 기업들도 AI 평가의 공정성을 걱정한다. 앞의 고용노동부 조사에서 채용에 AI 도구를 도입하거나 늘릴 계획이 없다고 답한 기업은 그 이유로 AI 도구의 공정성과 객관성에 확신이 없다는 점(36.6%)을 가장 많이 들었다. Codility의 보고서는 인종과 민족 집단 사이의 점수 차이가 평균적으로는 작았지만, 합격선을 높게 잡으면 일부 집단의 합격률이 가장 높은 집단의 5분의 4 아래로 떨어졌다고 밝혔다. 5분의 4는 미국 연방 규정에 있는 기준으로, 어떤 인종, 성별, 민족 집단의 선발률이 선발률이 가장 높은 집단의 5분의 4(80%)에 못 미치면 연방 기관은 이를 대체로 불리한 영향의 증거로 본다([eCFR, 29 CFR 1607.4 Information on impact](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/section-1607.4) (확인: 2026-12-06)). Codility는 각 회사가 합격선을 직접 정하고 집단별 합격률을 지켜보라고 권했다.
+
+미국 뉴욕시의 지역법 144호는 이런 점검을 의무로 만들었다. 이 법은 채용 결정을 상당 부분 돕거나 대신하는 자동화 도구를 쓰는 고용주에게, 독립 감사인이 1년 이내에 성별과 인종 집단별 선발률을 비교한 편향 감사를 받고, 도구를 쓰기 10영업일 전에 지원자에게 알리도록 요구한다([NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools: Frequently Asked Questions](https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf) (게시: 2023-06-29)). 교실에서도 비슷한 원칙이 쓰인다. 앞의 Kästner는 AI로 과제를 채점하면서도 사람이 답안을 확인하지 않은 채 점수를 깎지는 않는다는 원칙을 지킨다고 적었다. 지금 확보할 수 있는 객관성은 AI 채점 결과를 그대로 쓰지 않고, 집단별 결과를 점검하고, 평가받는 사람에게 사용 사실을 알리고, 최종 판단을 사람이 맡는 절차에서 나온다.
+
+## 이해를 확인하는 평가의 비용 {#sec-assessment-costs}
+
+학생을 직접 보고 설명을 듣는 평가에도 대가가 있다. Kästner는 AI 때문에 근거가 확립된 교육 방법 일부를 포기하고 있다고 적었다. 교육 연구는 피드백이 있는 작은 평가를 자주 하는 편이 큰 시험 몇 번보다 낫다고 말하지만, AI가 숙제와 퀴즈 같은 작은 평가를 무력하게 만들면서 교수들이 시험 쪽으로 밀려나고 있다는 것이다. 재제출 제도도 비슷한 일을 겪었다. 그의 과목은 틀린 과제를 다시 내 점수를 회복할 수 있게 했는데, AI로 만든 답을 생각 없이 일단 내고 채점에서 지적받은 부분만 고쳐 다시 내는 식으로 제도가 악용된다고 보고 재제출에 10% 감점을 붙였다. 대면 시험과 구술 평가를 늘리면 부정행위는 줄일 수 있지만, 학생이 부담 없이 틀려 보며 배우는 기회도 함께 줄어든다.
+
+AI 문답 평가와 AI 구술시험은 비용 문제를 풀어 주지만, 그 채점을 다시 AI가 맡는다면 앞에서 본 AI 채점의 신뢰성 문제가 그대로 돌아온다. Sarne 외의 시스템은 코드를 보는 채점자와 문답을 보는 채점자를 따로 두고, 학생이 코드를 직접 썼는지에 대한 판정은 참고용으로만 썼다. AI 한 번의 판정을 그대로 결론으로 삼지 않으려는 설계로 볼 수 있다. 이해를 확인하는 평가를 어디까지 넓힐지는 부정행위 위험과 평가 비용, 학습 기회를 함께 따져 정해야 한다.
+
+## 학교와 기업이 함께 확인하려는 것 {#sec-assessment-common-ground}
+
+학교와 기업의 변화를 나란히 놓으면 방향이 같다. 학교는 대면 시험과 면접으로 AI를 막거나, AI를 허용하는 대신 자기 코드를 설명하게 한다. 기업은 AI를 쓰는 지원자를 직접 지켜보거나 AI와 일한 과정을 기록으로 모은다. AI를 막는 쪽이든 허용하는 쪽이든, 학교와 기업은 결과물을 낸 사람이 과정과 결과를 이해하고 설명할 수 있는지 확인하려 한다.
+
+저자는 AI와 함께 결과물을 만들면서 그 과정을 이해하고 설명하는 능력이, 결과물을 더 낫게 만드는 능력과 이어져 있다고 본다. 자기 결과물이 어떻게 만들어졌는지 이해하는 사람은 어디가 틀렸는지 찾을 수 있고, 다음에 AI에게 무엇을 다르게 요청해야 할지도 안다. Canva의 면접에서 좋은 평가를 받은 지원자들은 AI가 만든 코드를 그대로 받아들이지 않고 검토해서 고쳤다. 크래프톤은 같은 결과물이라도 잘못된 답을 어떻게 발견하고 접근법을 바꿨는지를 따로 본다. 이해한 만큼 고칠 수 있고, 고치는 과정에서 이해는 다시 깊어진다. 학교는 설명을 요구하는 평가로 이 순환을 연습시키고, 기업은 이 순환을 스스로 돌릴 수 있는 사람을 뽑으려 한다. 이것이 저자가 이 절의 사례들에서 읽은 공통점이다.
+
+기업에서는 여기에 책임이 더해진다. 학교의 과제는 채점으로 끝나지만, 회사의 결과물은 실제 사용자에게 배포된다. 배포된 기능에서 문제가 생겼을 때 그 코드를 AI가 썼다는 사실은 변명이 되지 않는다. Zapier가 책임을 평가 요소에 더하면서 든 이유도 AI가 유능해질수록 책임 없이 AI를 쓰는 위험이 커진다는 것이었고, 그래서 배포 전에 잘못된 부분을 잡아내는 사람을 뽑겠다고 했다. 그런데 결과물에 책임을 지려면 먼저 그 결과물이 무엇을 하는지, 어떤 조건에서 실패할 수 있는지 알고 있어야 한다. 이해하지 못한 코드의 문제는 설명할 수도, 고칠 수도 없다. 저자가 보기에 학교와 기업이 이해를 확인하려는 가장 큰 이유가 여기에 있다.
+
+물론 이런 순환이 실제로 일어나는지는 아직 일부만 확인되었다. 교육에서는 AI를 허용해도 설명 면담을 두면 시험 성적이 유지된다는 사례가 있지만, 채용에서는 새 평가로 뽑은 사람이 실제로 일을 더 잘하는지 알려 주는 자료가 아직 없다. AI가 사람을 평가하는 일도 사람의 판단과 얼마나 맞는지 검증하는 단계에 머물러 있다.
+
+AI와 함께 무언가를 만든 독자라면, 제출하거나 배포하기 전에 그 결과물이 무엇을 하는지, 왜 이렇게 만들었는지, 어떤 조건에서 실패할 수 있는지를 스스로 설명해 보기를 권한다. 설명이 막히는 곳이 아직 이해하지 못한 부분이고, 코드를 다시 읽거나 AI에게 다시 물어 확인해야 할 부분이다.
+
+학교와 기업이 확인하려는 이해가 구체적으로 무엇인지는 §14.2에서 다룬다. AI가 대신 만들어 준 결과물을 자기 이해로 바꾸는 훈련법은 §14.3에서, 맡길 일을 고르고 결과에 책임지는 판단력이 어떻게 쌓이는지는 §14.4에서 이어서 살펴본다.
+
+## 참고문헌 {.unnumbered}
+
+1. [Anthropic, Designing AI-resistant technical evaluations](https://www.anthropic.com/research/AI-resistant-technical-evaluations) (게시: 2026-01-21).
+2. [YTN, 연세대 작년에도 AI 단체 커닝 정황 포착](https://www.ytn.co.kr/_ln/0103_202511101644588132) (게시: 2025-11-10).
+3. [뉴시스, 서울 중·고생 95% "생성형 AI 써봤다"…교사 93% "의존 걱정돼"](https://v.daum.net/v/20260111071208949) (게시: 2026-01-11).
+4. [한국경제, 학생부 작성때 AI 허용…책임은 교사 몫](https://www.hankyung.com/article/2025081018181) (게시: 2025-08-10).
+5. [서울신문, 수시 논술시험장서 'AI 안경' 또 적발… 수능 감독 체계 '경고등'](https://www.seoul.co.kr/news/society/education-news/2026/10/14/20261014008009) (게시: 2026-10-14).
+6. [연합뉴스, 올수능 부정행위 474건 70% 급증…스마트기기 적발 작년의 3.6배(종합)](https://supple.kr/news/cmwyl0uqs7dsakwp8nxc3iiv7) (게시: 2026-11-27; 서플 게재본).
+7. [David Sarne 외, Explain Your Code: AI-Based Examination at Class Scale](https://arxiv.org/abs/2611.26836) (arXiv, 게시: 2026-11-19).
+8. [뉴시스, 고려대 AI 부정행위 파문…대자보 "정직한 학생 노력 휴지조각 취급"](https://www.newsis.com/view/NISX20251126_0003418538) (게시: 2025-11-26).
+9. [헤럴드경제, '커닝'과의 전쟁 벌이는 상아탑…'AI'가 바꾼 기말고사 풍경](https://v.daum.net/v/20251212064653744) (게시: 2025-12-12).
+10. [Stanford Daily, Stanford to begin proctoring following pilot program](https://stanforddaily.com/2026/05/20/stanford-to-begin-proctoring/) (게시: 2026-05-20).
+11. [Stanford Daily, Faculty Senate authorizes exam proctoring, hears questions on White Plaza altercation](https://stanforddaily.com/2026/04/24/faculty-senate-authorizes-exam-proctoring-hears-questions-on-white-plaza-altercation/) (게시: 2026-04-24).
+12. [Stanford Student Affairs, Updates to Stanford’s Policy on Proctoring & the Adoption of a Proctoring Bylaw](https://studentaffairs.stanford.edu/news/updates-stanfords-policy-proctoring-adoption-proctoring-bylaw) (게시: 2026-05-29).
+13. [중앙일보, [최준호의 직격인터뷰] "수능 우수자전형 완전 폐지하고, 입학부터 창업 교육할 것"](https://www.koreadaily.com/article/20261125071636409) (게시: 2026-11-25).
+14. [Stanford University, CS146S: The Modern Software Developer](https://themodernsoftware.dev/) (확인: 2026-12-06).
+15. [Latent Space, How Stanford Teaches AI-Native Engineering (Mihail Eric 인터뷰)](https://latent.space/p/one_million_ai_engineer_special_how_stanford_teaches_ai-native_engineering_mihail_eric_monaco/) (게시: 2026-11-08).
+16. [Carnegie Mellon University, 15-113 + 15-114: Effective Coding with AI](https://www.cs.cmu.edu/~113/) (확인: 2026-12-06).
+17. [Christian Kästner, How I changed teaching after AI managed to do all my homework assignments](https://thelastsoftwareengineer.substack.com/p/how-i-changed-teaching-after-ai-managed) (게시: 2026-09-23).
+18. [한국은행, 청년고용 위축, AI탓인가? 변화하는 경력 사다리와 대응 과제](https://www.bok.or.kr/portal/bbs/P0002353/view.do?menuNo=200433&nttId=11063845) (BOK 이슈노트 제2026-19호, 게시: 2026-08-18).
+19. [Erik Brynjolfsson, Bharat Chandar, Ruyu Chen, Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) (Stanford Digital Economy Lab, 개정: 2026-08-12).
+20. [고용노동부, 인공지능(AI) 활용한 채용도 똑똑하고 공정하게!](https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18662) (2025년 기업 채용동향조사 2차 발표, 게시: 2025-11-28).
+21. [Simon Newton, Yes, You Can Use AI in Our Interviews. In fact, we insist](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/) (Canva Engineering Blog, 게시: 2025-06-11).
+22. [Zapier, Raising the AI fluency bar for every Zapier hire](https://zapier.com/blog/raising-ai-fluency-bar-in-hiring/) (게시: 2026-03-31).
+23. [데일리안, 'AI 일머리' 본다…크래프톤이 만든 AI 시대 인재 검증법](https://www.dailian.co.kr/news/view/1684386/) (게시: 2026-08-31).
+24. [Anthropic, Four role-based certifications for the people who put Claude to work for customers](https://claude.com/resources/articles/four-role-based-claude-certifications) (게시: 2026-07-23).
+25. [Rick Dakan, Joseph Feller, AI Fluency: Framework and foundations](https://academy.claude.com/courses/ai-fluency-framework-foundations) (Anthropic Academy, 2025, 확인: 2026-12-06).
+26. [Hamsa Bastani 외, Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) (PNAS 122(26), 게시: 2025-06-25).
+27. [Peter Fowles 외, Allowing Generative AI in CS1 with Code Review Interviews and a Flipped Classroom](https://arxiv.org/abs/2605.21374) (arXiv, 게시: 2026-05-20, 개정: 2026-10-08).
+28. [Panos Ipeirotis, Konstantinos Rizakos, Scalable and Personalized Oral Assessments Using Voice AI](https://arxiv.org/abs/2603.18221) (arXiv, 게시: 2026-03-18, 개정: 2026-07-26).
+29. [Codility, How valid is our AI skills assessment? 6 studies from our technical report](https://www.codility.com/lab/ai-skills-assessment-technical-report/) (게시: 2026-11-11).
+30. [Paul R. Sackett 외, Revisiting Meta-Analytic Estimates of Validity in Personnel Selection: Addressing Systematic Overcorrection for Restriction of Range](https://doi.org/10.1037/apl0000994) (Journal of Applied Psychology, 2022).
+31. [Marcin Jukiewicz, A systematic comparison of Large Language Models for automated assignment assessment in programming education: Exploring the importance of architecture and vendor](https://arxiv.org/abs/2509.26483) (arXiv, 게시: 2025-09-30).
+32. [eCFR, 29 CFR 1607.4 Information on impact](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607/section-1607.4) (확인: 2026-12-06).
+33. [NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools: Frequently Asked Questions](https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf) (게시: 2023-06-29).
