@@ -1,11 +1,11 @@
 <!-- authoritative-lang: ko -->
 <!-- 담당: 옥준용. 집필 상태: 1차 초안 -->
 
-# §16.4 화면을 조작하는 에이전트 {#sec-computer-use-agents .unnumbered}
+## §16.4 화면을 조작하는 에이전트 {#sec-computer-use-agents .unnumbered}
 
 에이전트 팀에서는 한 에이전트가 마친 일이 다음 에이전트의 출발점이 된다. [§16.3 계속 일하는 에이전트](16-3-always-on-agents.qmd)는 일정이나 이벤트로 움직이는 에이전트의 실행 조건과 안전장치를 다룬다. 다음 질문은 그 뒤다. 에이전트에게 일을 나눠 맡겼을 때, 어떤 결과를 확인하고 무엇을 다음 담당자에게 넘길까? 브라우저나 문서 편집기의 화면을 작업 경로로 삼으면, 사람이 평소 업무를 하는 앱 안에서 작업을 수행하고 눈으로 보이는 결과까지 확인할 수 있다.
 
-## 일을 마쳤는지 어떻게 알까 {#sec-verifying-computer-use-results}
+### 일을 마쳤는지 어떻게 알까 {#sec-verifying-computer-use-results}
 
 설명을 위한 가상 사례로 시작해 보자. 팀에서 발표 자료의 첫 장을 고치는 일을 첫 번째 에이전트에게, 발표 대본을 쓰는 일을 두 번째 에이전트에게 맡겼다. 잠시 뒤 첫 에이전트가 “첫 장을 수정했습니다”라고 답했다. 이 한 문장만으로는 대본을 맡은 에이전트가 일을 이어 가기 어렵다. 어느 파일을 열어야 하는지, 첫 장에 실제로 어떤 문구가 들어갔는지, 편집 내용이 파일에 저장까지 되었는지 알 수 없기 때문이다.
 
@@ -13,7 +13,7 @@
 
 이 작업의 완료 기준은 세 가지로 정리된다. 첫째, 요청한 제목 문구가 첫 장에 들어가야 한다. 둘째, 제목과 발표자 이름이 글자 잘림이나 겹침 없이 모두 읽혀야 한다. 셋째, 다음 담당자가 열기로 한 파일에 수정 내용이 저장되어 있어야 한다. [§6.1 요구사항 엔지니어링](06-1-requirements-and-done-criteria.qmd)에서 자동 검사로 확인할 기준과 사람이 보고 판정할 기준을 나누어 적었듯, 일을 맡길 때 이 세 기준을 함께 정해 두면 실행을 맡은 에이전트도 무엇을 확인해 넘겨야 하는지 분명해진다.
 
-## 텍스트 보고와 편집 화면으로 확인하는 것 {#sec-combining-ui-and-tools}
+### 텍스트 보고와 편집 화면으로 확인하는 것 {#sec-combining-ui-and-tools}
 
 앞의 세 기준은 확인하는 방법이 서로 다르다. 첫 에이전트가 남긴 텍스트 보고에서는 어느 파일의 어떤 문구를 고쳤는지 빠르게 훑을 수 있다. 저장 여부는 앱의 저장 상태 표시를 살피거나, 수정 대상 파일을 다시 열어 새 문구가 남아 있는지 확인한다. 반면 제목이 상자 밖으로 잘렸는지, 줄이 늘어나며 발표자 이름과 겹쳤는지는 텍스트 보고에 나타나지 않는다. 편집 화면을 직접 열어 시각적 상태를 보아야 확인된다.
 
@@ -29,7 +29,7 @@
 | 화면 조작 | API가 없는 업무 앱 조작, 제목 상자 크기 조정과 배치 수정 | 글자 잘림, 요소 겹침, 실제 화면에서의 가독성 | 창 크기나 메뉴 변화에 취약하고 화면 대기 시간이 듦 |
 | 혼합 경로 | API로 반복 편집을 마친 뒤 편집 화면에서 배치 점검 | 값의 정확성과 시각적 완성도를 함께 확인 | 편집 도구와 화면 확인 사이의 파일 경로를 일치시켜야 함 |
 
-## 공간에서는 누구의 시점에서 확인할까 {#sec-spatial-interaction}
+### 공간에서는 누구의 시점에서 확인할까 {#sec-spatial-interaction}
 
 작업 화면이 평면 모니터에서 3차원 공간으로 넓어지면 확인 기준이 하나 더 늘어난다. 회의 장면을 가상 사례로 떠올려 보자. 공간형 기기를 쓰고 회의에 참여한 사용자가 메모 창에 가려진 회의 자료를 읽으려고 에이전트에게 “가려진 회의 자료 창을 앞으로 옮겨 줘”라고 요청했다.
 
@@ -37,11 +37,13 @@
 
 앞의 회의 장면은 공간 인터페이스에서 무엇을 확인해야 할지 보여 주는 가상 사례다. 실제 제품과 연구는 이 문제에 접근할 출발점을 보여 준다. 실제 제품인 Apple Vision Pro에서는 사람이 눈으로 항목을 바라보고, 손동작이나 음성으로 3차원 인터페이스를 조작할 수 있다 [Apple, 최초의 공간 컴퓨터 Apple Vision Pro 발표](https://www.apple.com/kr/newsroom/2023/06/introducing-apple-vision-pro/) (게시: 2023-06-05). 연구에서는 Li 외가 확장현실(extended reality, XR) 앱의 3차원 화면에서 조작할 수 있는 UI 요소와 그 의미를 찾아 자동 테스트에 활용했고, 조작 가능한 영역을 구분해 주었을 때 더 많은 UI 요소를 검사할 수 있음을 보였다 [Li 외, Look Before You Leap](https://doi.org/10.1145/3808134) (FSE 2026, 게시: 2026-06-30).
 
-이 제품 사례와 XR 자동 테스트 연구를 바탕으로, 공간 인터페이스를 다루는 에이전트에 어떤 정보가 필요할지 설계 관점에서 제안해 볼 수 있다. 먼저 에이전트는 각 창의 3차원 위치와 방향뿐 아니라, 사용자의 시점과 창이 실제로 보이는 범위를 확인할 수 있어야 한다. 같은 공간에 여러 사람이 함께 회의를 하고 있다면, 요청한 한 사람뿐 아니라 어느 참가자가 자료를 볼 수 있는지도 완료 조건에 들어갈 수 있다.
+이런 3차원 공간 화면은 이미 전문 현장에서도 쓰이기 시작했다. Spatial Insider의 현장 취재 영상은 미국 Sharp HealthCare의 안과 전문의 Tommy Korn이 Apple Vision Pro를 쓰고 백내장 수술을 집도하는 장면을 보여 준다. 수술 현미경의 실시간 3차원 영상을 ClearSurgery의 소프트웨어(ClearSphere)로 기기에 띄우면, 집도의는 멸균 장갑을 낀 손으로 핀치 동작을 해 화면의 크기와 위치를 수술실 공간 안에 직접 맞춘다 [Spatial Insider, Using Apple Vision Pro During Surgery (yes, real surgery)](https://www.youtube.com/watch?v=_pORUZ9-054) (확인: 2026-12-07). 미국의 단일 기관 IRB 승인 임상 연구에서는 45건의 백내장 수술 가운데 44건을 Apple Vision Pro를 사용해 시작부터 끝까지 완료했다 [Korn 외, Apple Vision Pro as the Intended Primary Intraoperative Visualization Platform for Complete Cataract Surgery: A Prospective Single-Center Feasibility Study](https://doi.org/10.2147/OPTH.S633394) (Clinical Ophthalmology, 2026). 이 영상에서는 사람이 직접 화면을 배치하지만, 집도의의 양손이 수술에 묶여 있는 상황에서 공간 화면을 조작하는 에이전트가 현미경 화면의 크기나 위치 조정을 돕는 장면을 가정해 볼 수 있다. 이때 에이전트가 확인할 기준은 창 이동 여부만이 아니다. 집도의의 시야에서 수술 부위와 화면이 겹치지 않는지, 영상이 멈추지 않고 실시간으로 갱신되는지를 함께 확인해야 하며, 최종 조정과 확인 권한은 집도의에게 남겨 두어야 한다.
+
+이 제품 사례와 현장 기록, XR 자동 테스트 연구를 바탕으로, 공간 인터페이스를 다루는 에이전트에 어떤 정보가 필요할지 설계 관점에서 제안해 볼 수 있다. 먼저 에이전트는 각 창의 3차원 위치와 방향뿐 아니라, 사용자의 시점과 창이 실제로 보이는 범위를 확인할 수 있어야 한다. 같은 공간에 여러 사람이 함께 회의를 하고 있다면, 요청한 한 사람뿐 아니라 어느 참가자가 자료를 볼 수 있는지도 완료 조건에 들어갈 수 있다.
 
 동시에 관찰 범위는 꼭 필요한 수준으로 제한해야 한다. 공간 기기의 센서에는 사용자의 시선이나 신체 움직임처럼 민감한 정보가 담긴다. Apple은 Vision Pro에서 사용자의 시선 입력을 앱, 웹사이트, Apple과 공유하지 않으며, 앱이 손의 구조와 움직임에 접근하려면 사용자의 허가가 필요하다고 밝힌다 [Apple, Eyes, Hands & Privacy](https://www.apple.com/legal/privacy/data/en/eyes-hands/) (수정: 2026-09-14; 확인: 2026-12-04). 창의 위치와 가려진 정도만으로 배치를 조정하고 확인할 수 있다면, 에이전트에게 넘길 정보도 그 범위로 좁히는 편이 안전하다. 공간 조작 기능을 설계할 때는 작업을 확인하는 데 필요한 정보와 에이전트에 허용할 접근 권한을 함께 정해야 한다.
 
-## 익숙한 업무 앱에 일을 맡기다 {#sec-delegating-a-browser-task}
+### 익숙한 업무 앱에 일을 맡기다 {#sec-delegating-a-browser-task}
 
 화면 조작 에이전트가 평소 쓰는 업무 앱에 들어오는 모습은 공개된 제품 소개에서도 볼 수 있다. OpenAI는 GPT-6 Astra를 소개하며 별도 API가 없는 일상 업무 앱에서도 기존 작업 흐름을 유지한 채 작업을 처리할 수 있다고 설명했다. 공식 소개 자료에는 회사 템플릿의 일부 슬라이드를 참고해 가상의 모델에 관한 발표 자료를 만드는 예시도 등장한다 [OpenAI, GPT-6 Astra: The next generation in intelligence for work](https://openai.com/index/gpt-6-astra-next-generation-work/) (확인: 2026-12-04). 제품 소개에 나온 범위에서 이 예시는 자연어로 맡긴 일이 평소 쓰는 앱과 결과물로 이어질 수 있음을 보여 준다. 실제 작업 도중 에이전트가 어떤 화면을 거치고 어느 지점에서 멈추는지는 실행 과정이 남은 사용 기록에서 더 구체적으로 드러난다.
 
@@ -55,7 +57,7 @@ Pickle은 공개 안내 화면과 내 구독 관리 화면을 오가며 저장 �
 
 화면 조작이 항상 끝까지 이어지지는 않는다는 점은 다른 사용 기록에서 드러났다. 카드 포인트를 조회해 달라고 맡긴 별도 작업에서 Pickle은 한 카드사의 포인트 잔액을 확인했지만, 다른 카드사에서는 사용자 인증을 기다리다 작업을 종료했다(실행: 2026-11-26; 앱 버전 미기록, 모델 버전 비공개). 포인트 현금화도 실행하지 않은 상태로 끝났다. 이런 경우 “두 카드사에 접근을 시도했다”는 보고만 받으면 후속 작업을 정할 수 없다. 어느 카드사까지는 잔액을 확인했고 어느 화면의 인증 단계에서 멈췄는지가 분명해야 남은 일을 이어 갈 수 있다.
 
-## 화면의 변화를 확인하고 일을 넘긴다 {#sec-computer-use-verification-loop}
+### 화면의 변화를 확인하고 일을 넘긴다 {#sec-computer-use-verification-loop}
 
 앞의 Google 학생 구독 사례에서 Pickle이 브라우저를 다룬 과정은 **관찰**, **대상 찾기**, **행동**, **검증**의 네 단계로 풀어 볼 수 있다. 이 네 단계는 화면 조작 에이전트의 동작을 독자가 따라가기 쉽게 정리한 설명 틀이다. 실제 작업에서는 한 단계씩 나누어 움직이기도 하고, 여러 조작과 확인을 묶어 진행하기도 한다.
 
@@ -78,7 +80,7 @@ Pickle은 공개 안내 화면과 내 구독 관리 화면을 오가며 저장 �
 
 이 네 항목이 인계 정보에 함께 담겨 있어야 다음 에이전트나 팀원이 이미 끝낸 조회를 되풀이하지 않고 남은 일부터 이어 갈 수 있다.
 
-## 사람이 직접 판단할 지점 {#sec-approving-ui-actions}
+### 사람이 직접 판단할 지점 {#sec-approving-ui-actions}
 
 Google 학생 구독 사례에서 공개 조건을 찾고 두 요금제를 비교하는 일은 Pickle에게 맡길 수 있었다. 반면 기존 구독을 유지할지 바꿀지 결정하는 일은 저장 용량과 앞으로 낼 요금에 직접 영향을 주므로 내가 판단했다. 이처럼 자동화된 작업 흐름 안에서 사람이 결과를 검토하고 개입할 지점을 명시적으로 두는 설계를 **휴먼 인 더 루프(human-in-the-loop)**라고 한다([개념 사전, 휴먼 인 더 루프](../glossary.qmd#gl-human-in-the-loop)). 작업을 넘기는 에이전트는 바꾸려는 조건과 예상 결과를 정리해 보여 준 뒤 사용자의 결정을 기다려야 한다. 이때 검토용 화면 기록에는 판단에 필요한 정보만 남기고 계정과 인증 정보는 가린다. OpenAI의 통합 안내서는 중요한 행동 앞의 사용자 승인 절차와 자격 증명 분리를 권고하고, NIST의 AI 위험관리 프레임워크(AI RMF Core)도 조직 정책에 따라 사람의 감독 절차를 미리 정의하고 문서화하도록 제시한다 [OpenAI, Computer use integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration) (확인: 2026-12-04), [NIST, AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) (2023; MAP 3.5).
 
@@ -92,11 +94,13 @@ Lodge 외는 고등교육 평가 개혁 보고서에서 생성형 AI를 활용�
 
 에이전트의 작업 범위가 웹 브라우저와 업무 앱에서 3차원 공간으로 넓어질수록 이런 경계는 더 중요해진다. 에이전트 팀을 설계할 때는 작업 순서와 함께 세 가지를 정해야 한다. 각 에이전트에게 어디까지 화면과 공간 정보를 관찰할 권한을 줄지, 실행 결과를 어떤 외부 근거로 누가 확인할지, 그리고 인증과 요금 결정이나 학습자의 판단 확인처럼 어느 지점에서 사람에게 일을 돌려줄지다.
 
-## 참고 자료 {.unnumbered}
+### 참고 자료 {.unnumbered}
 
 - [OpenAI, Computer use](https://developers.openai.com/api/docs/guides/tools-computer-use)와 [Computer use integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration).
 - [OpenAI, GPT-6 Astra: The next generation in intelligence for work](https://openai.com/index/gpt-6-astra-next-generation-work/).
 - [Apple, 최초의 공간 컴퓨터 Apple Vision Pro 발표](https://www.apple.com/kr/newsroom/2023/06/introducing-apple-vision-pro/)와 [Eyes, Hands & Privacy](https://www.apple.com/legal/privacy/data/en/eyes-hands/).
+- [Spatial Insider, Using Apple Vision Pro During Surgery (yes, real surgery)](https://www.youtube.com/watch?v=_pORUZ9-054).
+- [Korn 외, Apple Vision Pro as the Intended Primary Intraoperative Visualization Platform for Complete Cataract Surgery: A Prospective Single-Center Feasibility Study](https://doi.org/10.2147/OPTH.S633394). Clinical Ophthalmology, 2026.
 - [Li 외, Look Before You Leap: Context-Sensitive GUI Grounding for Boosting Automated Extended Reality (XR) Testing](https://doi.org/10.1145/3808134). FSE 2026.
 - [Xie 외, OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html). NeurIPS 2024.
 - [NIST, AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) 및 [Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b/introduction/).
