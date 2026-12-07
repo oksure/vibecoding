@@ -1,2 +1,2 @@
-# §13.1 빨라져도 사라지지 않는 복잡성 {.unnumbered}
+# §13.1 빨라져도 사라지지 않는 복잡성 {#sec-complexity-and-technical-debt .unnumbered}
 
