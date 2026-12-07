@@ -1,0 +1,20 @@
+{
+  "claude_code_version": "2.1.335",
+  "requested_at_utc": "2026-12-03T09:32:29Z",
+  "duration_ms": 2896,
+  "duration_api_ms": 2577,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "stop_reason": "end_turn",
+  "permission_denials": [],
+  "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+  },
+  "result": "`input()`은 항상 문자열(`str`)을 반환하기 때문에 `\"20\" + 1`처럼 문자열과 정수를 더하려다 에러가 난 거예요. 정수로 변환하면 됩니다.\n\n```python\nage = int(input(\"나이를 입력하세요: \"))\nprint(\"내년 나이:\", age + 1)\n```\n\n`int()`로 입력값을 숫자로 바꿔 주면 `20`을 입력했을 때 `내년 나이: 21`이 출력돼요.\n\n참고로 숫자가 아닌 값(예: `abc`)을 입력하면 `ValueError`가 나요. 필요하면 아래처럼 처리할 수 있어요.\n\n```python\ntry:\n    age = int(input(\"나이를 입력하세요: \"))\n    print(\"내년 나이:\", age + 1)\nexcept ValueError:\n    print(\"숫자만 입력해 주세요.\")\n```"
+}
