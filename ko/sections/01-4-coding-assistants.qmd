@@ -97,27 +97,13 @@ Windsurf는 AI 코드 편집기다. 2024년 11월 13일 공개된 이 편집기�
 
 여기서 에이전트(agent)는 요청받은 작업을 수행하기 위해 파일 검색이나 명령 실행 같은 도구를 사용하고, 그 결과에 따라 다음 작업을 진행하는 시스템을 뜻한다. 예를 들어 수정한 뒤 테스트를 실행했는데 CSV로 신청을 가져오는 경우에만 실패했다면, 그 실패 기록을 바탕으로 CSV를 읽는 코드를 다시 살펴볼 수 있다.
 
-#### 2.7. Claude Code: 터미널에서 개발 작업을 맡긴다
+#### 2.7. 바이브 코딩이라는 말이 나온 뒤: Claude Code, Codex, Antigravity
 
-Cursor에서는 편집기 안의 에이전트가 필요할 때 터미널을 사용했다. Claude Code는 Anthropic의 AI 코딩 도구로, 개발자가 평소 프로그램을 실행하고 테스트하던 터미널에서 바로 쓸 수 있다.
+2025년 2월 말, Anthropic은 개발자가 터미널에서 바로 코드 수정과 테스트를 맡길 수 있는 Claude Code를 연구 프리뷰로 공개했다. [Anthropic, Claude 3.7 Sonnet and Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet) (게시: 2025-02-24).
 
-Anthropic은 2025년 2월 24일 Claude Code를 제한된 연구 프리뷰로 공개했다. 당시 발표에서 소개한 작업에는 코드 검색과 편집, 테스트 작성과 실행, 명령줄 도구 사용이 포함됐다. 같은 해 5월 22일에는 Claude Code를 정식 공개했다. [Anthropic, Claude 3.7 Sonnet and Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet) (게시: 2025-02-24), [Anthropic, Introducing Claude 4](https://www.anthropic.com/news/claude-4) (게시: 2025-05-22).
+Codex는 2021년에는 Copilot에 쓰인 모델의 이름이었다. 2025년 5월 OpenAI가 같은 이름으로 선보인 클라우드 에이전트에는 코드 수정과 테스트를 맡겨 두고 나중에 결과를 확인할 수 있었다. 11월에 공개된 Google의 Antigravity에서는 에이전트가 브라우저를 열어 수정한 화면까지 확인할 수 있었다. [OpenAI, Introducing Codex](https://openai.com/index/introducing-codex/) (게시: 2025-05-16), [Google, Introducing Google Antigravity, a new era in AI-assisted software development](https://antigravity.google/blog/introducing-google-antigravity/) (게시: 2025-11-18).
 
-행사 운영자가 “신청 화면에서는 한 번만 등록되는데, CSV로 불러오면 두 번 등록된다”고 알려 왔다고 하자. 개발자는 터미널에서 이 증상을 설명하고 원인을 찾아 달라고 요청할 수 있다. 특정 함수를 고치라고 지시할 때와는 출발점이 다르다. 어느 파일에 문제가 있는지 조사하는 일부터 맡기는 것이다.
-
-#### 2.8. Codex: 작업을 맡겨 두고 나중에 결과를 검토한다
-
-2021년의 Codex가 GitHub Copilot에 코드를 제안해 주던 모델이었다면, 2025년에 OpenAI가 선보인 Codex는 개발자가 직접 작업을 맡기는 코딩 에이전트다. OpenAI는 4월 16일 개발자의 컴퓨터에서 실행하는 터미널 도구인 Codex CLI를 공개했다. 5월 16일에는 프로젝트 코드가 준비된 별도의 클라우드 환경에서 작업을 수행하는 Codex를 연구 프리뷰로 선보였다. 클라우드 환경에서 Codex는 파일을 읽고 수정하거나 테스트를 실행했고, 개발자는 작업이 끝난 뒤 코드 변경 사항과 실행 기록을 검토할 수 있었다. [OpenAI, Introducing OpenAI o3 and o4-mini](https://openai.com/index/introducing-o3-and-o4-mini/) (게시: 2025-04-16), [OpenAI, Introducing Codex](https://openai.com/index/introducing-codex/) (게시: 2025-05-16).
-
-개발자는 CSV로 불러온 신청에도 화면과 같은 규칙을 적용해 달라고 맡겨 두고 다른 일을 계속할 수 있다. 나중에 돌아와서는 바뀐 코드와 테스트 기록을 살펴본다. 테스트 통과 여부와 함께, 같은 이메일 주소가 웹 신청과 파일 신청에 모두 있을 때 한 건으로 처리되는 상황을 검사했는지도 확인한다.
-
-#### 2.9. Antigravity: 수정한 기능을 브라우저에서 확인한다
-
-중복 신청을 막는 함수가 의도대로 작동해도 신청자에게 보이는 화면에는 문제가 남을 수 있다. 이미 접수한 주소로 다시 신청했는데 아무런 안내가 없다면, 신청자는 처음 신청이 성공했는지 알기 어렵다. 이 문제를 확인하려면 함수 테스트에 더해 실제 화면에서 신청 버튼을 눌러 봐야 한다.
-
-Antigravity는 Google이 2025년 11월 18일 공개 프리뷰로 선보인 개발 환경이다. 여기서는 에이전트가 코드 편집기와 터미널, 브라우저를 함께 사용한다. 에이전트가 코드를 수정한 뒤 프로그램을 실행하고, 브라우저에서 화면을 조작해 동작을 확인하는 방식이다. 개발자는 스크린샷이나 브라우저 녹화로 에이전트가 확인한 화면을 살펴볼 수 있었다. [Google, Introducing Google Antigravity, a new era in AI-assisted software development](https://antigravity.google/blog/introducing-google-antigravity/) (게시: 2025-11-18).
-
-행사 신청 화면이라면 “이미 신청한 주소로 다시 접수했을 때 안내 문구가 보이는지 확인해 줘”라고 요청하는 식이다. 코드만 읽을 때와 달리, 개발자는 안내 문구가 어떤 화면에 어떻게 표시됐는지까지 검토할 수 있다.
+대화로 코드를 제안하던 도구가 직접 파일을 고치고 명령을 실행하게 된 과정은 [3.2절](https://oksure.github.io/vibecoding/sections/03-2-chop-and-agentic-coding.html)에서, 개발자와 같은 터미널에서 작업하는 방식과 별도 환경에 일을 맡겨 두는 방식의 차이는 [3.5절](https://oksure.github.io/vibecoding/sections/03-5-coding-tool-landscape.html)에서 살펴본다.
 
 ### 3. 무엇이 달라졌는가
 
@@ -149,13 +135,9 @@ Antigravity는 Google이 2025년 11월 18일 공개 프리뷰로 선보인 개�
 
 ### 5. 바이브 코딩과의 연결
 
-2025년 2월 2일, 안드레 카파시(Andrej Karpathy)는 Cursor Composer로 작은 주말 프로젝트를 만들던 경험을 소개하면서 ‘바이브 코딩(vibe coding)’이라는 표현을 썼다. 그가 든 예 중 하나는 사이드바의 여백이었다. 여백을 절반으로 줄이고 싶었지만, 그 값이 어느 파일에 있는지 찾는 대신 원하는 모양을 말로 설명했다. 제안된 변경은 일일이 읽지 않고 받아들였고, 프로그램을 실행하다 오류가 나면 오류 메시지를 그대로 대화창에 붙여 넣었다. 그렇게 수정을 거듭하면서 코드가 길어져, 전체 내용을 곧바로 파악하기 어려워졌다는 이야기도 덧붙였다. [Andrej Karpathy, 바이브 코딩을 소개한 X 게시물](https://x.com/karpathy/status/1886192184808149383).
+2025년 2월 2일, 안드레 카파시(Andrej Karpathy)는 Cursor Composer로 주말 프로젝트를 만들던 경험을 소개하며 ‘바이브 코딩(vibe coding)’이라는 표현을 썼다. 사이드바의 여백을 절반으로 줄이고 싶을 때, 그는 여백을 정하는 코드가 어느 파일에 있는지 찾는 대신 화면을 어떻게 바꾸고 싶은지 말로 설명했다. [Andrej Karpathy, 바이브 코딩을 소개한 X 게시물](https://x.com/karpathy/status/1886192184808149383).
 
-당시에는 Cursor Composer로 여러 파일을 고칠 수 있었지만, 앞에서 살펴본 Claude Code와 클라우드 Codex, Antigravity는 아직 공개되기 전이었다. 카파시는 직접 프로그램을 실행하고, 화면을 보고, 오류를 다시 전달했다. 이후의 에이전트들은 이 과정에서 테스트를 실행하거나 브라우저에서 화면을 확인하는 일까지 맡게 되었다.
-
-행사 신청 폼을 만드는 상황으로 돌아가 보자. 같은 이메일 주소로 두 번 신청했더니 남은 자리가 또 하나 줄었다. 개발자는 인원을 계산하는 코드가 어디에 있는지 찾는 대신, 화면에서 기대한 동작을 그대로 설명할 수 있다. “이미 신청한 주소라면 남은 자리는 그대로 두고, 접수됐다는 안내만 보여 줘.” 수정된 폼에 같은 주소를 다시 넣어 보면 요청이 제대로 반영됐는지 알 수 있다.
-
-자동완성이 덜어 준 것은 코드를 쓰다가 명령의 이름과 사용법을 찾아보는 수고였다. 코드 생성과 대화형 편집이 가능해지면서 개발자는 원하는 동작을 설명하는 것만으로도 프로그램을 고칠 수 있게 되었다. 바이브 코딩은 이 변화를 바탕으로 등장한 개발 방식이다. 사람은 구현을 도구에 맡기고, 직접 써 본 프로그램이 의도와 어떻게 다른지를 다음 수정의 기준으로 삼는다.
+이때도 Windsurf의 Cascade와 Cursor의 에이전트는 이미 명령을 실행할 수 있었다. 카파시가 소개한 작업에서는 그가 직접 프로그램을 실행하고 오류를 도구에 전달했다. 그가 어떤 경험에 ‘바이브 코딩’이라는 이름을 붙였는지는 [2.1절](https://oksure.github.io/vibecoding/sections/02-1-origin-of-vibe-coding.html)에서, 실행 결과를 보고 다음 수정을 요청하는 과정은 [2.2절](https://oksure.github.io/vibecoding/sections/02-2-vibe-coding-loop.html)에서 자세히 다룬다.
 
 COBOL을 쓰던 프로그래머는 업무 처리 절차를 영어에 가까운 명령으로 적었다. 스프레드시트에서는 업무를 맡은 사람이 직접 계산식을 쓸 수 있었다. 행사 운영자가 정원에서 신청 건수를 빼는 수식으로 남은 자리를 구한 것처럼 말이다. 노코드 도구를 쓰면 같은 운영자가 입력창과 버튼을 배치하고, 신청 버튼을 누를 때 명단에 한 줄이 추가되도록 화면과 저장 절차까지 만들 수 있었다.
 
