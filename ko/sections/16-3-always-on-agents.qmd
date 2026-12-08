@@ -72,13 +72,13 @@ GitHub는 Agentic Workflows의 용도로 이슈 분류, CI(지속적 통합) 실
 
 | 정할 것 | GitHub Agentic Workflows | Claude Code 클라우드 예약 작업 |
 |:---|:---|:---|
-| 얼마나 실행하게 둘 것인가 | 에이전트 단계의 제한 시간 기본값 20분. 24시간 누적 AI 크레딧 상한 기본값 5,000(약 50달러) | 예약 실행은 계정당 시간당 100회. 일정은 한 시간에 한 번보다 잦게 설정할 수 없다 |
+| 얼마나 실행하게 둘 것인가 | 에이전트 단계의 제한 시간 기본값 20분. AI 크레딧 상한 기본값은 실행 1회에 1,000(10달러), 24시간 누적 5,000(약 50달러) | 예약 실행은 계정당 시간당 100회. 일정은 한 시간에 한 번보다 잦게 설정할 수 없다 |
 | 언제 끝난 것으로 볼 것인가 | `stop-after`로 정한 기한이 지나면 실행하지 않는다. 기본값은 없다 | 실행 상태는 세션이 끝난 방식만 알려 준다. 완료 여부는 실행 기록에서 확인한다 |
 | 언제 사람을 부를 것인가 | `environment` 설정으로 검토자가 승인한 뒤에 실행하게 한다 | 차단이 기준만큼 반복되면 승인 요청을 띄우고 기다린다 |
 
 : 두 도구가 제공하는 통제 장치 {#tbl-aoa-controls tbl-colwidths="[22, 39, 39]"}
 
-GitHub Agentic Workflows의 수치는 공식 문서를,[^c163-ghaw-rate] Claude Code의 수치는 예약 작업 문서를 따랐다.[^c163-cc] InfoQ는 GitHub 문서를 인용해 실행 한 번의 기본 상한을 1,000 AI 크레딧(10달러)으로 소개했는데,[^c163-infoq] 저자는 이 수치를 공식 문서에서 직접 확인하지 못했다.
+GitHub Agentic Workflows의 제한 시간, 24시간 상한, `stop-after`, `environment`는 통제 장치를 설명한 문서를,[^c163-ghaw-rate] 실행 1회의 상한은 GitHub Docs의 요금 안내를 따랐다.[^c163-ghdocs] GitHub는 추론 비용을 AI 크레딧이라는 단위로 세며 1크레딧은 0.01달러다.[^c163-ghdocs] Claude Code의 수치는 예약 작업 문서를 따랐다.[^c163-cc]
 
 도구의 기본값은 출발점으로만 쓴다. 한도를 몇으로 둘지와 그 근거는 [§6.2](06-2-loop-engineering.qmd)에서, 사람의 승인을 흐름의 어디에 둘지는 [§6.4](06-4-graph-engineering.qmd)에서 다뤘다. [§6.2](06-2-loop-engineering.qmd)가 소개한 Lulla 등의 조사에서는 자율 에이전트 루프를 운영하는 저장소 217개 가운데 종료 조건이나 예산을 담은 파일이 연구진의 탐지 규칙에 하나도 걸리지 않았다. 상시형 에이전트를 실행하는 설정은 쉽게 커밋되지만 멈추는 설정은 빠지기 쉽다는 뜻으로 읽을 수 있다.
 
@@ -139,7 +139,7 @@ Anthropic은 2026년 3월, 명세를 쓰는 플래너, 기능을 하나씩 만�
 
 [^c163-infoq]: [Mark Silvester, GitHub Makes Agentic Workflows Generally Available with Isolation and Budget Controls](https://infoq.com/news/2026/11/github-agentic-workflows-ga) (InfoQ, 게시: 2026-11-11). 정식 출시일은 이 기사가 인용한 GitHub 변경 기록의 날짜다.
 
-[^c163-ghdocs]: [GitHub, GitHub Agentic Workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) (확인: 2026-12-06; "Benefits of using agentic workflows" 절).
+[^c163-ghdocs]: [GitHub, GitHub Agentic Workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) (확인: 2026-12-08; "Benefits of using agentic workflows"와 "Usage and billing" 절).
 
 [^c163-metr25]: [METR, Measuring AI Ability to Complete Long Software Tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) (게시: 2025-03-19).
 
