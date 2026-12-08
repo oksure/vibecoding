@@ -111,8 +111,8 @@ book:
     - part: "15장 일과 팀은 어떻게 바뀌는가"
       chapters:
         - sections/15-1-human-ai-workflow.qmd
-        - sections/15-2-measuring-ai-assisted-productivity.qmd
-        - sections/15-3-ai-adoption-playbook.qmd
+        - sections/15-2-ai-adoption-playbook.qmd
+        - sections/15-3-measuring-ai-assisted-productivity.qmd
         - sections/15-4-ai-development-governance.qmd
     - part: "16장 에이전트는 어떻게 팀이 되는가"
       chapters:

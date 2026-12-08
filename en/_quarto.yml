@@ -114,8 +114,8 @@ book:
     - part: "Chapter 15 · How Work and Teams Are Changing"
       chapters:
         - sections/15-1-human-ai-workflow.qmd
-        - sections/15-2-measuring-ai-assisted-productivity.qmd
-        - sections/15-3-ai-adoption-playbook.qmd
+        - sections/15-2-ai-adoption-playbook.qmd
+        - sections/15-3-measuring-ai-assisted-productivity.qmd
         - sections/15-4-ai-development-governance.qmd
     - part: "Chapter 16 · How Agents Become a Team"
       chapters:
