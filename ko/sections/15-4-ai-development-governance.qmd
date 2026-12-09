@@ -42,7 +42,7 @@ Lauren Tan은 2026년 AI Engineer CODE 발표 당시 SpaceX Super Intelligence�
 | 보통: 내부 기능 변경 | 필요한 저장소에만 접근, 운영 데이터 수정 금지 | 변경 내용과 테스트 결과를 동료가 확인 | 코드 담당자 승인, 오류 시 롤백 |
 | 높음: 개인정보·결제·권한·운영 데이터 | 필요한 권한만 부여, 운영 환경 접근은 기본 차단 | 독립 검토자가 요구사항·코드·보안 확인 | 책임자 사전 승인, 이상 시 즉시 중단·복구 |
 
-![Google 승인 대기 패턴](https://storage.googleapis.com/gweb-developer-blog-assets/images/human-in-the-loop_pattern.original.png)
+![Google 승인 대기 패턴](/images/15-4-google-hitl.png)
 
 [그림 1] Google 승인 대기 패턴을 활용한 위험도가 높은 작업의 담당자 승인 절차 [8].
 
@@ -52,11 +52,11 @@ Lauren Tan은 2026년 AI Engineer CODE 발표 당시 SpaceX Super Intelligence�
 
 자동 검사가 실패하거나 예상과 다른 데이터 변경·권한 위반이 발견되면 배포를 보류한다. 담당자는 원인을 확인한 뒤 진행 여부를 결정한다. NIST AI RMF는 Govern(책임·정책), Map(상황·위험 파악), Measure(위험 측정), Manage(대응)의 네 기능으로 AI 위험을 관리하는 틀을 제시한다 [10]. [그림 2]는 이 네 기능을 보여준다.
 
-![NIST AI 위험관리 프레임워크](https://airc.nist.gov/img/pblanding_image_vsusanne_cropped.png)
+![NIST AI 위험관리 프레임워크](/images/15-4-nist-ai-rmf.png)
 
 [그림 2] NIST AI 위험관리 체계의 네 가지 기능 [10].
 
-![NIST 보안 소프트웨어 개발 프레임워크 원형 로고](https://www.nist.gov/sites/default/files/images/2025/07/25/SSDF%20circle.png)
+![NIST 보안 소프트웨어 개발 프레임워크 원형 로고](/images/15-4-nist-ssdf.png)
 
 [그림 3] NIST 보안 소프트웨어 개발 주기 [6].
 
