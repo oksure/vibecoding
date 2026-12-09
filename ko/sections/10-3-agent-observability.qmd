@@ -111,9 +111,9 @@ Claude Code도 OpenTelemetry 형식으로 기록을 내보낼 수 있다. 사용
 
 이 결과에서 짚을 점과, 그로부터 얻는 실천 방법은 네 가지다.
 
-첫째, 통과했다는 보고만으로는 테스트가 버그를 잡는지 알 수 없었다. 세 실행 모두 재현 없이 코드부터 고쳤으므로, 에이전트가 쓴 테스트는 버그가 있는 코드에서 한 번도 실행되지 않았다. 이번 결과를 믿을 수 있었던 것은 에이전트가 고칠 수 없게 따로 둔 테스트로 채점했기 때문이다. 그래서 버그 수정을 맡길 때는 고치기 전에 실패를 재현하고 그 출력을 보고하라고 요청에 적고, 기록에서 그 실패 출력이 실제로 있는지 확인한다. 최종 판정에 쓸 테스트는 에이전트가 고칠 수 없는 곳에 따로 둔다.
+첫째, 통과했다는 보고만으로는 테스트가 버그를 잡는지 알 수 없었다. 세 실행 모두 재현 없이 코드부터 고쳤으므로, 에이전트가 쓴 테스트는 버그가 있는 코드에서 한 번도 실행되지 않았다. 이번 결과를 믿을 수 있었던 것은 에이전트가 고칠 수 없게 따로 둔 테스트로 채점했기 때문이다. 그래서 버그 수정을 맡길 때는 고치기 전에 실패를 재현하고 그 출력을 보고하라고 요청에 적고, 기록에서 그 실패 출력이 실제로 있는지 확인한다. 검사를 실행한 기록이 있다고 끝은 아니다. 에이전트가 그 출력을 제대로 읽고 보고했는지도 기록과 대조한다. 9.1절은 파일을 검사했다는 요약 한 줄을 ‘문제없음’으로 잘못 읽어 보고한 사례를 다룬다.[^c103-c91] 최종 판정에 쓸 테스트는 에이전트가 고칠 수 없는 곳에 따로 둔다.
 
-둘째, 같은 변경이라도 근거가 기록에 있는 경우와 설명에만 있는 경우가 있었다. 실행 1과 3은 똑같이, 사용자가 넘긴 `bytearray`를 함수가 직접 바꿔 버리는 문제까지 고쳤다. 실행 3의 기록에는 그 계기가 된 자기 테스트의 실패가 남아 있었지만, 실행 1에는 최종 보고의 설명뿐이었다. 그래서 검토할 때는 diff, 곧 고치기 전과 후의 파일을 줄 단위로 비교해 지워진 줄과 더해진 줄을 보여 주는 변경 내역에서 이슈 범위를 넘는 변경부터 골라내고, 기록에서 그 변경 직전에 에이전트가 무엇을 봤는지 찾는다. 계기를 찾지 못한 변경은 설명만 믿지 말고, 그 변경을 확인하는 테스트를 따로 요구한다.
+둘째, 같은 변경이라도 근거가 기록에 있는 경우와 설명에만 있는 경우가 있었다. 실행 1과 3은 똑같이, 사용자가 넘긴 `bytearray`를 함수가 직접 바꿔 버리는 문제까지 고쳤다. 실행 3의 기록에는 그 계기가 된 자기 테스트의 실패가 남아 있었지만, 실행 1에는 최종 보고의 설명뿐이었다. 그래서 검토할 때는 diff, 곧 고치기 전과 후의 파일을 줄 단위로 비교해 지워진 줄과 더해진 줄을 보여 주는 변경 내역에서 이슈 범위를 넘는 변경부터 골라내고, 기록에서 그 변경 직전에 에이전트가 무엇을 봤는지 찾는다. 실행 1과 3의 `bytearray` 수정처럼 요청 범위를 넘는 변경을 diff로 찾고 받아들일지 정하는 방법은 9.2절이 자세히 다룬다.[^c103-c92] 다만 기록에 계기가 없다고 해서 그 변경이 틀렸다는 뜻은 아니다. 실행 1도 실행 3과 같은 문제를 고쳤다. 확인되지 않았을 뿐이다. 그래서 계기를 찾지 못한 변경은 설명만 믿지 말고, 그 변경을 확인하는 테스트를 따로 요구한다.
 
 셋째, 기록 설정에 따라 보이는 것이 달랐다. 실행 2는 셸에서 스크립트로 테스트 파일을 고쳐서, 기록에 고친 파일의 경로가 남지 않았다. 기본 설정이었다면 `python`을 실행했다는 사실만 남았을 것이다. 그래서 테스트 파일이 바뀌었는지는 기록에 기대지 말고 diff로 매번 확인한다. 기록은 파일 경로와 실행한 명령까지 남도록 켜고, 편집 도구뿐 아니라 셸 명령도 읽을 대상에 넣는다.
 
@@ -123,7 +123,7 @@ Claude Code도 OpenTelemetry 형식으로 기록을 내보낼 수 있다. 사용
 
 기록만으로는 모델 안에서 왜 그런 판단이 나왔는지 알 수 없다. 기록으로 확인할 수 있는 것은 모델이 받은 입력, 본 결과, 한 행동까지다. 앞의 Turpin 등의 실험에서 보았듯, 모델이 내놓는 설명도 그 이유를 그대로 보여 준다고 믿기 어렵다. Click 실습의 실행 1처럼 기록에 계기가 남지 않은 변경은, 모델의 설명 말고는 이유를 알 길이 없다.
 
-기록에는 지켜야 할 정보도 섞인다. 프롬프트와 도구 결과에는 비밀번호, 개인 정보, 회사 코드가 들어갈 수 있다. OpenTelemetry 규칙과 Claude Code도 내용 기록을 기본으로 꺼 둔다. 무엇을 켤지는 그 기록이 원인을 찾는 데 얼마나 쓸모 있는지와, 새어 나가면 어떤 위험이 있는지를 함께 따져 정한다.
+기록에는 지켜야 할 정보도 섞인다. 프롬프트와 도구 결과에는 비밀번호, 개인 정보, 회사 코드가 들어갈 수 있다. OpenTelemetry 규칙과 Claude Code도 내용 기록을 기본으로 꺼 둔다. 무엇을 켤지는 그 기록이 원인을 찾는 데 얼마나 쓸모 있는지와, 새어 나가면 어떤 위험이 있는지를 함께 따져 정한다. Claude Code는 이 선택을 나눠 할 수 있게 해 두었다. 실행한 명령과 파일 경로(`OTEL_LOG_TOOL_DETAILS`), 파일 내용과 명령 출력(`OTEL_LOG_TOOL_CONTENT`), 프롬프트(`OTEL_LOG_USER_PROMPTS`)를 각각 따로 켠다. 그래서 평소에는 명령과 경로까지만 켜 두고, 내용은 원인을 좁혀 볼 때만 켤 수 있다. 기록은 사용자가 지정한 수집 서버로만 가므로, 내용까지 켤 때는 그 서버를 자기 컴퓨터나 회사 안에 두고, 프롬프트 같은 항목은 수집 단계에서 지우거나 가린다.[^c103-cc-monitoring]
 
 정리하면, 에이전트의 작업을 검증하려면 결과만이 아니라 에이전트가 무엇을 지시받고, 무엇을 보고, 무엇을 했는지를 실행하는 동안 기록해 두어야 한다. 이슈 하나를 세 번 고친 기록을 읽는 데에도 이만큼의 품이 든다. 10.4절에서 다룰 벤치마크는 이런 실행 수백 개를 점수 하나로 줄인다. 그 점수가 무엇을 통과로 쳤는지 묻는 일은, 이 절에서 기록을 읽으며 던진 질문과 같다.[^c103-next]
 
@@ -132,6 +132,10 @@ Claude Code도 OpenTelemetry 형식으로 기록을 내보낼 수 있다. 사용
 [^c103-c42]: [김현기, 4.2절 데이터 분석을 빠르고 재현 가능하게](https://oksure.github.io/vibecoding/sections/04-2-data-analysis-workflow.html), ‘재현을 설계에 넣은 분석 도구: data-to-paper’.
 
 [^c103-c51]: [이서원, 5.1절 작업에 맞는 모델 고르기](https://oksure.github.io/vibecoding/sections/05-1-model-selection.html), ‘코드 수정: 기준을 통과한 뒤의 차이’.
+
+[^c103-c91]: [이민영, 9.1절 그럴듯하지만 틀린 코드](https://oksure.github.io/vibecoding/sections/09-1-hallucination.html), ‘증거가 뒷받침하지 않는 완료 주장’.
+
+[^c103-c92]: [장진우, 9.2절 너무 많이 고치는 에이전트](https://oksure.github.io/vibecoding/sections/09-2-over-editing-and-regressions.html), ‘변경 범위를 정하고 회귀 테스트로 확인하기’.
 
 [^c103-c101]: [이한결, 10.1절 완료 조건과 테스트 설계](https://oksure.github.io/vibecoding/sections/10-1-acceptance-tests.html), ‘에이전트가 테스트를 보고 다음 행동을 고를 때’.
 
@@ -151,7 +155,7 @@ Claude Code도 OpenTelemetry 형식으로 기록을 내보낼 수 있다. 사용
 
 [^c103-otel-genai]: [OpenTelemetry, Gen AI attributes](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/registry/attributes/gen-ai.md), [Semantic conventions for generative client AI spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md) (확인: 2026-12-04)
 
-[^c103-cc-monitoring]: [Anthropic, Monitoring (Claude Code 문서)](https://code.claude.com/docs/en/monitoring-usage) ("Traces (beta)" 절; 확인: 2026-12-04)
+[^c103-cc-monitoring]: [Anthropic, Monitoring (Claude Code 문서)](https://code.claude.com/docs/en/monitoring-usage) ("Traces (beta)", "Security and privacy" 절; 확인: 2026-12-09)
 
 [^c103-bouzenia]: [Bouzenia, Pradel, Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories](https://arxiv.org/abs/2506.18824) (ASE 2025; II절, III절 B와 Figure 5)
 
