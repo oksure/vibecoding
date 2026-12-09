@@ -70,7 +70,6 @@ jobs:
         run: tools/build pdf ko
 
       - name: Build English PDF
-        timeout-minutes: 5
         run: tools/build pdf en
 
       - name: Assemble website
