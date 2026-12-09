@@ -1,6 +1,6 @@
 <!-- authoritative-lang: ko -->
 
-## 풍요와 슬롭 사이에서 {#sec-abundance-and-slop}
+# §18.4 풍요와 슬롭 사이에서 {.unnumbered}
 
 ### 작성자의 시간 절약은 조직의 생산성 증가로 이어질까?
 
