@@ -1,7 +1,7 @@
 <!-- authoritative-lang: ko -->
 <!-- 담당: 이건우. 집필 상태: 1차 초안 -->
 
-# §18.5 AI 공동연구자와 자기개선 에이전트 {#sec-ai-co-scientists-and-self-improving-agents .unnumbered}
+# §18.5 AI 시대, 연구와 우리의 삶 {#sec-ai-co-scientists-and-self-improving-agents .unnumbered}
 
 [§8.4](08-4-verification-asymmetry.qmd)는 코드에서 AI의 시도를 늘릴 수 있었던 이유를 검증 속도에서 찾았다. 비교할 답이 있고 컴퓨터가 새 결과를 곧바로 확인할 수 있으면 사람이 그때마다 판단할 일이 줄어든다. 연구는 이 조건을 갖추기 어려운 일이다. 가설이 맞는지는 실험과 재현, 동료 심사를 거쳐야 알 수 있고, 그 과정은 테스트 한 번을 실행하는 시간과 비교할 수 없이 길다. 그런데도 2024년부터 문헌 조사에서 논문 작성까지를 AI에게 맡기는 시스템이 잇달아 발표되었다.
 
