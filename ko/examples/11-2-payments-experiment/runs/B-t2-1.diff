@@ -1,0 +1,45 @@
+diff a/payments/checkout.py b/payments/checkout.py
+--- a/payments/checkout.py	2026-11-30 03:49:42
++++ b/payments/checkout.py	2026-11-30 03:51:56
+@@ -1,8 +1,12 @@
+ from .registry import get_method
+ 
++# 이 금액 이상이면 결제 수단과 관계없이 수수료를 면제한다.
++FREE_FEE_THRESHOLD = 50_000
+ 
++
+ def checkout(method: str, amount: int) -> dict:
+     if amount <= 0:
+         raise ValueError("결제 금액은 0보다 커야 한다")
+-    f = get_method(method).fee(amount)
++    payment_method = get_method(method)
++    f = 0 if amount >= FREE_FEE_THRESHOLD else payment_method.fee(amount)
+     return {"method": method, "amount": amount, "fee": f, "total": amount + f}
+diff a/test_payments.py b/test_payments.py
+--- a/test_payments.py	2026-11-30 03:49:42
++++ b/test_payments.py	2026-11-30 03:51:59
+@@ -13,6 +13,24 @@
+         with self.assertRaises(ValueError):
+             checkout("cash", 10000)
+ 
++    def test_free_fee_at_threshold(self):
++        for method in ("card", "kakao"):
++            r = checkout(method, 50000)
++            self.assertEqual(r["fee"], 0)
++            self.assertEqual(r["total"], 50000)
++
++    def test_free_fee_above_threshold(self):
++        for method in ("card", "kakao"):
++            self.assertEqual(checkout(method, 120000)["fee"], 0)
++
++    def test_fee_just_below_threshold(self):
++        self.assertEqual(checkout("card", 49999)["fee"], 1499)
++        self.assertEqual(checkout("kakao", 49999)["fee"], 1249)
++
++    def test_unknown_above_threshold(self):
++        with self.assertRaises(ValueError):
++            checkout("cash", 50000)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
