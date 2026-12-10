@@ -154,7 +154,7 @@ function main() {
       anchor.id=title.id;title.removeAttribute('id');
       title.replaceWith(anchor);anchor.append(title);
     }
-    const start = main.ownerDocument.createElement('span');start.id=prefix+'document-top';main.prepend(start);
+    // Insert the page-top marker after other prepends so it stays the first block.
     for (const image of main.querySelectorAll('img[src]')) {
       const src = image.getAttribute('src');
       if (/^[a-z]+:/i.test(src)) throw new Error(`PDF image must be a local file: ${src.slice(0,80)}`);
@@ -188,6 +188,13 @@ function main() {
       note.textContent = 'English translation pending for this section. The Korean manuscript follows.';
       main.prepend(note);
     }
+    // A bare span is glued onto the following heading, so Typst keeps only one
+    // of the two labels and cross-page links point at nothing. A div with its
+    // own text stays a separate destination.
+    const start = main.ownerDocument.createElement('div');
+    start.id = prefix + 'document-top';
+    start.textContent = '\u00a0';
+    main.prepend(start);
     sections.push(main.innerHTML);
     report.push({source,english:!pending});
   }
@@ -205,7 +212,11 @@ function main() {
   const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body>'+sections.join('\n')+'</body></html>';
   fs.writeFileSync(path.join(outDir,'source.html'),html);
   // Raw HTML figures would vanish in Typst; literal @handles are not citations.
-  let markdown = execFileSync('quarto',['pandoc','--from=html','--to=markdown-raw_html-citations','--wrap=none'],{input:html,encoding:'utf8',maxBuffer:50*1024*1024});
+  // Multiline and simple tables swallow a following ::: and leave the section
+  // div open through the rest of the book. Pipe tables keep that fence outside.
+  // Multiline tables treat a later ::: as part of the table, so the section
+  // div stays open through the rest of the book.
+  let markdown = execFileSync('quarto',['pandoc','--from=html','--to=markdown-raw_html-citations-multiline_tables','--wrap=none'],{input:html,encoding:'utf8',maxBuffer:50*1024*1024});
   markdown = markdown.replace(/^(`{3,})\s*(?:mermaid|\{\.mermaid\})\s*$/gm,'$1{mermaid}');
   const metadata = `---\ntitle: ${quote(book.title)}\nsubtitle: ${quote(book.subtitle)}\nauthor: ${quote(book.author)}\ndate: today\nlang: en\nfrom: markdown-citations\nformat:\n  typst:\n    papersize: a4\n    mainfont: "Noto Sans CJK KR"\n    fontsize: 10pt\n    toc: true\n    toc-depth: 2\n    number-sections: false\n    keep-typ: true\n    include-in-header:\n      text: |\n        #show raw.where(block: true): set text(size: 8pt)\n---\n\n`;
   fs.writeFileSync(path.join(outDir,'main.qmd'),metadata+markdown);
