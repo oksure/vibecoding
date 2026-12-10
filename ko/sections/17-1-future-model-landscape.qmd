@@ -1,2 +1,489 @@
+<!-- authoritative-lang: ko -->
+
+{{< include ../_includes/chapter-17-headings.qmd >}}
+
 # §17.1 프런티어·특화·온디바이스 모델 {.unnumbered}
 
+```{=html}
+<style>
+.ch17-table-layout table { border-collapse: collapse; border: 1px solid #a6a6a6; }
+.ch17-table-layout table th,
+.ch17-table-layout table td {
+  border: 1px solid #a6a6a6;
+  padding: 0.35em 0.5em;
+  vertical-align: top;
+  word-break: keep-all;
+  hyphens: none;
+}
+.ch17-table-layout table thead th { background-color: #f2f2f2; font-weight: 600; }
+.ch17-table-layout table tbody td { background-color: #ffffff; }
+</style>
+```
+
+:::: {.ch17-table-layout}
+
+```{=typst}
+#[
+#set table(
+  inset: (x: 4pt, y: 3pt),
+  stroke: 0.45pt + luma(65%),
+  fill: (x, y) => if y == 0 { luma(95%) } else { white },
+)
+#set table.hline(stroke: 0.45pt + luma(65%))
+#show table.cell.where(y: 0): set text(weight: "semibold")
+#show table: content => block(breakable: false, content)
+#show table.cell: cell => {
+  set par(justify: false)
+  set text(hyphenate: false)
+  show regex("[가-힣]+(?:\u{00a0}[가-힣]+)*|[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)+"): box
+  cell
+}
+```
+
+AI 코딩에 쓸 모델을 이야기할 때 흔히 프런티어, 특화, 온디바이스 모델로 나누지만, 이 세 이름은 서로 다른 기준을 가리킨다. 이 절은 그 기준을 작업 범위, 성능 수준, 실행 위치로 나누어 정리하고, 모델의 변화가 실제 선택지에 어떤 영향을 미치는지 2026년 10월 기준으로 살펴본다.
+
+병원과 공동 연구를 하는 대학원생이 실험 기록 관리 도구를 개발한다고 하자. 화면과 데이터베이스 코드는 클라우드의 코딩 모델로 작성하되, 환자 정보가 포함된 기록은 외부 서버로 전송할 수 없다. 같은 프로젝트에서도 개발자의 코드 작성을 돕는 모델과 환자 기록을 처리하는 서비스 모델은 요구 조건이 다르다. 모델을 고를 때는 어떤 일을 맡길지, 어디에서 실행할지를 함께 정해야 한다. 따라서 이 절은 작업마다 알맞은 모델을 조합하는 관점에서 앞으로의 모델 선택을 살펴본다.
+
+## 범용성과 실행 위치에 따른 모델 분류
+
+모델의 작업 범위는 범용과 특화로, 실행 위치는 제공사 클라우드, 자체 서버, 사용자 기기로 구분할 수 있다. 프런티어는 이와 별도로 특정 시점의 최상위 성능 수준을 가리킨다. 범용 모델이 여러 분야를 다룬다면, 특화 모델은 의료, 금융, 코딩 등 특정 영역에 맞춘 모델이다. 온디바이스 모델은 휴대폰이나 노트북 등 사용자의 기기 안에서 실행된다.
+
+작업 범위와 실행 위치는 서로 다른 기준이므로, 의료에 특화된 모델을 가중치로 받아 자체 서버에서 운영할 수도 있다. 또한 같은 범용 모델을 제공사 API로 이용하거나 가중치를 받아 자체 서버에서 운영할 수도 있다. 다음 사례들은 이러한 조합을 보여준다.
+
+* Google의 MedGemma는 의료에 특화된 모델이며, 4B와 27B 크기로 가중치가 공개되어 있어 직접 다운로드해 실행할 수 있다 [\[1\]](#ref-17-1-1).
+* OpenAI의 gpt-oss-20b는 범용 모델이지만 16GB 메모리에서 실행할 수 있는 크기로 공개되었다 [\[2\]](#ref-17-1-2).
+* 한 모델 계열 안에서도 크기가 크게 갈린다. Alibaba의 Qwen3 계열은 0.6B부터 235B까지의 모델을 함께 내놓았고, 대표 모델의 지식을 활용해 작은 모델을 만드는 데 드는 계산을 크게 줄였다고 밝혔다 [\[3\]](#ref-17-1-3).
+* 프런티어 모델을 만드는 회사가 특화 모델을 내기도 한다. OpenAI의 GPT-5-Codex는 GPT-5를 코딩 에이전트 작업에 맞게 더 다듬은 모델이다 [\[4\]](#ref-17-1-4).
+* Google의 FunctionGemma는 약 2억 7천만 개의 매개변수(270M)를 가진 Gemma 3를 함수 호출에 맞게 미세조정한 모델이다. 휴대폰 등 기기에서 앱의 정해진 기능을 호출하는 용도로 설계되었다 [\[37\]](#ref-17-1-37).
+
+프런티어라는 기준은 시간에 따라 변하기도 한다. Stanford HAI의 AI Index 2025에 따르면, 여러 분야의 객관식 지식 문제로 구성된 MMLU 벤치마크에서 60%를 넘긴 가장 작은 모델은 2022년 PaLM(540B)에서 2024년 Microsoft의 Phi-3-mini(3.8B)로 바뀌었다. 같은 문턱을 넘는 데 필요한 크기가 142분의 1로 줄었다 [\[5\]](#ref-17-1-5). Phi-3 기술 보고서는 이 모델이 휴대폰에 배포할 수 있을 만큼 작다고 밝혔다 [\[6\]](#ref-17-1-6). 이 벤치마크 기준으로는 몇 년 전 대형 모델이 넘던 문턱을 기기에 탑재할 수 있는 소형 모델도 넘게 되었다.
+
+```{=typst}
+#block(breakable: false)[
+```
+
+아래 그림은 모델의 작업 범위와 실행 위치를 조합한 대표 사례다(@fig-17-1-1). 프런티어는 작업 범위나 실행 위치와는 별도로 판단하는 성능 수준이므로, 범용 모델 가운데 최상위 모델을 점선 상자로 따로 표시했다.
+
+::: {.content-visible when-format="html"}
+
+![모델을 작업 범위와 실행 위치에 따라 배치했다. 점선 안은 2026년 3월 Arena의 상위 모델 사례다 [\[9\]](#ref-17-1-9). 제공사 클라우드의 특화 모델 [\[4\]](#ref-17-1-4)[\[21\]](#ref-17-1-21), 직접 운영 서버 [\[1\]](#ref-17-1-1)[\[10\]](#ref-17-1-10)[\[36\]](#ref-17-1-36), 사용자 기기 [\[2\]](#ref-17-1-2)[\[29\]](#ref-17-1-29)[\[37\]](#ref-17-1-37)의 예는 개발사 자료를 바탕으로 했다.](../images/17-1/figure1_model_axes.png){#fig-17-1-1 fig-alt="열은 제공사 클라우드, 직접 운영 서버, 사용자 기기이고 행은 범용과 특화다. 범용 행에는 GPT, Claude, Gemini, Grok, GLM-5, Qwen3.5, Gemini Nano, gpt-oss-20b의 대표 사례가 있다. 특화 행에는 GPT-5-Codex와 Cursor Composer, 직접 운영할 수 있는 MedGemma, 기기에서 함수 호출을 맡는 FunctionGemma 270M이 있다."}
+
+:::
+
+::: {.content-visible when-format="typst"}
+
+![모델을 작업 범위와 실행 위치에 따라 배치했다. 점선 안은 2026년 3월 Arena의 상위 모델 사례다 [\[9\]](#ref-17-1-9). 제공사 클라우드의 특화 모델 [\[4\]](#ref-17-1-4)[\[21\]](#ref-17-1-21), 직접 운영 서버 [\[1\]](#ref-17-1-1)[\[10\]](#ref-17-1-10)[\[36\]](#ref-17-1-36), 사용자 기기 [\[2\]](#ref-17-1-2)[\[29\]](#ref-17-1-29)[\[37\]](#ref-17-1-37)의 예는 개발사 자료를 바탕으로 했다.](../images/17-1/figure1_model_axes.png){#fig-17-1-1 fig-alt="열은 제공사 클라우드, 직접 운영 서버, 사용자 기기이고 행은 범용과 특화다. 범용 행에는 GPT, Claude, Gemini, Grok, GLM-5, Qwen3.5, Gemini Nano, gpt-oss-20b의 대표 사례가 있다. 특화 행에는 GPT-5-Codex와 Cursor Composer, 직접 운영할 수 있는 MedGemma, 기기에서 함수 호출을 맡는 FunctionGemma 270M이 있다."}
+
+:::
+
+```{=typst}
+]
+```
+
+DeepSeek-V4처럼 가중치와 개발사 API로 함께 제공되는 모델은 두 곳 이상의 실행 위치에 배포될 수 있다. 가중치 공개 여부는 §5.3과 §17.2에서 다룬다. 여기서는 공개 모델을 자체 서버나 사용자 기기에서 실행할 수 있는 옵션도 함께 검토한다. 먼저 프런티어 모델의 경쟁과 특화 방식을 살펴보고, 이어서 추론 기술이 실행 위치의 선택에 미치는 영향을 설명한다.
+
+## 프런티어 모델 개발과 경쟁 환경의 변화
+
+### 프런티어 모델 개발의 학습 비용
+
+프런티어 모델을 만드는 데 드는 비용은 계속해서 오르고 있다. Epoch AI의 Cottier 외(2024)는 가장 많은 계산을 들여 학습한 모델들의 학습 비용이 2016년 이후 해마다 약 2.4배(90% 신뢰구간 2.0~2.9배)씩 증가했다고 추정했다 [\[7\]](#ref-17-1-7). 이런 비용을 감당할 수 있는 조직은 많지 않다.
+
+개별 모델의 학습 실행 비용은 별도로 해석해야 한다. DeepSeek-V3 기술 보고서는 최종 학습에 H800 GPU 278.8만 시간이 소요됐으며, GPU 한 시간당 2달러를 가정하면 557.6만 달러에 해당한다고 밝혔다. 이 금액은 공식 학습 실행 비용이며, 구조, 알고리즘, 데이터 관련 사전 연구 및 시험 비용은 제외한다 [\[8\]](#ref-17-1-8). 앞의 연구가 고비용 모델의 학습비 증가 추세를 보여준다면, 이 보고서는 특정 학습 실행의 자원 사용량을 보여준다. 집계 범위가 다른 두 금액으로 전체 개발비나 동일한 성능을 얻는 데 드는 비용의 차이를 판단하기는 어렵다. 다만 학습 비용이 오르는 가운데서도 최상위권에 이른 개발사의 범위는 넓어지고 있으며, 다음 경쟁 구도가 이를 보여준다.
+
+### 프런티어 모델 경쟁 구도
+
+AI Index 2026은 Arena 리더보드 점수를 기준으로 모델 간의 거리를 측정했다 [\[9\]](#ref-17-1-9). Arena는 사람들이 두 모델의 답을 나란히 보고 더 나은 쪽을 고른 결과를 바탕으로 점수를 매긴다. 보고서가 정리한 내용은 세 가지다.
+
+* 상위 모델 간의 성능 격차가 감소하였다. 상위 4개 회사의 모델이 25점 이내에 분포한다. 2026년 3월 기준 Anthropic(1,503점), xAI(1,495점), Google(1,494점), OpenAI(1,481점) 순이다. 보고서에서는 최상위 모델 간의 구별이 어려워질수록 비용, 응답 속도, 안정성 등 다른 요소가 선택에서 더 중요한 요인으로 작용할 가능성이 높다고 분석하였다.
+* 미국과 중국의 최상위 모델은 해당 시점의 Arena 평가에서 근접한 점수를 보였다. 2025년 2월 DeepSeek-R1은 미국 최상위 모델보다 5점(0.4%) 낮았다. 2026년 3월 기준 중국 최상위 모델(Dola-Seed-2.0 Preview, 1,464점)은 미국 최상위 모델보다 39점(2.7%) 낮다.
+* 공개 모델과 비공개 모델의 차이는 줄어들었다가 다시 벌어졌다. 2023년 5월의 174점 차이는 2024년 8월에 7점까지 줄었다. 2026년 3월에는 최상위 비공개 모델 Claude Opus 4.6(1,503점)이 최상위 공개 모델 GLM-5(1,454점)를 49점 앞섰다 [\[9\]](#ref-17-1-9).
+
+Arena 점수는 사람의 선호를 반영한 값으로, 특정 작업의 정확도와는 구별된다. 이러한 결과를 바탕으로 프런티어를 GPT, Claude, Gemini 세 모델로만 한정하는 것은 적절하지 않다.
+
+```{=typst}
+#block(breakable: false)[
+```
+
+### GPT·Claude·Gemini 외 모델과 공개 모델 동향
+
+아래 표는 2025년 하반기부터 2026년 상반기까지 공개된 주요 모델 중, OpenAI, Anthropic, Google 밖에서 나온 모델이나 가중치를 공개한 모델을 정리한 것이다. 성능에 관한 서술은 모두 개발사 자체 발표 내용이다.
+
+```{=typst}
+#[
+#set text(size: 9pt)
+#set table(inset: 3pt)
+```
+
+| 모델 | 개발사 | 공개 | 전체 / 활성 파라미터 | 공개 형태 | 개발사가 밝힌 특징 |
+|---|---|---|---|---|---|
+| Qwen3.5-397B-A17B | Alibaba | 2026.02 | 397B / 17B (모델명 기준) | 가중치 공개 | 선형 어텐션과 희소 MoE 구조로 배포 비용을 줄였고, 1조 파라미터가 넘는 Qwen3-Max와 비슷한 성능 [\[10\]](#ref-17-1-10) |
+| GLM-5 | Zhipu AI (Z.ai) | 2026.02 | 744B / 40B | 가중치 공개 (MIT 라이선스) | 기술 보고서 제목이 “GLM-5: from Vibe Coding to Agentic Engineering”. 실제 코딩 작업과 처음부터 끝까지 이어지는 소프트웨어 공학 과제를 목표로 함 [\[11\]](#ref-17-1-11)[\[36\]](#ref-17-1-36) |
+| DeepSeek-V4-Pro, V4-Flash | DeepSeek | 2026.04 (미리보기) | 1.6T / 49B, 284B / 13B | 가중치 공개 | 100만 토큰 컨텍스트가 기본. 공개 모델 가운데 에이전트 코딩 성능 최상위 [\[12\]](#ref-17-1-12) |
+| Kimi K2.5 | Moonshot AI | 2026.02 (기술 보고서) | 1T / 32B | 가중치 공개 (수정 MIT 라이선스) | 공개 가중치에 INT4 양자화 적용 [\[13\]](#ref-17-1-13). 여러 에이전트가 나눠 맡아 함께 실행하는 swarm 방식 [\[14\]](#ref-17-1-14) |
+| gpt-oss-120b, gpt-oss-20b | OpenAI | 2025.08 | 117B / 5.1B, 21B / 3.6B | 가중치 공개 (Apache 2.0) | 120b는 80GB, 20b는 16GB 메모리에서 실행. 각각 o4-mini, o3-mini와 비슷한 성능 [\[2\]](#ref-17-1-2) |
+
+: {tbl-colwidths="[24,12,12,13,13,26]"}
+
+```{=typst}
+]
+]
+```
+
+이 표에서 세 가지를 읽을 수 있다.
+
+첫째, 공개 가중치 모델도 Arena의 상위권에 들어왔다. 2026년 3월 최상위 공개 모델 GLM-5와 비공개 최상위 모델의 점수 차이는 49점이었다. 이는 해당 시점의 선호 평가 결과다. 직접 운영할 모델을 고를 때는 실제 업무의 정확도와 확보한 장비에서의 실행 성능을 별도로 평가해야 한다.
+
+둘째, 대부분의 모델이 전체 파라미터와 활성 파라미터를 구분해 공개한다. 이는 모델 전체를 크게 설계하되, 토큰마다 일부만 계산하는 전문가 혼합(Mixture of Experts, MoE) 구조를 적용하기 때문이다. 이 구조가 비용에 미치는 영향은 아래 추론 기술 부분에서 설명한다.
+
+셋째, 코딩 및 에이전트 작업이 주요 목표로 부상했다. GLM-5는 보고서 제목부터 바이브 코딩을 강조했으며, DeepSeek과 Moonshot AI도 에이전트 코딩과 다중 에이전트 실행을 주요 특징으로 내세웠다. 이에 따라 코딩 에이전트에 사용할 수 있는 모델의 선택지가 GPT, Claude, Gemini 외의 모델로 확대되었다. 다만, API 제공 회사의 국가나 직접 가중치를 받아 운영하는 방식에 따라 데이터 처리 위치와 준수해야 할 규정이 달라질 수 있다. 이 문제는 §17.2에서 다룬다.
+
+## 특화 모델의 지속적 역할과 한계
+
+범용 모델의 성능이 높아지면 특정 분야의 과제도 추가 학습 없이 해결할 가능성이 커진다. 그러나 같은 과제를 반복해서 처리할 때의 비용이나 분야 고유의 자료 형식은 특화 모델을 선택할 이유가 될 수 있다. 따라서 범용 모델의 활용 방식을 개선하는 접근과 특정 업무에 맞춰 모델을 학습하는 접근을 함께 비교해야 한다.
+
+### 분야별 추가 학습과 실행 절차의 선택
+
+2023년, 미국의 금융 정보 기업 블룸버그(Bloomberg)는 금융 관련 데이터 3,630억 토큰과 일반 텍스트 데이터 3,450억 토큰을 모아 500억 개의 파라미터(매개변수)를 가진 ‘블룸버그GPT(BloombergGPT)’를 처음부터 학습시켰다. 모델의 가중치는 비공개로 두었다 [\[15\]](#ref-17-1-15). 분야별 과제의 성능을 높이는 또 다른 방법은 기존 범용 모델에 제공할 입력과 실행 절차를 구성하는 것이다.
+
+같은 해 Microsoft 연구진은 GPT-4의 가중치를 추가로 학습시키는 대신, Medprompt라는 입력 구성 기법을 사용했다. 학습용 문제와 정답에서 현재 문제와 비슷한 예시를 검색하고, 풀이 과정과 선택지 순서를 바꾼 여러 응답을 결합한다. 이 구성은 미국 의사 국가시험 형식의 MedQA에서 90%가 넘는 정답률을 기록했으며, 연구진이 비교한 의료 특화 모델 Med-PaLM 2보다 높은 성능을 보였다 [\[16\]](#ref-17-1-16). 여기서 분야별 학습 자료는 입력 예시를 만드는 데 사용되며, 모델 가중치는 갱신하지 않는다.
+
+범용 모델의 활용 가능성은 같은 모델을 어떤 절차로 실행하느냐에 따라서도 달라진다. 2025년 연구진은 NEJM의 임상병리 증례 304건을 단계별 진단 벤치마크로 구성했다. 기본 o3의 정확도는 78.6%였고, 증례당 검사와 진료의 추정 비용은 7,850달러였다. 여러 의사의 역할을 모방해 질문과 검사를 조정하는 MAI-DxO를 적용한 구성 중 하나는 79.9%의 정확도와 약 2,397달러의 추정 비용을 기록했다. 응답을 결합하는 앙상블 구성의 정확도는 85.5%였다. 이 결과는 동일한 범용 모델에서도 실행 절차에 따라 정확도와 비용의 조합이 달라질 수 있음을 보여준다 [\[17\]](#ref-17-1-17).
+
+이 실험에 참여한 미국과 영국 의사 21명의 벤치마크 평균 정확도는 약 20%였다. 이는 실험 참가자의 결과이며 일반 진료의 평균 정확도를 의미하지 않는다. 또한 MedQA는 시험 문제이고, 단계별 진단 벤치마크에서는 의사의 외부 자료 이용을 제한하는 등 실제 진료와 다른 조건을 적용했다 [\[17\]](#ref-17-1-17). 두 연구는 분야별 추가 학습 없이도 범용 모델에 제공하는 입력과 실행 절차를 조정해 과제 수행 능력을 높이는 방법을 보여준다.
+
+### 특화 모델 필요성의 실제 근거
+
+한편, 좁은 작업 범위와 반복적인 작업에서는 작은 미세조정 모델이 강점을 보인다. Predibase 연구진은 LoRA Land 보고서에서 10개의 기반 모델을 31개 작업에 LoRA로 미세조정해 310개의 모델을 만들었다. 4비트로 양자화한 LoRA 모델은 평균적으로 기반 모델보다 34점, GPT-4보다 10점 더 높은 성능을 보였다. 각 작업은 정확도, ROUGE-L, HumanEval 같은 0~1 척도의 지표로 평가했으며, 점수 차이는 31개 작업의 평균을 100점 만점으로 환산한 값으로 읽을 수 있다. 또한, 미세조정한 Mistral-7B 모델 25개를 A100 GPU 1장으로 동시에 서빙할 수 있었다 [\[18\]](#ref-17-1-18). LoRA(Low-Rank Adaptation)는 기반 모델을 그대로 두고, 작은 추가 가중치(어댑터)만 학습하는 방식이다. 다만, 이 비교는 2024년 당시의 GPT-4를 기준으로 한다는 점을 감안해야 한다.
+
+에이전트 시스템의 비용 구조가 작은 모델에 유리하다는 주장도 있다. NVIDIA Research와 Georgia Tech 연구진은 에이전트가 소수의 정해진 작업을 반복하는 경우가 많으므로, 해당 작업에는 작은 언어 모델(SLM)이 충분하고 더 경제적이라고 밝혔다. 일반 대화 능력이 필요한 부분에만 대형 모델을 혼합해 사용하는 구성을 제안했다 [\[19\]](#ref-17-1-19). 저자들은 이 글을 입장 표명으로 소개했다.
+
+시장 전망도 같은 방향이다. Gartner는 2027년까지 기업이 작고 작업에 특화된 AI 모델을 범용 대형 언어 모델보다 최소 3배 더 많이 사용하게 될 것이라고 전망했다[\[20\]](#ref-17-1-20). 전망치이고 방법론은 공개되지 않았다.
+
+분야 고유의 데이터 형식도 특화의 이유가 된다. Google의 MedGemma는 Gemma 3를 기반으로 한 4B, 27B 모델이다. 기술 보고서에 따르면 비슷한 크기의 생성 모델보다 의료 과제에서 크게 앞서고, 작업 전용 모델에 근접한다. 전자의무기록 정보 검색에 맞춰 추가로 미세 조정하자 오류가 50% 줄었다. 의료 영상의 경우 의료용 영상 인코더(MedSigLIP)를 별도로 개발했다 [\[1\]](#ref-17-1-1).
+
+프런티어 회사와 도구 회사도 특화 모델을 만든다. OpenAI는 GPT-5-Codex를 코딩 에이전트 작업에만 사용하도록 권한다. 사내 사용 기록에서 토큰을 가장 적게 쓰는 하위 10% 요청에서는 GPT-5보다 토큰을 93.7% 덜 썼고, 가장 많이 쓰는 상위 10%에서는 두 배쯤 오래 추론하고 코드를 고치고 테스트했다 [\[4\]](#ref-17-1-4). 코딩 도구 회사 Cursor는 소프트웨어 공학 작업에 맞춘 강화학습 기반 MoE 모델 Composer를 내놓고, 비슷한 모델보다 생성 속도가 4배 빠르다고 밝혔다. 이 수치는 Cursor 자체 벤치마크 기준이다 [\[21\]](#ref-17-1-21). Mistral AI의 Codestral도 코드 생성 작업을 위해 개발된 공개 가중치 모델이다 [\[22\]](#ref-17-1-22).
+
+분야에 맞는 모델을 처음부터 학습할 수도 있고, 이미 학습된 모델을 가져와 추가 학습할 수도 있다. LoRA는 이 가운데 추가 학습에 속한다. 가중치를 유지하고 입력을 조정하는 방식은 학습과 함께 쓸 수 있다. 예를 들어 LoRA로 미세조정한 모델에 검색 결과를 함께 제공한다.
+
+| 모델 가중치를 다루는 방식 | 예 | 필요한 것 |
+|---|---|---|
+| 가중치를 처음부터 학습 | BloombergGPT [\[15\]](#ref-17-1-15) | 대규모 학습 데이터와 연산 자원 |
+| 학습된 모델을 작업에 맞게 추가 학습 | GPT-5-Codex [\[4\]](#ref-17-1-4), Cursor Composer [\[21\]](#ref-17-1-21), MedGemma [\[1\]](#ref-17-1-1), LoRA Land의 어댑터 [\[18\]](#ref-17-1-18) | 기반 모델과 작업 데이터. LoRA 방식에서는 어댑터를 실행할 환경 |
+| 가중치를 유지하고 입력을 조정 | Medprompt [\[16\]](#ref-17-1-16), 검색 증강 생성(RAG) | 입력 예시나 검색할 자료, 호출 비용 |
+
+: {tbl-colwidths="[37,32,31]"}
+
+분야 모델을 처음부터 학습하기 전에, 기존 범용 모델의 사후 학습이나 검색 및 프롬프트 구성이 업무 요구를 충족하는지 비교해 볼 필요가 있다. 앞의 연구들은 이러한 대안의 효과를 보여준다. 실제 선택은 목표 정확도뿐 아니라 반복 횟수, 자료 형식, 학습과 운영 비용에 따라 달라진다. 정리하면 특화의 필요는 남아 있다. 다만 이 절에서 살펴본 최근 사례는 대부분 범용 모델을 바탕으로 작업에 맞춘 형태이며, 분야 데이터로 처음부터 학습했다고 밝힌 사례는 2023년의 BloombergGPT였다. 검색 증강 생성(RAG)의 설명은 개념 사전 항목과 연결된다.
+
+## 추론 기술 발전과 온디바이스 실행 방식의 확장
+
+::: {.callout-note}
+## 추론의 의미
+
+한국어 "추론"은 영어의 inference와 reasoning 두 단어에 해당한다. inference는 학습이 완료된 모델을 실행해 답을 도출하는 과정을 의미하고, reasoning은 모델이 답을 내기 전 단계적으로 사고하는 능력이나 과정을 의미한다. 본문에서 '추론’은 inference를 의미한다. reasoning과 그에 따른 계산량은 §8.2에서 다룬다. 모델을 서버에 올려 여러 사용자의 요청을 처리하는 것을 서빙(serving)이라고 한다.
+
+:::
+
+### 추론 비용 중요성의 부상
+
+최근 AI 활용에서는 학습보다 실행, 즉 추론이 차지하는 비중이 크게 증가하고 있다. Deloitte는 2026년 AI 연산의 약 3분의 2가 추론에 사용될 것으로 전망했으며, 이 중 대부분은 여전히 비용과 전력 소모가 큰 데이터센터 칩에서 처리될 것으로 예상했다 [\[23\]](#ref-17-1-23).
+
+동일한 성능을 얻는 데 드는 비용은 빠르게 감소했다. AI Index 2025에 따르면, GPT-3.5 수준의 성능을 제공하는 모델의 사용 가격은 2022년 11월 100만 토큰당 20달러에서 2024년 10월 0.07달러로 280배 이상 하락했다[\[5\]](#ref-17-1-5). Epoch AI는 벤치마크와 성능 기준에 따라 하락 속도가 연 9배에서 900배까지 다르며, 가장 빠른 하락은 최근 1년에 집중되어 있어 이러한 추세가 지속될지는 불확실하다고 평가했다 [\[24\]](#ref-17-1-24).
+
+```{=typst}
+#block(breakable: false)[
+```
+
+### 추론 비용 절감의 네 가지 층위
+
+가격 하락에는 여러 기술적 요소가 복합적으로 작용했다. 네 층위에서 줄이는 대상과 대표 기법을 그림으로 정리했다(@fig-17-1-2).
+
+::: {.content-visible when-format="html"}
+
+![위에서부터 전문가 혼합 [\[8\]](#ref-17-1-8), 양자화 [\[25\]](#ref-17-1-25), 추측 디코딩 [\[27\]](#ref-17-1-27), 캐시 배분 [\[28\]](#ref-17-1-28) 순이다.](../images/17-1/figure2_inference_layers.png){#fig-17-1-2 fig-alt="A 모델 구조에서는 전체 전문가 중 입력에 맞는 일부만 계산한다. B 압축에서는 가중치의 저장 공간을 16비트에서 4비트로 줄이는 예를 보인다. C 디코딩에서는 작은 모델이 만든 후보 토큰들을 큰 모델이 한 번에 검사한다. D 서빙에서는 서로 다른 요청 A와 B에 필요한 캐시 공간을 메모리 블록으로 나누어 배분한다."}
+
+:::
+
+::: {.content-visible when-format="typst"}
+
+![위에서부터 전문가 혼합 [\[8\]](#ref-17-1-8), 양자화 [\[25\]](#ref-17-1-25), 추측 디코딩 [\[27\]](#ref-17-1-27), 캐시 배분 [\[28\]](#ref-17-1-28) 순이다.](../images/17-1/figure2_inference_layers.png){#fig-17-1-2 width="90%" fig-alt="A 모델 구조에서는 전체 전문가 중 입력에 맞는 일부만 계산한다. B 압축에서는 가중치의 저장 공간을 16비트에서 4비트로 줄이는 예를 보인다. C 디코딩에서는 작은 모델이 만든 후보 토큰들을 큰 모델이 한 번에 검사한다. D 서빙에서는 서로 다른 요청 A와 B에 필요한 캐시 공간을 메모리 블록으로 나누어 배분한다."}
+
+:::
+
+#### A. 전문가 혼합과 증류 {.unnumbered}
+
+MoE 모델은 여러 개의 하위 신경망(전문가)을 두고, 토큰마다 그중 일부만 계산에 사용한다.
+
+```{=typst}
+]
+```
+
+DeepSeek-V3는 전체 671B 중 토큰당 37B를 사용하고[\[8\]](#ref-17-1-8), Kimi K2.5는 1T 중 32B를 사용한다[\[13\]](#ref-17-1-13). 계산량은 활성 파라미터에 따라 줄어들지만, 전체 가중치를 저장할 메모리는 여전히 필요하다. 큰 모델의 지식을 작은 모델에 옮기는 방법도 쓰인다. Qwen3 계열은 대표 모델의 지식을 활용해 소형 모델을 만드는 데 드는 비용을 줄였다고 밝혔다[\[3\]](#ref-17-1-3).
+
+#### B. 가중치를 압축하는 양자화 {.unnumbered}
+
+양자화(quantization)는 가중치를 16비트에서 4비트로 줄이는 식으로 저장에 필요한 메모리를 절약하는 방법이다. 실행 속도와 출력 품질은 압축 방식과 실행 환경에 따라 달라진다. AWQ는 모델의 중간 계산값인 활성값을 분석해 중요한 가중치를 찾고, 4비트로 줄일 때 그 가중치에 생기는 오차를 줄인다. 연구진은 AWQ로 압축한 모델을 TinyChat에서 실행했다. 실험에 사용한 데스크톱, 노트북, 모바일 GPU에서 TinyChat은 Hugging Face의 16비트 부동소수점(FP16) 구현보다 평균 3.2~3.3배 빠르게 토큰을 생성했다. 이 구현으로 Llama-2 70B를 메모리 64GB의 NVIDIA Jetson Orin에서도 실행했다 [\[25\]](#ref-17-1-25).
+
+학습 단계부터 양자화를 고려하는 방법(Quantization-Aware Training)도 쓰인다. Apple은 3세대 모델을 이 방법으로 압축했다고 밝혔다 [\[26\]](#ref-17-1-26). Kimi K2.5의 공개 가중치에는 4비트 정수 양자화(INT4)가 적용됐다 [\[13\]](#ref-17-1-13).
+
+#### C. 추측 디코딩 {.unnumbered}
+
+자기회귀 언어 모델은 토큰을 하나씩 순차적으로 생성한다. 추측 디코딩(speculative decoding)은 작은 모델이 여러 후보 토큰을 미리 생성하고, 큰 모델이 이를 한꺼번에 검증하는 방식이다. 이 과정에서 큰 모델의 출력 확률 분포를 보존하면서, 순차적으로 실행하는 횟수를 줄여 기존 방식보다 더 빠르게 답을 생성할 수 있다 [\[27\]](#ref-17-1-27).
+
+#### D. 서빙의 캐시 관리와 배치 처리 {.unnumbered}
+
+모델은 답을 생성하는 동안 앞선 토큰의 중간 계산 결과(KV 캐시)를 메모리에 저장해 둔다. 서버는 여러 사용자의 요청을 한데 묶어(배치) 한 번에 계산해야 처리량이 높아지는데, 요청마다 KV 캐시가 크고 길이도 계속 변하기 때문에 메모리를 잘못 관리하면 낭비가 생기고 묶을 수 있는 요청 수가 줄어든다. vLLM은 운영체제의 가상 메모리 기법을 본뜬 PagedAttention으로 캐시 메모리의 낭비를 거의 없앴다. 논문의 실험에서는 응답 지연이 비슷할 때 기존 서빙 시스템인 FasterTransformer와 Orca보다 처리량이 2~4배 높았다 [\[28\]](#ref-17-1-28). 앞에서 본 LoRA Land처럼 기반 모델 하나에 여러 어댑터를 올려 서빙하는 방식도 이 층에 속한다. 특화 모델을 여러 개 운영하는 비용을 낮추므로, 특화 모델의 경제성과도 연결된다.
+
+이러한 기술들은 데이터센터의 비용을 낮추는 데뿐 아니라, 모델을 사용자의 기기 안에 직접 탑재하는 데에도 쓰인다. 다음은 기기 쪽의 현황이다.
+
+### 온디바이스 AI 기술 현황
+
+안드로이드(Android)에서 Gemini Nano를 지원하는 기기는 시스템 서비스인 AICore를 통해 모델을 실행한다. 이 서비스는 기기의 AI 가속 기능을 쓰고, 네트워크에 연결하지 않고도 입력을 처리한다. 처리할 수 있는 토큰 수와 모델의 성능은 기기에서 맡길 수 있는 작업을 제한한다. 개발자는 기기와 클라우드에 작업을 나누는 하이브리드 추론을 앱에 적용할 수 있다. 예를 들어 Firebase AI Logic의 하이브리드 API를 사용하면 Gemini Nano를 이용할 수 없는 기기에서 요청을 클라우드의 Gemini 모델로 보내도록 구성할 수 있다 [\[29\]](#ref-17-1-29).
+
+기기의 앱 기능에 맞춰 소형 모델을 배포하는 방법도 있다. 앞서 소개한 FunctionGemma는 사용자의 요청을 앱이 제공하는 함수의 이름과 입력값으로 바꾼다. 예를 들어 “내일 점심 약속을 일정에 추가해 줘”라는 요청을 일정 등록 함수의 호출로 바꾸는 식이다. Google의 Mobile Actions 예시에서는 일정 등록과 손전등 켜기 같은 동작에 맞춰 추가 학습한 모델을 휴대폰에서 실행한다. 개발자는 앱이 제공할 함수와 입력 형식을 정하고, 해당 작업에서 올바른 호출이 나오는지 확인해야 한다 [\[37\]](#ref-17-1-37)[\[38\]](#ref-17-1-38).
+
+애플(Apple)도 기기 모델과 클라우드 모델을 함께 쓰는 구조를 택했다. 2026년 6월에 발표한 3세대 파운데이션 모델(Foundation Models)은 다음과 같이 구성된다[\[26\]](#ref-17-1-26).
+
+* 기기 모델: ‘AFM 3 Core’는 30억 파라미터(3B) 규모다. 고성능 Apple Silicon 기기에서 쓰는 ‘AFM 3 Core Advanced’는 전체 200억 개의 파라미터 중 요청에 따라 10억~40억 개를 활성화한다. 전체 가중치는 플래시 메모리(NAND)에 두고, 요청에 필요한 전문가만 작업 메모리(DRAM)에 불러온다. 모델은 응답을 생성하는 동안 전문가 선택을 주기적으로 갱신한다 [\[26\]](#ref-17-1-26).
+* 서버 모델: ‘AFM 3 Cloud’와 ‘Cloud Pro’는 Apple의 프라이빗 클라우드 컴퓨트(Private Cloud Compute, PCC) 환경에서 구동된다. ‘Cloud Pro’는 Google Cloud의 NVIDIA GPU 환경에 최적화되어 있다.
+* 앱에서의 선택: 기기 모델은 오프라인에서도 실행되며 요청 횟수 제한이 없다. 한 세션의 지시문, 대화 기록, 응답은 같은 토큰 한도를 나눠 쓴다. WWDC26의 기기 모델 예제는 OS 26.0에서 4,096토큰, OS 27.0의 일부 최신 기기에서 8,192토큰을 제시한다. 앱에서는 `contextSize`로 한도를 확인한다. PCC 모델은 토큰 한도가 32,768개이고 추론 모드(reasoning)를 지원한다. 인터넷 연결이 필요하며 사용자마다 일일 사용량 한도가 있다 [\[30\]](#ref-17-1-30).
+
+App Store 앱에서 PCC를 쓰려면 App Store Small Business Program에 가입하고 최초 다운로드 200만 건 미만 조건을 충족해 이용 권한을 받아야 한다 [\[39\]](#ref-17-1-39). Apple은 앱의 실제 작업으로 기기 모델과 PCC를 평가해 선택하라고 권한다 [\[30\]](#ref-17-1-30). 2026년 6월 Apple은 Anthropic과 Google의 모델을 연결할 계획을 발표했고 [\[31\]](#ref-17-1-31), Google은 Firebase Apple SDK의 Gemini 연동을 미리보기로 공개했다 [\[35\]](#ref-17-1-35).
+
+2026년 1월, Google과 Apple은 차세대 Apple Foundation Models가 Google의 Gemini 모델과 클라우드 기술을 기반으로 한다고 공동 발표했다 [\[32\]](#ref-17-1-32). Apple 역시 자체 모델 개발 경험이 있음에도 불구하고, 차세대 모델의 기반을 외부 프런티어 모델에서 가져오기로 결정했다.
+
+기기 내 AI 기능의 보급이 확대되고 있다. Counterpoint Research는 생성형 AI를 지원하는 스마트폰의 비중이 2026년 전 세계 출하량의 45%에 이를 것으로 전망했다 [\[33\]](#ref-17-1-33). 이 수치는 기능을 지원하는 기기의 출하 비중을 나타낸다. Google과 Apple 모두 기기 모델과 클라우드 모델을 병행하는 구조를 채택했으며, Deloitte는 추론의 대부분이 데이터센터에서 이루어질 것으로 전망했다 [\[23\]](#ref-17-1-23). 이러한 분석을 종합하면, 온디바이스 모델은 사용자의 기기에서 처리할 수 있는 작업을 분담하는 역할로 자리 잡고 있다.
+
+### 개발자 컴퓨터 환경의 온디바이스 적용
+
+온디바이스 및 경량화 기술은 개발자 개인의 컴퓨터 환경에서도 폭넓게 활용되고 있다.
+예를 들어, llama.cpp는 C/C++로 개발된 오픈소스 언어 모델 추론 도구로, 복잡한 설정 없이 다양한 하드웨어에서 높은 성능을 제공하는 것을 목표로 한다[\[34\]](#ref-17-1-34). Apple Silicon(애플의 자체 칩셋)을 우선 지원하며, NVIDIA GPU(CUDA), Vulkan 등 주요 가속 기술도 지원한다. 또한 1.5비트부터 8비트까지 다양한 양자화 방식을 제공하여 메모리 사용량을 줄인다. 최근에는 gpt-oss-20b와 같이 16GB 메모리에서 실행 가능한 공개 대형 모델도 등장하여, 개인용 노트북에서도 인터넷 연결 없이 o3-mini와 비슷한 성능이라고 발표된 모델을 구동할 수 있게 되었다[\[2\]](#ref-17-1-2). 한편, 모델을 직접 운영할 때 발생할 수 있는 책임과 보안 문제는 §17.2에서 다룬다.
+
+### 실행 위치별 모델 특성 비교
+
+아래 표는 세 실행 위치에서 모델 추론에 드는 비용과 운영 조건을 비교한다. 제공사는 구독에 모델 사용을 포함하거나 토큰 사용량에 따라 요금을 받을 수 있다 [\[4\]](#ref-17-1-4)[\[24\]](#ref-17-1-24). 서버를 빌리면 가동 시간에 따라 요금을 내는 경우도 있다 [\[40\]](#ref-17-1-40). 외부 검색, 로그 수집, 도구 호출 또는 클라우드 전환을 함께 쓰는 경우에는 그 경로의 데이터 처리 위치와 네트워크 조건도 확인해야 한다.
+
+|  | 제공사의 클라우드 | 직접 운영하는 서버 | 사용자의 기기 |
+|---|---|---|---|
+| 성능의 제약 | 제공자가 서비스하는 모델의 범위 | 배포 가능한 공개 모델과 확보한 장비 | 기기의 메모리와 전력, 실행 가능한 모델 |
+| 비용 구조 | 사용량 요금 또는 구독료 | 장비 구입 또는 임대, 전력, 운영 인력 | 기기와 전력 비용, 로컬 추론에는 모델 제공사 API 호출료 없음 |
+| 추론 입력의 처리 위치 | 제공사 서버 | 조직이 정한 모델 서버 | 로컬 추론에서는 기기 안 |
+| 네트워크 | 서비스 접속 필요 | 서버 접속망 필요 | 로컬 추론 자체에는 불필요 |
+| 관리 주체 | 제공사 | 조직 (§17.2) | 운영체제·기기 제조사 또는 사용자 |
+
+: {tbl-colwidths="[18,25,28,29]"}
+
+## 모델 선택 기준의 다층적 조합과 실제 적용
+
+앞으로 어떤 모델을 쓰게 될지에 대한 이 절의 답은 작업마다 다른 모델의 조합이다. 성능이 가장 높은 모델은 여전히 클라우드에 있지만, 공개 모델과 기기 모델의 성능이 올라오면서 작업마다 다른 모델을 고를 수 있는 폭이 넓어졌다.
+
+앞서 소개한 병원 공동 연구 사례에서는 화면과 데이터베이스 코드를 클라우드 프런티어 모델이 처리한다. 환자 정보가 포함된 기록은 연구실 서버의 공개 모델 또는 기기 내 모델이 담당한다. 동일한 형식의 기록을 반복적으로 분류해야 하는 경우, 해당 작업에 적합하도록 소형 모델을 미세 조정하는 방안도 고려할 수 있다. Apple이 하나의 서비스 내에서 기기 모델, 자체 서버 모델, 외부 모델을 분리해 사용하는 것도 비슷한 맥락이다. 작업별 모델 라우팅 설계는 §5.4에서 다룬다.
+
+모델을 선택할 때는 작업 범위와 실행 위치를 구분하고, 그 안에서 필요한 성능 수준을 판단해야 한다. 같은 모델도 서비스 이용과 직접 운영의 대상이 될 수 있으며, 같은 프로젝트에서도 코드 작성을 돕는 모델과 실제 업무 자료를 처리하는 모델이 달라질 수 있다. 각 역할의 요구 조건에 맞춰 조합을 평가하는 것이 중요하다.
+
+* 작업 범위는 범용과 특화로, 실행 위치는 클라우드와 자체 서버, 사용자 기기로 구분한다. 프런티어는 특정 시점의 성능 수준을 의미한다.
+* 프런티어 모델을 만드는 비용은 오르고 있지만, 상위권 경쟁에는 GPT, Claude, Gemini 외에 Grok, 중국 기업의 모델, 공개 가중치 모델도 참여하고 있다.
+* 분야별 과제를 위해 처음부터 학습하는 방식과 기존 범용 모델을 조정하는 방식을 비교해야 한다. 검색과 입력 구성, 추가 학습은 필요한 자료와 비용, 반복 작업의 요구에 따라 결합할 수 있다.
+* 추론 기술(MoE, 양자화, 추측 디코딩, 서빙 시스템)은 실행 비용을 낮추고 모델의 온디바이스 적용을 가능하게 한다. 기기 모델은 클라우드를 대체하기보다는 일부 작업을 분담하는 역할을 수행한다.
+
+선택지가 공개 모델과 직접 운영까지 확대됨에 따라, 모델의 운영 주체와 책임 소재에 대한 논의가 제기되고 있다. 이 내용은 §17.2에서 다룬다.
+
+::: {.callout-tip}
+## 모델 선정 전 핵심 점검 항목
+
+* 이 작업에 지금의 프런티어 성능이 필요한가, 몇 년 전 프런티어 수준이면 충분한가
+* 데이터가 어디까지 나갈 수 있는가 (제공사 서버, 조직 안, 기기 안)
+* 같은 작업을 얼마나 자주 반복하는가 (반복이 많으면 작은 특화 모델이 후보가 된다)
+* 네트워크 없이도 돌아가야 하는가
+* 근거로 삼는 성능 수치가 개발사 자체 발표인가, 독립 평가인가
+
+:::
+
+::: {.callout-note collapse="true"}
+## 토론 질문
+
+* 범용 모델의 가격이 계속 떨어지면, 작은 특화 모델의 비용 이점은 언제까지 유지될까
+* 2024년 8월에 좁혀진 공개 모델과 비공개 모델의 점수 차이가 2026년 3월에는 왜 다시 벌어졌을까
+* Apple이 차세대 모델의 기반을 Google Gemini에서 가져오기로 한 것은 프런티어 모델이 소수 기업에 모이는 신호일까, 역할 분담의 신호일까
+
+:::
+
+<!-- 집필 메모
+* 모델 표의 성능 서술은 2026년 10월 30일에 확인한 개발사 발표를 기준으로 한다. 이후 버전(GLM-5.x, Qwen3.6 등)과 독립 평가 결과는 갱신 시 다시 확인할 것.
+* 한국 회사의 모델(LG AI연구원 EXAONE, NAVER HyperCLOVA X, Upstage Solar 등)이 그림 1의 두 축에서 어디에 위치하는지 1차 자료를 확인한 후 추가 검토.
+* Apple Foundation Models 프레임워크의 외부 모델 연동은 Google의 Gemini 미리보기 공개까지 확인했다. Anthropic 연동과 정식 출시 여부는 1차 자료로 다시 확인할 것.
+* 2026년 프런티어 모델을 기준으로 특화 미세조정 모델의 비용 대비 성능을 비교한 연구 보강.
+* NPU 등 기기용 가속기의 종류와 기기별 추론 성능 차이는 1차 자료를 찾아 보강.
+-->
+
+```{=typst}
+]
+```
+
+::::
+
+## 참고 자료 {.unnumbered}
+
+::: {#ref-17-1-1}
+[1] [Sellergren, A., Kazemzadeh, S., Jaroensri, T. 외, MedGemma Technical Report](https://arxiv.org/abs/2507.05201). (확인: 2026-10-30; 발행: 2025; arXiv:2507.05201).
+:::
+
+::: {#ref-17-1-2}
+[2] [OpenAI, Introducing gpt-oss](https://openai.com/index/introducing-gpt-oss/). (확인: 2026-10-30; 발행: 2025-08-05).
+:::
+
+::: {#ref-17-1-3}
+[3] [Yang, A. 외, Qwen3 Technical Report](https://arxiv.org/abs/2505.09388). (확인: 2026-10-30; 발행: 2025; arXiv:2505.09388).
+:::
+
+::: {#ref-17-1-4}
+[4] [OpenAI, Introducing upgrades to Codex](https://openai.com/index/introducing-upgrades-to-codex/). (확인: 2026-10-30; 발행: 2025-09-15).
+:::
+
+::: {#ref-17-1-5}
+[5] [Stanford HAI, AI Index 2025: State of AI in 10 Charts](https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts). (확인: 2026-10-30; 발행: 2025-04-07; AI Index 2025 보고서의 요약).
+:::
+
+::: {#ref-17-1-6}
+[6] [Abdin, M. 외, Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone](https://arxiv.org/abs/2404.14219). (확인: 2026-10-30; 발행: 2024; arXiv:2404.14219).
+:::
+
+::: {#ref-17-1-7}
+[7] [Cottier, B. 외, The rising costs of training frontier AI models](https://arxiv.org/abs/2405.21015). (확인: 2026-10-30; 발행: 2024; arXiv:2405.21015).
+:::
+
+::: {#ref-17-1-8}
+[8] [DeepSeek-AI, DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437). (확인: 2026-10-30; 발행: 2024; arXiv:2412.19437).
+:::
+
+::: {#ref-17-1-9}
+[9] [Stanford HAI, AI Index Report 2026, Chapter 2: Technical Performance](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf). (확인: 2026-11-18; 발행: 2026; 76~78쪽, Arena 모델 비교).
+:::
+
+::: {#ref-17-1-10}
+[10] [Alibaba Group, Alibaba Open-Sources Qwen3.5, A Natively Multimodal Model Built For High-Efficiency Inference](https://www.alibabagroup.com/en-US/document-1960233590314762240). (확인: 2026-10-30; 발행: 2026-02-16).
+:::
+
+::: {#ref-17-1-11}
+[11] [GLM-5 Team, GLM-5: from Vibe Coding to Agentic Engineering](https://arxiv.org/abs/2602.15763). (확인: 2026-10-30; 발행: 2026; arXiv:2602.15763).
+:::
+
+::: {#ref-17-1-12}
+[12] [DeepSeek, DeepSeek-V4 Preview Release](https://api-docs.deepseek.com/news/news260424/). (확인: 2026-10-30; 발행: 2026-04-24).
+:::
+
+::: {#ref-17-1-13}
+[13] [Moonshot AI, Kimi-K2.5](https://huggingface.co/moonshotai/Kimi-K2.5). (확인: 2026-11-18; 발행: 2026; Hugging Face 모델 카드, §4 Native INT4 Quantization).
+:::
+
+::: {#ref-17-1-14}
+[14] [Kimi Team, Kimi K2.5: Visual Agentic Intelligence](https://arxiv.org/abs/2602.02276). (확인: 2026-10-30; 발행: 2026; arXiv:2602.02276).
+:::
+
+::: {#ref-17-1-15}
+[15] [Wu, S. 외, BloombergGPT: A Large Language Model for Finance](https://arxiv.org/abs/2303.17564v3). (확인: 2026-11-18; 발행: 2023; v3 초록과 §8.2 Openness).
+:::
+
+::: {#ref-17-1-16}
+[16] [Nori, H. 외, Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine](https://arxiv.org/abs/2311.16452). (확인: 2026-11-16; 발행: 2023; arXiv:2311.16452; v1, §4.1과 §4.4).
+:::
+
+::: {#ref-17-1-17}
+[17] [Nori, H., Daswani, M. 외, Sequential Diagnosis with Language Models](https://arxiv.org/abs/2506.22405). (확인: 2026-11-17; 발행: 2025; arXiv:2506.22405; v2, §1, §3.3과 §4; 비용은 검사 및 진료의 추정치).
+:::
+
+::: {#ref-17-1-18}
+[18] [Zhao, J. 외, LoRA Land: 310 Fine-tuned LLMs that Rival GPT-4, A Technical Report](https://arxiv.org/abs/2405.00732). (확인: 2026-10-30; 발행: 2024; arXiv:2405.00732).
+:::
+
+::: {#ref-17-1-19}
+[19] [Belcak, P., Heinrich, G., Diao, S. 외, Small Language Models are the Future of Agentic AI](https://arxiv.org/abs/2506.02153). (확인: 2026-10-30; 발행: 2025; arXiv:2506.02153).
+:::
+
+::: {#ref-17-1-20}
+[20] [Gartner, Gartner Predicts by 2027, Organizations Will Use Small, Task-Specific AI Models Three Times More Than General-Purpose Large Language Models](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models). (확인: 2026-10-30; 발행: 2025-04-09; 보도자료).
+:::
+
+::: {#ref-17-1-21}
+[21] [Cursor, Composer: Building a fast frontier model with RL](https://cursor.com/blog/composer). (확인: 2026-10-30; 발행: 2025-10-29).
+:::
+
+::: {#ref-17-1-22}
+[22] [Mistral AI, Codestral](https://mistral.ai/news/codestral). (확인: 2026-10-30; 발행: 2024-05-29).
+:::
+
+::: {#ref-17-1-23}
+[23] [Deloitte, Deloitte 2026 Technology, Media & Telecommunications Predictions: Narrowing the gap between the promise of AI and its reality](https://www.deloitte.com/global/en/about/press-room/2026-tmt-predictions.html). (확인: 2026-11-17; 발행: 2025-11-18; 보도자료).
+:::
+
+::: {#ref-17-1-24}
+[24] [Epoch AI, LLM inference prices have fallen rapidly but unequally across tasks](https://epoch.ai/data-insights/llm-inference-price-trends). (확인: 2026-10-30; 발행: 2025-03-12).
+:::
+
+::: {#ref-17-1-25}
+[25] [Lin, J. 외, AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978). (확인: 2026-11-18; 발행: 2023; MLSys 2024; 서론과 그림 9의 TinyChat 비교).
+:::
+
+::: {#ref-17-1-26}
+[26] [Apple, Introducing the Third Generation of Apple’s Foundation Models](https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models). (확인: 2026-10-30; 발행: 2026-06-08; Apple Machine Learning Research).
+:::
+
+::: {#ref-17-1-27}
+[27] [Leviathan, Y., Kalman, M., Matias, Y., Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192). (확인: 2026-10-30; 발행: 2022; arXiv:2211.17192).
+:::
+
+::: {#ref-17-1-28}
+[28] [Kwon, W. 외, Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180). (확인: 2026-10-30; 발행: 2023; SOSP 2023).
+:::
+
+::: {#ref-17-1-29}
+[29] [Android Developers, Gemini Nano](https://developer.android.com/ai/gemini-nano). (확인: 2026-11-18; 2026-10-08 갱신본; 기기 내 추론과 하이브리드 추론).
+:::
+
+::: {#ref-17-1-30}
+[30] [Apple Developer, Build with the new Apple Foundation Model on Private Cloud Compute](https://developer.apple.com/videos/play/wwdc2026/319/). (확인: 2026-11-18; WWDC26; 4:00부터 모델 비교, 5:58 코드 예제의 기기 및 OS별 문맥 크기).
+:::
+
+::: {#ref-17-1-31}
+[31] [Apple Developer, Bring an LLM provider to the Foundation Models framework](https://developer.apple.com/videos/play/wwdc2026/339/). (확인: 2026-10-30; 발행: 2026; WWDC26).
+:::
+
+::: {#ref-17-1-32}
+[32] [Google·Apple, Joint statement from Google and Apple](https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/). (확인: 2026-10-30; 발행: 2026-01-12).
+:::
+
+::: {#ref-17-1-33}
+[33] [Counterpoint Research, GenAI Smartphone Share to Rise to 45% of Global Shipments in 2026](https://counterpointresearch.com/en/insights/genai-smartphone-share-to-rise-to-45-percent-of-global-shipments-in-2026). (확인: 2026-11-18; 발행: 2026-06-22).
+:::
+
+::: {#ref-17-1-34}
+[34] [ggml-org, llama.cpp](https://github.com/ggml-org/llama.cpp). (확인: 2026-10-30; GitHub).
+:::
+
+::: {#ref-17-1-35}
+[35] [Google, Bringing the latest Gemini models to Apple developers](https://blog.google/innovation-and-ai/technology/developers-tools/bringing-gemini-models-to-apple-developers/). (확인: 2026-11-17; 발행: 2026-06-08).
+:::
+
+::: {#ref-17-1-36}
+[36] [Z.ai, GLM-5](https://huggingface.co/zai-org/GLM-5). (확인: 2026-11-17; Hugging Face 모델 카드).
+:::
+
+::: {#ref-17-1-37}
+[37] [Google, FunctionGemma: Bringing bespoke function calling to the edge](https://blog.google/innovation-and-ai/technology/developers-tools/functiongemma/). (확인: 2026-11-17; 발행: 2025-12-18).
+:::
+
+::: {#ref-17-1-38}
+[38] [Google DeepMind, FunctionGemma model overview](https://gemma.ai/models/functiongemma/). (확인: 2026-11-17; Gemma Documentation).
+:::
+
+::: {#ref-17-1-39}
+[39] [Apple Developer, Accessing Private Cloud Compute](https://developer.apple.com/private-cloud-compute/). (확인: 2026-11-18; App Store 앱의 PCC 이용 자격 및 권한; 버전 별도 미표시).
+:::
+
+::: {#ref-17-1-40}
+[40] [Amazon Web Services, Purchasing On-Demand Instances for Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html). (확인: 2026-11-18; EC2 온디맨드 인스턴스의 가동 시간 과금; 버전 별도 미표시).
+:::
+
+```{=typst}
+]
+```
