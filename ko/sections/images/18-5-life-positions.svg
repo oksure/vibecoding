@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="398" lang="ko" aria-labelledby="f3t f3d" viewBox="0 0 730 398">
+<title id="f3t">일상의 결정에서 본 네 자리</title>
+<desc id="f3d">질문하는 사람은 AI가 제공한 정보를 보고 선택한다. 검증하는 사람은 내시경 의사처럼 AI가 표시한 후보를 검사 중 확인한다. 책임지는 사람은 자율주행 시험의 안전 운전자처럼 실행 중 감시하고 필요할 때 개입한다. 설계하는 사람은 승객 전용 자율주행의 운영자처럼 실행 전에 운행 조건을 정하고 운영을 감독한다.</desc>
+<defs>
+<marker id="f3a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4D545C"/></marker>
+</defs>
+<rect width="730" height="398" fill="#FFFFFF"/>
+<!-- 세로축 -->
+<line x1="104.0" y1="354.0" x2="104.0" y2="14.0" stroke="#4D545C" stroke-width="1.4" marker-end="url(#f3a)"/>
+<text x="94.0" y="78.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="end" fill="#1C1F23">루프 밖</text>
+<text x="94.0" y="95.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="end" fill="#7A7F86">목표 설정,</text>
+<text x="94.0" y="110.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="end" fill="#7A7F86">사후 검토</text>
+<text x="94.0" y="255.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="end" fill="#1C1F23">루프 안</text>
+<text x="94.0" y="272.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="end" fill="#7A7F86">단계마다</text>
+<text x="94.0" y="287.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="end" fill="#7A7F86">승인</text>
+<!-- 가로축 -->
+<line x1="118.0" y1="368.0" x2="712.0" y2="368.0" stroke="#4D545C" stroke-width="1.4" marker-end="url(#f3a)"/>
+<text x="118.0" y="386.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#7A7F86">일부 단계</text>
+<text x="416.0" y="386.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI에 맡기는 범위</text>
+<text x="714.0" y="386.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="end" fill="#7A7F86">루프 전체</text>
+<!-- ① 질문하는 사람 -->
+<rect x="118.0" y="12.0" width="292.0" height="165.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="40.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700" fill="#1C1F23">① 질문하는 사람</text>
+<line x1="134.0" y1="51.0" x2="394.0" y2="51.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="66.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">일상</text>
+<text x="172.0" y="66.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">AI에게 묻고 요약을 받아 직접 고른다</text>
+<line x1="134.0" y1="83.0" x2="394.0" y2="83.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="98.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">근거</text>
+<text x="172.0" y="98.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">지식 노동자 설문(Lee 외, 2025)</text>
+<line x1="134.0" y1="115.0" x2="394.0" y2="115.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="130.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">위험</text>
+<text x="172.0" y="130.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">AI를 믿을수록 검토가 줄었다고 응답</text>
+<!-- ② 검증하는 사람 -->
+<rect x="118.0" y="189.0" width="292.0" height="165.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="217.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700" fill="#1C1F23">② 검증하는 사람</text>
+<line x1="134.0" y1="228.0" x2="394.0" y2="228.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="243.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">일상</text>
+<text x="172.0" y="243.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">AI가 표시한 것을 그때마다 확인한다</text>
+<line x1="134.0" y1="260.0" x2="394.0" y2="260.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="275.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">사례</text>
+<text x="172.0" y="275.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#A8332B">대장내시경 보조 AI</text>
+<line x1="134.0" y1="292.0" x2="394.0" y2="292.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="134.0" y="307.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">위험</text>
+<text x="172.0" y="307.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">확인하는 사람의 숙련이 줄 수 있다</text>
+<!-- ③ 책임지는 사람 -->
+<rect x="422.0" y="189.0" width="292.0" height="165.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="217.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700" fill="#1C1F23">③ 책임지는 사람</text>
+<line x1="438.0" y1="228.0" x2="698.0" y2="228.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="243.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">일상</text>
+<text x="476.0" y="243.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">AI 출력이나 실행 결과를 책임진다</text>
+<line x1="438.0" y1="260.0" x2="698.0" y2="260.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="275.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">사례</text>
+<text x="476.0" y="275.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">항공사 챗봇, 법원 제출 서면</text>
+<text x="476.0" y="292.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">자율주행 시험의 안전 운전자</text>
+<line x1="438.0" y1="309.0" x2="698.0" y2="309.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="324.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">위험</text>
+<text x="476.0" y="324.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">확인하지 않은 결과의 책임을 진다</text>
+<!-- ④ 설계하는 사람 -->
+<rect x="422.0" y="12.0" width="292.0" height="165.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="40.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700" fill="#1C1F23">④ 설계하는 사람</text>
+<line x1="438.0" y1="51.0" x2="698.0" y2="51.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="66.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">일상</text>
+<text x="476.0" y="66.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">조건을 정해 두고 실행을 맡긴다</text>
+<line x1="438.0" y1="83.0" x2="698.0" y2="83.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="98.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">사례</text>
+<text x="476.0" y="98.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#1C1F23">위임 결제, 승객 전용 자율주행 운영</text>
+<line x1="438.0" y1="115.0" x2="698.0" y2="115.0" stroke="#C2C1B9" stroke-width="1"/>
+<text x="438.0" y="130.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" fill="#7A7F86">위험</text>
+<text x="476.0" y="130.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">잘못 정한 조건으로 실행될 수 있다</text>
+</svg>
