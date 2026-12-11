@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="470" viewBox="0 0 990 470" lang="ko" role="img" aria-labelledby="c183t c183d">
+  <title id="c183t">검토 근거에 접근할 수 있는 범위에 따른 의존의 세 모습</title>
+  <desc id="c183d">형식적 승인에서는 시스템의 검토 근거만 승인 절차 안에 있고, 제공사에 통제 집중에서는 제공사와 운영 조직까지, 판단 가능한 의존에서는 외부 전문가와 사용자까지 근거를 확인할 수 있다. 오른쪽 열은 각 모습에서 중단과 수정 권한이 어디에 있는지를 적었다.</desc>
+  <style>
+    .t { font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; fill: #1f2933; }
+    .h { font-size: 15px; font-weight: 700; }
+    .hs { font-size: 13px; fill: #52606d; }
+    .row { font-size: 17px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #52606d; }
+    .cell { font-size: 14px; }
+    .on { font-size: 14px; font-weight: 700; }
+    .off { font-size: 14px; fill: #7b8794; }
+    .note { font-size: 13px; fill: #52606d; }
+  </style>
+  <rect x="0" y="0" width="990" height="470" fill="#ffffff"/>
+
+  <!-- column headers -->
+  <text class="t hs" x="250" y="30">근거에 접근할 수 있는 범위 (색칠한 칸)</text>
+  <line x1="250" y1="40" x2="715" y2="40" stroke="#9aa5b1" stroke-width="1"/>
+  <text class="t h" x="325" y="68" text-anchor="middle">시스템의 검토 근거</text>
+  <text class="t h" x="475" y="68" text-anchor="middle">제공사와 운영 조직의</text>
+  <text class="t h" x="475" y="86" text-anchor="middle">근거 확인</text>
+  <text class="t h" x="635" y="68" text-anchor="middle">외부 전문가와 사용자의</text>
+  <text class="t h" x="635" y="86" text-anchor="middle">독립 확인</text>
+  <text class="t h" x="860" y="68" text-anchor="middle">중단과 수정 권한</text>
+
+  <!-- row 1: formal approval -->
+  <line x1="20" y1="102" x2="970" y2="102" stroke="#cbd2d9" stroke-width="1"/>
+  <text class="t row" x="24" y="140">1. 형식적 승인</text>
+  <text class="t sub" x="24" y="162">승인자는 결과 요약만 본다</text>
+  <rect x="255" y="117" width="140" height="56" rx="4" fill="#e8eefb" stroke="#4a63b5" stroke-width="1.5"/>
+  <text class="t on" x="325" y="150" text-anchor="middle">시스템의 검토 근거</text>
+  <text class="t off" x="475" y="142" text-anchor="middle">승인자는</text>
+  <text class="t off" x="475" y="160" text-anchor="middle">결과만 확인</text>
+  <text class="t off" x="635" y="142" text-anchor="middle">외부에서</text>
+  <text class="t off" x="635" y="160" text-anchor="middle">독립 확인이 어렵다</text>
+  <text class="t cell" x="745" y="136">승인 권한이 있어도 실질적인</text>
+  <text class="t cell" x="745" y="156">판단과 개입은 줄어들 수 있다</text>
+
+  <!-- row 2: provider control -->
+  <line x1="20" y1="190" x2="970" y2="190" stroke="#cbd2d9" stroke-width="1"/>
+  <text class="t row" x="24" y="228">2. 제공사에 통제 집중</text>
+  <text class="t sub" x="24" y="250">제공사와 운영 조직까지 확인한다</text>
+  <rect x="255" y="205" width="292" height="56" rx="4" fill="#edf1f7" stroke="#4a63b5" stroke-width="1.5"/>
+  <text class="t on" x="325" y="238" text-anchor="middle">시스템의 검토 근거</text>
+  <text class="t on" x="475" y="230" text-anchor="middle">제공사와 운영 조직이</text>
+  <text class="t on" x="475" y="248" text-anchor="middle">근거를 확인</text>
+  <text class="t off" x="635" y="230" text-anchor="middle">외부의 확인은</text>
+  <text class="t off" x="635" y="248" text-anchor="middle">제한된다</text>
+  <text class="t cell" x="745" y="224">검증과 복구 권한이 내부에</text>
+  <text class="t cell" x="745" y="244">모이고 외부의 개입은 제한된다</text>
+
+  <!-- row 3: judgeable dependence -->
+  <line x1="20" y1="278" x2="970" y2="278" stroke="#cbd2d9" stroke-width="1"/>
+  <text class="t row" x="24" y="316">3. 판단 가능한 의존</text>
+  <text class="t sub" x="24" y="338">외부 전문가와 사용자까지 확인한다</text>
+  <rect x="255" y="293" width="460" height="56" rx="4" fill="#fdf0ea" stroke="#c0603e" stroke-width="1.5"/>
+  <text class="t on" x="325" y="326" text-anchor="middle">시스템의 검토 근거</text>
+  <text class="t on" x="475" y="318" text-anchor="middle">제공사와 운영 조직이</text>
+  <text class="t on" x="475" y="336" text-anchor="middle">근거를 확인</text>
+  <text class="t on" x="635" y="318" text-anchor="middle">외부 전문가와 사용자가</text>
+  <text class="t on" x="635" y="336" text-anchor="middle">독립적으로 확인</text>
+  <text class="t cell" x="745" y="312">독립 확인과 개입 경로가 있으면</text>
+  <text class="t cell" x="745" y="332">사람의 판단을 도울 수 있다</text>
+  <line x1="20" y1="366" x2="970" y2="366" stroke="#cbd2d9" stroke-width="1"/>
+
+  <!-- notes -->
+  <text class="t note" x="24" y="398">세 모습은 차례로 나아가는 발전 단계가 아니며, 한 조직 안에서도 업무에 따라 함께 나타날 수 있다.</text>
+  <text class="t note" x="24" y="420">근거에 접근하는 범위와 중단, 수정 권한은 별개이므로 따로 따진다.</text>
+  <text class="t note" x="24" y="442">신뢰의 조건: 판단할 정보(검증된 조건과 남은 한계), 독립 확인 경로, 중단과 수정 권한.</text>
+</svg>
