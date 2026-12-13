@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250" lang="ko" aria-labelledby="b2t b2d" viewBox="0 0 800 250">
+<title id="b2t">GPT-3.5 수준의 모델에 질의하는 비용의 변화</title>
+<desc id="b2d">넓이가 비용에 비례하는 원 두 개다. 2022년 11월에는 100만 토큰당 20달러였고 2024년 10월에는 0.07달러였다. 작은 원의 넓이는 큰 원의 280분의 1보다 작다.</desc>
+<defs><marker id="b2a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4D545C"/></marker></defs>
+<rect width="800" height="250" fill="#FFFFFF"/>
+<circle cx="200" cy="112" r="84.0" fill="#2D5B94"/>
+<text x="200" y="121" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">$20</text>
+<text x="200" y="222" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1C1F23">2022년 11월</text>
+<text x="200" y="240" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">100만 토큰당</text>
+<path d="M300 112 L572 112" fill="none" stroke="#4D545C" stroke-width="1.4" marker-end="url(#b2a)"/>
+<text x="436" y="100" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#B5651D">280분의 1 이하</text>
+<circle cx="600" cy="112" r="4.97" fill="#2D5B94"/>
+<text x="600" y="94" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#1C1F23">$0.07</text>
+<text x="600" y="222" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1C1F23">2024년 10월</text>
+<text x="600" y="240" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">100만 토큰당</text>
+</svg>
