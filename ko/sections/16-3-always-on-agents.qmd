@@ -1,5 +1,5 @@
 <!-- authoritative-lang: ko -->
-<!-- 담당: 박민주. 집필 상태: 최종본 제출 -->
+<!-- 담당: 박민주. 집필 상태: 2차 수정본 제출 -->
 
 # §16.3 계속 일하는 에이전트 {#sec-always-on-agents .unnumbered}
 
