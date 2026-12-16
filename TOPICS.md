@@ -201,7 +201,7 @@
 | G6 | vibe engineering | `glossary/vibe-engineering.qmd` |  | 미배정 |
 | G7 | loop engineering | `glossary/loop-engineering.qmd` |  | 미배정 |
 | G8 | agent harness / harness engineering | `glossary/agent-harness.qmd` |  | 미배정 |
-| G9 | spec-driven development | `glossary/spec-driven-development.qmd` |  | 미배정 |
+| G9 | spec-driven development | `glossary/spec-driven-development.qmd` | 원종빈 | 초안 제출 |
 | G10 | subagent / 멀티에이전트 | `glossary/subagent.qmd` |  | 미배정 |
 | G11 | human-in-the-loop | `glossary/human-in-the-loop.qmd` |  | 미배정 |
 | G12 | hallucination | `glossary/hallucination.qmd` |  | 미배정 |
@@ -213,8 +213,9 @@
 | G18 | evals (평가) | `glossary/evals.qmd` |  | 미배정 |
 | G19 | guardrails | `glossary/guardrails.qmd` |  | 미배정 |
 | G20 | Software 2.0 / 3.0 | `glossary/software-2-3.qmd` |  | 미배정 |
+| G21 | agile (애자일) | `glossary/agile.qmd` | 원종빈 | 초안 제출 |
 
 ## 통계
 
 - 섹션: 77개 (책 본문의 섹션, 조별로 한 장을 공동 집필)
-- 개념 사전: 20개
+- 개념 사전: 21개
