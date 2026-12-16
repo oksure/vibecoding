@@ -1,0 +1,31 @@
+diff a/payments.py b/payments.py
+--- a/payments.py	2026-11-30 03:49:42
++++ b/payments.py	2026-11-30 03:50:55
+@@ -6,6 +6,8 @@
+         return amount * 3 // 100
+     elif method == "kakao":
+         return amount * 25 // 1000
++    elif method == "naver":
++        return amount * 2 // 100
+     raise ValueError(f"지원하지 않는 결제 수단: {method}")
+ 
+ 
+diff a/test_payments.py b/test_payments.py
+--- a/test_payments.py	2026-11-30 03:49:42
++++ b/test_payments.py	2026-11-30 03:50:57
+@@ -9,6 +9,15 @@
+     def test_kakao(self):
+         self.assertEqual(checkout("kakao", 10000)["total"], 10250)
+ 
++    def test_naver(self):
++        self.assertEqual(checkout("naver", 10000)["total"], 10200)
++
++    def test_naver_truncates_fee(self):
++        # 1999 * 2% = 39.98 → 원 단위 미만 버림 → 39
++        result = checkout("naver", 1999)
++        self.assertEqual(result["fee"], 39)
++        self.assertEqual(result["total"], 2038)
++
+     def test_unknown(self):
+         with self.assertRaises(ValueError):
+             checkout("cash", 10000)

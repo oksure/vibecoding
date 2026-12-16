@@ -1,0 +1,53 @@
+# 5-number-check-broken
+# 그림 1의 ⑤: 공백 규칙을 넣다가 숫자 검사 조건이 바뀜(/d/ -> /w/)
+# node v26.13.1, 2026-12-01T04:37:28.059Z
+$ node --test
+✔ 확장 단계: 버그 기간에 가입한 계정은 끝 공백이 붙은 입력으로도 로그인된다 (1.7873ms)
+✔ 확장 단계: 기간 밖에 가입한 계정에는 두 번째 비교를 적용하지 않는다 (0.1839ms)
+✔ 가입할 때 끝에 공백이 붙은 비밀번호는 거부된다 (3.1933ms)
+✔ 가입한 비밀번호 그대로 로그인할 수 있다 (0.2902ms)
+✔ 1.1 8자 미만이면 TOO_SHORT (0.6271ms)
+✖ 1.2 숫자가 없으면 NO_DIGIT (2.0515ms)
+✔ 1.3 8자 이상이고 숫자가 있으면 허용 (0.1173ms)
+✔ 1.4 공백이 있으면 HAS_WHITESPACE (0.105ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.3998
+
+✖ failing tests:
+
+test at test\validatePassword.test.js:9:1
+✖ 1.2 숫자가 없으면 NO_DIGIT (2.0515ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   errors: [],
+  +   valid: true
+  -   errors: [
+  -     'NO_DIGIT'
+  -   ],
+  -   valid: false
+    }
+  
+      at TestContext.<anonymous> (file:///<repo>/test/validatePassword.test.js:10:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { valid: true, errors: [] },
+    expected: { valid: false, errors: [ 'NO_DIGIT' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+# exit code: 1

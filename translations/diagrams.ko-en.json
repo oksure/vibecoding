@@ -16,5 +16,11 @@
     "english": "flowchart LR\n    A[\"Document link and summary request\"] --> B[\"AI selects reading tool\"]\n    subgraph M[\"Document MCP\"]\n        C[\"Read document\"]\n        D[\"Edit document\"]\n        E[\"Delete document\"]\n    end\n    B --> C\n    C --> F[\"AI summarizes returned content\"]\n    style C fill:#e8f3ff,stroke:#3182f6\n    style D fill:#f2f4f6,stroke:#c5cbd3,color:#6b7684\n    style E fill:#f2f4f6,stroke:#c5cbd3,color:#6b7684",
     "svg": "mcp-document-summary.en.svg",
     "alt": "AI selects only the document reading tool and summarizes the returned content; editing and deletion tools are not used."
+  },
+  {
+    "source": "flowchart TD\n  doc[외부 문서와 도구 결과 읽기] -->|설치 제안| need{새 패키지 필요 여부}\n  need -->|기존 도구로 충족| reject[미도입]\n  need -->|필요| tree[직접과 전이 의존성 확인]\n  tree --> verify[출처, 버전 고정 파일, 무결성 대조]\n  verify --> check{취약점과 라이선스 확인}\n  check -->|취약한 버전 잔존, 출처 또는 라이선스 미확인| hold[설치 보류]\n  check -->|근거와 조건 확인| approve[사람의 별도 설치 승인]\n  approve -->|권한 제한 환경| install[도입 후 재검증]",
+    "english": "flowchart TD\n  doc[Read external documents and tool outputs] -->|Installation proposed| need{Is a new package necessary?}\n  need -->|Existing tools suffice| reject[Do not adopt]\n  need -->|Needed| tree[Inspect direct and transitive dependencies]\n  tree --> verify[Check origin, lockfile, and integrity]\n  verify --> check{Check vulnerabilities and licenses}\n  check -->|Vulnerable version remains, origin or license unverified| hold[Hold installation]\n  check -->|Evidence and conditions verified| approve[Separate human approval to install]\n  approve -->|Restricted permissions| install[Recheck after adoption]",
+    "svg": "package-adoption.en.svg",
+    "alt": "Package adoption workflow: assess necessity, inspect dependencies and evidence, check vulnerabilities and licenses, and obtain separate human approval before installation with restricted permissions."
   }
 ]

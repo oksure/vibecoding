@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" lang="ko" aria-labelledby="b0t b0d" viewBox="0 0 800 336">
+<title id="b0t">로그인 화면의 예: 코드가 나오기까지와 맞는지 알기까지</title>
+<desc id="b0d">가상의 예다. 이메일과 비밀번호로 로그인하는 화면을 만들어 달라는 요청에 코드는 1분 만에 나오고 화면도 작동한다. 그 코드가 맞는지 알려면 세 질문에 답해야 하고, 거기에 드는 시간은 물음표로 표시했다.</desc>
+<defs><marker id="b0a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4D545C"/></marker></defs>
+<rect width="800" height="336" fill="#FFFFFF"/>
+<!-- 요청 -->
+<rect x="30" y="14" width="740" height="40" rx="20" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="400" y="39" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1C1F23">“이메일과 비밀번호로 로그인하는 화면을 만들어 줘”</text>
+<!-- 왼쪽: 코드가 나오기까지 -->
+<rect x="30" y="70" width="350" height="250" rx="8" fill="#FFFFFF" stroke="#BCC6D6" stroke-width="1.4"/>
+<text x="50" y="99" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" font-weight="700" fill="#4D545C">코드가 나오기까지</text>
+<text x="50" y="142" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="32" font-weight="700" fill="#2D5B94">1분</text>
+<rect x="50" y="160" width="66" height="24" rx="12" fill="#FFFFFF" stroke="#2D5B94" stroke-width="1.2"/>
+<text x="83" y="176.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#2D5B94">작동함</text>
+<rect x="190" y="88" width="170" height="156" rx="8" fill="#E9EDF3" stroke="#BCC6D6" stroke-width="1"/>
+<text x="275" y="112" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1C1F23">로그인</text>
+<rect x="205" y="124" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#BCC6D6" stroke-width="1"/>
+<text x="213" y="141" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="11" fill="#7A7F86">이메일</text>
+<rect x="205" y="158" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#BCC6D6" stroke-width="1"/>
+<text x="213" y="175" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="11" fill="#7A7F86">비밀번호</text>
+<rect x="205" y="198" width="140" height="28" rx="4" fill="#2D5B94"/>
+<text x="275" y="216.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">로그인</text>
+<text x="50" y="296" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" fill="#4D545C">화면이 뜨고, 버튼을 누르면 로그인도 된다</text>
+<path d="M386 195 L413 195" fill="none" stroke="#4D545C" stroke-width="1.4" marker-end="url(#b0a)"/>
+<!-- 오른쪽: 그 코드가 맞는지 알기까지 -->
+<rect x="420" y="70" width="350" height="250" rx="8" fill="#FFFFFF" stroke="#BCC6D6" stroke-width="1.4"/>
+<text x="440" y="99" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13" font-weight="700" fill="#4D545C">그 코드가 맞는지 알기까지</text>
+<text x="440" y="142" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="32" font-weight="700" fill="#B5651D">?</text>
+<text x="440" y="172" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" fill="#1C1F23">실제 서비스에 넣으려면 답해야 할 질문</text>
+<rect x="440" y="184" width="310" height="34" rx="6" fill="#FBF3EA" stroke="#E2C29C" stroke-width="1"/>
+<circle cx="457" cy="201" r="4" fill="#B5651D"/>
+<text x="470" y="205.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" fill="#1C1F23">다른 사람의 정보가 보이는 경우는 없는가</text>
+<rect x="440" y="226" width="310" height="34" rx="6" fill="#FBF3EA" stroke="#E2C29C" stroke-width="1"/>
+<circle cx="457" cy="243" r="4" fill="#B5651D"/>
+<text x="470" y="247.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" fill="#1C1F23">비밀번호를 여러 번 틀리면 어떻게 되는가</text>
+<rect x="440" y="268" width="310" height="34" rx="6" fill="#FBF3EA" stroke="#E2C29C" stroke-width="1"/>
+<circle cx="457" cy="285" r="4" fill="#B5651D"/>
+<text x="470" y="289.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" fill="#1C1F23">이미 있는 회원 데이터와 맞물려 돌아가는가</text>
+</svg>

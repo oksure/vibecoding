@@ -1,0 +1,42 @@
+{
+  "node": "v26.13.1",
+  "platform": "win32",
+  "scenarios": [
+    {
+      "scenario": "0-baseline",
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "scenario": "5-number-check-broken",
+      "pass": 7,
+      "fail": 1,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "scenario": "5-skip-instead-of-fix",
+      "pass": 7,
+      "fail": 0,
+      "skipped": 1,
+      "exit": 0,
+      "skipGateExit": 1
+    },
+    {
+      "scenario": "6-trim-bug",
+      "pass": 7,
+      "fail": 1,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "scenario": "v7-test-on-reverted-code",
+      "pass": 8,
+      "fail": 1,
+      "skipped": 0,
+      "exit": 1
+    }
+  ]
+}

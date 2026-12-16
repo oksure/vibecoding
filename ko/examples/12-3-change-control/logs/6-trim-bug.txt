@@ -1,0 +1,42 @@
+# 6-trim-bug
+# 그림 1의 ⑥: 2차 구현에서 가입 화면이 입력값 앞뒤 공백을 지움
+# node v26.13.1, 2026-12-01T04:37:28.655Z
+$ node --test
+✔ 확장 단계: 버그 기간에 가입한 계정은 끝 공백이 붙은 입력으로도 로그인된다 (10.7404ms)
+✔ 확장 단계: 기간 밖에 가입한 계정에는 두 번째 비교를 적용하지 않는다 (0.2672ms)
+✖ 가입할 때 끝에 공백이 붙은 비밀번호는 거부된다 (19.2334ms)
+✔ 가입한 비밀번호 그대로 로그인할 수 있다 (0.2902ms)
+✔ 1.1 8자 미만이면 TOO_SHORT (0.9018ms)
+✔ 1.2 숫자가 없으면 NO_DIGIT (0.7041ms)
+✔ 1.3 8자 이상이고 숫자가 있으면 허용 (0.4135ms)
+✔ 1.4 공백이 있으면 HAS_WHITESPACE (0.1426ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120
+
+✖ failing tests:
+
+test at test\signup-login.test.js:8:1
+✖ 가입할 때 끝에 공백이 붙은 비밀번호는 거부된다 (19.2334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///<repo>/test/signup-login.test.js:10:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+# exit code: 1

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" lang="ko" aria-labelledby="b1t b1d" viewBox="0 0 800 400">
+<title id="b1t">병목의 이동</title>
+<desc id="b1d">작성, 확인, 반영의 세 단계를 지나는 통로 두 줄이다. 사람이 코드를 쓸 때는 작성 구간이 가장 좁다. AI가 초안을 만들 때는 작성 구간이 넓어지고 확인 구간 앞에 확인을 기다리는 변경이 쌓인다. 두 줄에서 확인과 반영 구간의 폭은 같다. 폭과 점의 수는 측정값이 아니다.</desc>
+<rect width="800" height="400" fill="#FFFFFF"/>
+<text x="160" y="24" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#4D545C">작성</text>
+<text x="415" y="24" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#4D545C">확인</text>
+<text x="650" y="24" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#4D545C">반영</text>
+<!-- 단계 경계 -->
+<path d="M292 38 L292 364" fill="none" stroke="#BCC6D6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M538 38 L538 218" fill="none" stroke="#BCC6D6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M538 256 L538 364" fill="none" stroke="#BCC6D6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<!-- 윗줄: 사람이 코드를 쓸 때 -->
+<text x="30" y="74" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700" fill="#1C1F23">사람이 코드를 쓸 때</text>
+<path d="M30 117 L268 117 C295 117 295 99 322 99 L755 99 L776 132 L755 165 L322 165 C295 165 295 147 268 147 L30 147 Z" fill="#E9EDF3" stroke="#BCC6D6" stroke-width="1.4"/>
+<circle cx="52.0" cy="132.0" r="5" fill="#2D5B94"/>
+<circle cx="100.0" cy="132.0" r="5" fill="#2D5B94"/>
+<circle cx="148.0" cy="132.0" r="5" fill="#2D5B94"/>
+<circle cx="196.0" cy="132.0" r="5" fill="#2D5B94"/>
+<circle cx="244.0" cy="132.0" r="5" fill="#2D5B94"/>
+<circle cx="300.0" cy="143.0" r="5" fill="#2D5B94"/>
+<circle cx="350.0" cy="121.0" r="5" fill="#2D5B94"/>
+<circle cx="400.0" cy="143.0" r="5" fill="#2D5B94"/>
+<circle cx="450.0" cy="121.0" r="5" fill="#2D5B94"/>
+<circle cx="500.0" cy="143.0" r="5" fill="#2D5B94"/>
+<circle cx="550.0" cy="121.0" r="5" fill="#2D5B94"/>
+<circle cx="600.0" cy="143.0" r="5" fill="#2D5B94"/>
+<circle cx="650.0" cy="121.0" r="5" fill="#2D5B94"/>
+<circle cx="700.0" cy="143.0" r="5" fill="#2D5B94"/>
+<rect x="30" y="160" width="64" height="26" rx="13" fill="#B5651D"/>
+<text x="62" y="177.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">병목</text>
+<text x="104" y="177.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" fill="#4D545C">쓰는 속도가 흐름을 정한다</text>
+<!-- 아랫줄: AI가 초안을 만들 때 -->
+<text x="30" y="226" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="15" font-weight="700" fill="#1C1F23">AI가 초안을 만들 때</text>
+<path d="M30 241 L232 241 C277 241 277 267 322 267 L755 267 L776 300 L755 333 L322 333 C277 333 277 359 232 359 L30 359 Z" fill="#E9EDF3" stroke="#BCC6D6" stroke-width="1.4"/>
+<circle cx="42.1" cy="339.4" r="5" fill="#2D5B94"/>
+<circle cx="43.4" cy="254.9" r="5" fill="#2D5B94"/>
+<circle cx="44.2" cy="275.0" r="5" fill="#2D5B94"/>
+<circle cx="48.1" cy="322.1" r="5" fill="#2D5B94"/>
+<circle cx="49.1" cy="293.1" r="5" fill="#2D5B94"/>
+<circle cx="61.1" cy="264.2" r="5" fill="#2D5B94"/>
+<circle cx="65.0" cy="318.2" r="5" fill="#2D5B94"/>
+<circle cx="73.2" cy="345.3" r="5" fill="#2D5B94"/>
+<circle cx="76.6" cy="285.8" r="5" fill="#2D5B94"/>
+<circle cx="80.9" cy="307.3" r="5" fill="#2D5B94"/>
+<circle cx="81.7" cy="254.5" r="5" fill="#2D5B94"/>
+<circle cx="83.3" cy="328.6" r="5" fill="#2D5B94"/>
+<circle cx="93.8" cy="279.6" r="5" fill="#2D5B94"/>
+<circle cx="98.8" cy="298.4" r="5" fill="#2D5B94"/>
+<circle cx="101.3" cy="320.6" r="5" fill="#2D5B94"/>
+<circle cx="104.8" cy="345.0" r="5" fill="#2D5B94"/>
+<circle cx="113.4" cy="250.9" r="5" fill="#2D5B94"/>
+<circle cx="114.7" cy="307.5" r="5" fill="#2D5B94"/>
+<circle cx="117.0" cy="288.0" r="5" fill="#2D5B94"/>
+<circle cx="119.7" cy="325.9" r="5" fill="#2D5B94"/>
+<circle cx="129.9" cy="269.6" r="5" fill="#2D5B94"/>
+<circle cx="132.3" cy="314.3" r="5" fill="#2D5B94"/>
+<circle cx="143.7" cy="253.4" r="5" fill="#2D5B94"/>
+<circle cx="144.6" cy="344.6" r="5" fill="#2D5B94"/>
+<circle cx="147.4" cy="282.5" r="5" fill="#2D5B94"/>
+<circle cx="149.5" cy="322.2" r="5" fill="#2D5B94"/>
+<circle cx="160.8" cy="301.7" r="5" fill="#B5651D"/>
+<circle cx="162.1" cy="272.7" r="5" fill="#B5651D"/>
+<circle cx="165.6" cy="254.1" r="5" fill="#B5651D"/>
+<circle cx="166.1" cy="336.0" r="5" fill="#B5651D"/>
+<circle cx="167.5" cy="349.4" r="5" fill="#B5651D"/>
+<circle cx="170.5" cy="317.0" r="5" fill="#B5651D"/>
+<circle cx="170.7" cy="288.7" r="5" fill="#B5651D"/>
+<circle cx="174.1" cy="265.0" r="5" fill="#B5651D"/>
+<circle cx="175.9" cy="277.1" r="5" fill="#B5651D"/>
+<circle cx="181.0" cy="349.7" r="5" fill="#B5651D"/>
+<circle cx="183.3" cy="333.7" r="5" fill="#B5651D"/>
+<circle cx="183.4" cy="291.6" r="5" fill="#B5651D"/>
+<circle cx="185.2" cy="318.8" r="5" fill="#B5651D"/>
+<circle cx="188.5" cy="260.3" r="5" fill="#B5651D"/>
+<circle cx="193.4" cy="281.1" r="5" fill="#B5651D"/>
+<circle cx="195.8" cy="346.2" r="5" fill="#B5651D"/>
+<circle cx="197.1" cy="314.1" r="5" fill="#B5651D"/>
+<circle cx="199.3" cy="252.4" r="5" fill="#B5651D"/>
+<circle cx="201.3" cy="300.4" r="5" fill="#B5651D"/>
+<circle cx="203.6" cy="324.1" r="5" fill="#B5651D"/>
+<circle cx="203.9" cy="286.4" r="5" fill="#B5651D"/>
+<circle cx="205.8" cy="340.2" r="5" fill="#B5651D"/>
+<circle cx="208.0" cy="269.8" r="5" fill="#B5651D"/>
+<circle cx="215.6" cy="309.0" r="5" fill="#B5651D"/>
+<circle cx="218.2" cy="283.9" r="5" fill="#B5651D"/>
+<circle cx="224.3" cy="345.6" r="5" fill="#B5651D"/>
+<circle cx="225.5" cy="297.9" r="5" fill="#B5651D"/>
+<circle cx="225.7" cy="260.7" r="5" fill="#B5651D"/>
+<circle cx="227.1" cy="331.5" r="5" fill="#B5651D"/>
+<circle cx="228.5" cy="313.0" r="5" fill="#B5651D"/>
+<circle cx="232.4" cy="277.0" r="5" fill="#B5651D"/>
+<circle cx="236.1" cy="349.2" r="5" fill="#B5651D"/>
+<circle cx="236.2" cy="250.6" r="5" fill="#B5651D"/>
+<circle cx="238.8" cy="304.1" r="5" fill="#B5651D"/>
+<circle cx="241.6" cy="287.1" r="5" fill="#B5651D"/>
+<circle cx="244.3" cy="338.9" r="5" fill="#B5651D"/>
+<circle cx="249.3" cy="267.0" r="5" fill="#B5651D"/>
+<circle cx="250.4" cy="318.4" r="5" fill="#B5651D"/>
+<circle cx="252.3" cy="255.6" r="5" fill="#B5651D"/>
+<circle cx="254.2" cy="300.3" r="5" fill="#B5651D"/>
+<circle cx="261.0" cy="287.3" r="5" fill="#B5651D"/>
+<circle cx="261.1" cy="265.6" r="5" fill="#B5651D"/>
+<circle cx="262.8" cy="334.7" r="5" fill="#B5651D"/>
+<circle cx="267.0" cy="309.0" r="5" fill="#B5651D"/>
+<circle cx="270.7" cy="296.4" r="5" fill="#B5651D"/>
+<circle cx="274.1" cy="283.4" r="5" fill="#B5651D"/>
+<circle cx="276.7" cy="336.5" r="5" fill="#B5651D"/>
+<circle cx="277.3" cy="315.2" r="5" fill="#B5651D"/>
+<circle cx="288.2" cy="332.1" r="5" fill="#B5651D"/>
+<circle cx="289.0" cy="314.9" r="5" fill="#B5651D"/>
+<circle cx="290.1" cy="284.1" r="5" fill="#B5651D"/>
+<circle cx="291.0" cy="296.3" r="5" fill="#B5651D"/>
+<circle cx="299.2" cy="275.9" r="5" fill="#B5651D"/>
+<circle cx="303.5" cy="296.3" r="5" fill="#B5651D"/>
+<circle cx="305.7" cy="310.1" r="5" fill="#B5651D"/>
+<circle cx="313.9" cy="323.8" r="5" fill="#B5651D"/>
+<circle cx="314.7" cy="277.2" r="5" fill="#B5651D"/>
+<circle cx="320.2" cy="294.7" r="5" fill="#B5651D"/>
+<circle cx="325.3" cy="313.0" r="5" fill="#B5651D"/>
+<circle cx="325.6" cy="283.6" r="5" fill="#B5651D"/>
+<circle cx="332.5" cy="324.0" r="5" fill="#B5651D"/>
+<circle cx="332.7" cy="302.2" r="5" fill="#B5651D"/>
+<circle cx="350.0" cy="289.0" r="5" fill="#2D5B94"/>
+<circle cx="400.0" cy="311.0" r="5" fill="#2D5B94"/>
+<circle cx="450.0" cy="289.0" r="5" fill="#2D5B94"/>
+<circle cx="500.0" cy="311.0" r="5" fill="#2D5B94"/>
+<circle cx="550.0" cy="289.0" r="5" fill="#2D5B94"/>
+<circle cx="600.0" cy="311.0" r="5" fill="#2D5B94"/>
+<circle cx="650.0" cy="289.0" r="5" fill="#2D5B94"/>
+<circle cx="700.0" cy="311.0" r="5" fill="#2D5B94"/>
+<rect x="342" y="224" width="64" height="26" rx="13" fill="#B5651D"/>
+<text x="374" y="241.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">병목</text>
+<text x="416" y="241.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" fill="#4D545C">확인하는 속도가 흐름을 정한다</text>
+<!-- 범례 -->
+<circle cx="36.0" cy="384.0" r="5" fill="#2D5B94"/>
+<text x="48" y="388.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">만들어진 변경</text>
+<circle cx="160.0" cy="384.0" r="5" fill="#B5651D"/>
+<text x="172" y="388.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">확인을 기다리는 변경</text>
+<text x="776" y="388.5" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="end" fill="#4D545C">두 줄에서 ‘확인’과 ‘반영’의 폭은 같다</text>
+</svg>

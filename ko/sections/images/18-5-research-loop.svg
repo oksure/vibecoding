@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="395" lang="ko" aria-labelledby="f1t f1d" viewBox="0 0 800 395">
+<title id="f1t">연구 루프에서 AI와 사람이 맡는 일</title>
+<desc id="f1d">도구형은 개별 단계를 돕고 사람이 단계를 잇는다. 공동연구자형은 여러 단계를 이어 수행하고 사람은 결과를 선택하고 검증한다. Bilevel Autoresearch는 훈련 코드 변경, 실험, 지표 비교를 반복하고, 바깥 루프에서는 다음 실험을 찾는 방법을 수정한다. 점선은 이 사례에서 다루지 않는 문헌 조사, 집필, 심사 단계다.</desc>
+<defs>
+<marker id="f1a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4D545C"/></marker>
+<marker id="f1r" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#A8332B"/></marker>
+</defs>
+<rect width="800" height="395" fill="#FFFFFF"/>
+<!-- 루프가 돌아오는 화살표: 심사에서 문헌 조사로 -->
+<path d="M631.0 42 L631.0 18 L206.0 18 L206.0 40" fill="none" stroke="#4D545C" stroke-width="1.4" marker-end="url(#f1a)"/>
+<text x="418.5" y="13.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">심사 결과가 다음 질문으로 돌아간다</text>
+<!-- 단계 머리 -->
+<polygon points="166.0,44.0 239.0,44.0 247.0,59.0 239.0,74.0 166.0,74.0" fill="#4D545C"/>
+<text x="206.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">문헌 조사</text>
+<polygon points="251.0,44.0 324.0,44.0 332.0,59.0 324.0,74.0 251.0,74.0 258.0,59.0" fill="#4D545C"/>
+<text x="294.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">가설</text>
+<polygon points="336.0,44.0 409.0,44.0 417.0,59.0 409.0,74.0 336.0,74.0 343.0,59.0" fill="#4D545C"/>
+<text x="379.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">실험</text>
+<polygon points="421.0,44.0 494.0,44.0 502.0,59.0 494.0,74.0 421.0,74.0 428.0,59.0" fill="#4D545C"/>
+<text x="464.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">분석</text>
+<polygon points="506.0,44.0 579.0,44.0 587.0,59.0 579.0,74.0 506.0,74.0 513.0,59.0" fill="#4D545C"/>
+<text x="549.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">집필</text>
+<polygon points="591.0,44.0 664.0,44.0 672.0,59.0 664.0,74.0 591.0,74.0 598.0,59.0" fill="#4D545C"/>
+<text x="634.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">심사</text>
+<text x="735.5" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#4D545C">사람의 자리</text>
+<text x="14.0" y="64.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" fill="#4D545C">유형</text>
+<!-- 도구형 -->
+<text x="14.0" y="108.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13.5" font-weight="700" fill="#1C1F23">도구형</text>
+<text x="14.0" y="126.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#7A7F86">검색과 요약 도구,</text>
+<text x="14.0" y="141.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#7A7F86">코딩 에이전트</text>
+<rect x="166.0" y="84.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="206.0" y="111.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="206.0" y="129.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">검색과 요약</text>
+<rect x="251.0" y="84.0" width="80.0" height="62.0" rx="6" fill="#3A4047"/>
+<text x="291.0" y="120.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">사람</text>
+<rect x="336.0" y="84.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="376.0" y="111.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="376.0" y="129.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">코드 작성</text>
+<rect x="421.0" y="84.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="461.0" y="111.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="461.0" y="129.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">분석 보조</text>
+<rect x="506.0" y="84.0" width="80.0" height="62.0" rx="6" fill="#3A4047"/>
+<text x="546.0" y="120.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">사람</text>
+<rect x="591.0" y="84.0" width="80.0" height="62.0" rx="6" fill="#3A4047"/>
+<text x="631.0" y="120.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">사람</text>
+<rect x="685.0" y="84.0" width="101.0" height="62.0" rx="6" fill="#E6E4DC"/>
+<text x="735.5" y="111.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#1C1F23">단계를 잇고</text>
+<text x="735.5" y="128.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#1C1F23">결과를 해석한다</text>
+<!-- 공동연구자형 -->
+<text x="14.0" y="180.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13.5" font-weight="700" fill="#1C1F23">공동연구자형</text>
+<text x="14.0" y="198.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#7A7F86">AI Scientist,</text>
+<text x="14.0" y="213.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#7A7F86">Co-Scientist</text>
+<rect x="166.0" y="156.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="206.0" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="206.0" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">검색과 요약</text>
+<rect x="251.7" y="156.7" width="78.6" height="60.6" rx="6" fill="#FFFFFF" stroke="#3A4047" stroke-width="1.4"/>
+<text x="291.0" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI 생성</text>
+<text x="291.0" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1C1F23">사람 선택</text>
+<rect x="336.7" y="156.7" width="78.6" height="60.6" rx="6" fill="#FFFFFF" stroke="#3A4047" stroke-width="1.4"/>
+<text x="376.0" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI 설계</text>
+<text x="376.0" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1C1F23">사람 승인</text>
+<rect x="421.7" y="156.7" width="78.6" height="60.6" rx="6" fill="#FFFFFF" stroke="#3A4047" stroke-width="1.4"/>
+<text x="461.0" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI 초안</text>
+<text x="461.0" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1C1F23">사람 해석</text>
+<rect x="506.7" y="156.7" width="78.6" height="60.6" rx="6" fill="#FFFFFF" stroke="#3A4047" stroke-width="1.4"/>
+<text x="546.0" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI 초고</text>
+<text x="546.0" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1C1F23">사람 검토</text>
+<rect x="591.0" y="156.0" width="80.0" height="62.0" rx="6" fill="#3A4047"/>
+<text x="631.0" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">사람</text>
+<text x="631.0" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#FFFFFF">AI 심사 보조</text>
+<rect x="685.0" y="156.0" width="101.0" height="62.0" rx="6" fill="#E6E4DC"/>
+<text x="735.5" y="183.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#1C1F23">단계 사이에서</text>
+<text x="735.5" y="200.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#1C1F23">고르고 승인한다</text>
+<!-- 자기개선형 -->
+<text x="14.0" y="252.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="13.5" font-weight="700" fill="#1C1F23">자기개선형</text>
+<text x="14.0" y="270.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#7A7F86">Bilevel Autoresearch</text>
+<rect x="166.5" y="228.5" width="79.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#C2C1B9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="206.0" y="263.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#7A7F86">다루지 않음</text>
+<rect x="251.0" y="228.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="291.0" y="255.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="291.0" y="273.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">코드 변경안</text>
+<rect x="336.0" y="228.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="376.0" y="255.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="376.0" y="273.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">5분 훈련</text>
+<rect x="421.0" y="228.0" width="80.0" height="62.0" rx="6" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="461.0" y="255.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1C1F23">AI</text>
+<text x="461.0" y="273.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">지표 비교</text>
+<rect x="506.5" y="228.5" width="79.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#C2C1B9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="546.0" y="263.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#7A7F86">다루지 않음</text>
+<rect x="591.5" y="228.5" width="79.0" height="61.0" rx="6" fill="#FFFFFF" stroke="#C2C1B9" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="631.0" y="263.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#7A7F86">다루지 않음</text>
+<rect x="685.0" y="228.0" width="101.0" height="62.0" rx="6" fill="#E6E4DC"/>
+<text x="735.5" y="255.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#1C1F23">지표, 예산, 고칠</text>
+<text x="735.5" y="272.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#1C1F23">범위를 정한다</text>
+<!-- 실험을 반복하는 안쪽 루프와 탐색 방법을 바꾸는 바깥 루프 -->
+<path d="M461.0 292 L461.0 306 L291.0 306 L291.0 294" fill="none" stroke="#4D545C" stroke-width="1.4" marker-end="url(#f1a)"/>
+<text x="376.0" y="321.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#4D545C">안쪽 루프: 실험 결과에 따라 훈련 코드 변경을 남긴다</text>
+<text x="376.0" y="343.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" text-anchor="middle" fill="#A8332B">바깥 루프: 다음 실험을 고르는 방법을 바꾼다</text>
+<!-- 범례 -->
+<rect x="166.0" y="362.0" width="14.0" height="14.0" rx="3" fill="#3A4047"/>
+<text x="186.0" y="373.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">사람이 한다</text>
+<rect x="268.6" y="362.0" width="14.0" height="14.0" rx="3" fill="#F2F1ED" stroke="#C2C1B9" stroke-width="1"/>
+<text x="288.6" y="373.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">AI가 한다</text>
+<rect x="359.8" y="362.0" width="14.0" height="14.0" rx="3" fill="#FFFFFF" stroke="#3A4047" stroke-width="1.4"/>
+<text x="379.8" y="373.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">AI가 내고 사람이 고른다</text>
+<rect x="524.1" y="362.0" width="14.0" height="14.0" rx="3" fill="#FFFFFF" stroke="#C2C1B9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="544.1" y="373.0" font-family="IBM Plex Sans KR, Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="12" fill="#4D545C">이 유형이 다루지 않는다</text>
+</svg>

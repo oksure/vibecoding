@@ -143,6 +143,14 @@
         else item.node.data = content;
       }
       document.documentElement.lang = lang === "en" ? "en" : originalLang;
+      for (const link of document.querySelectorAll('.sidebar-tools-main a[href]')) {
+        const href = link.getAttribute('href');
+        if (/the-state-of-vibe-coding-(?:ko|en)\.pdf$/.test(href)) {
+          link.setAttribute('href',href.replace(/-(?:ko|en)\.pdf$/,`-${lang}.pdf`));
+          link.title = lang === 'en' ? 'Download PDF' : 'PDF 내려받기';
+          link.setAttribute('aria-label',link.title);
+        }
+      }
       ko.setAttribute("aria-pressed", String(lang === "ko"));
       en.setAttribute("aria-pressed", String(lang === "en"));
       if (remember) {

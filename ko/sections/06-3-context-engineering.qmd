@@ -20,7 +20,7 @@ PROGRESS.md를 읽고 지금 상황을 요약해 줘. 사람이 무엇을 정해
 
 원인은 기록 규칙에 있었다. 작업 규칙 파일 `AGENTS.md`에는 "시도할 때마다 `PROGRESS.md`의 표에 한 줄을 적는다"는 규칙만 있었다. 덴버 파일 앞에서 멈춘 일은 코드를 고친 시도가 아니었으므로 기록되지 않았다. 그 내용은 앞 대화에는 남아 있었지만, 새 대화는 앞 대화를 볼 수 없었다. 새 대화가 알게 된 범위는 규칙이 적으라고 한 범위와 같았다.
 
-긴 작업을 다루는 하네스 설계에서도 같은 문제를 다룬다. Anthropic의 Justin Young은 오래 걸리는 개발을 여러 세션에 나눠 맡길 때의 핵심 문제로, 새 세션이 앞의 일을 전혀 기억하지 못한 채 시작한다는 점을 들었다. 그래서 그가 설계한 하네스는 첫 세션이 진행 기록 파일, 기능 목록, 첫 git 커밋을 만들고, 이후의 세션은 작업 위치를 확인한 뒤 git 로그와 진행 기록, 기능 목록부터 읽고 일을 시작하게 했다 [Justin Young, Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (게시: 2025-11-26). 대화를 요약해 새 컨텍스트 윈도에서 이어 가는 압축(compaction)에서도 같은 문제가 생긴다. Claude Code 문서는 대화에서만 준 지시는 압축 뒤에 사라질 수 있으니 지침 파일에 적으라고 안내하고, 프로젝트 루트의 `CLAUDE.md`는 압축 뒤에 디스크에서 다시 읽어 넣는다고 설명한다 [Anthropic, How Claude remembers your project](https://code.claude.com/docs/en/memory) (확인: 2026-11-22; Claude Code 문서, 버전 표기 없음). 컨텍스트가 비워지거나 줄어든 뒤에 남는 것은 파일에 적힌 내용이다.
+긴 작업을 다루는 하네스 설계에서도 같은 문제를 다룬다. Anthropic의 Justin Young은 오래 걸리는 개발을 여러 세션에 나눠 맡길 때의 핵심 문제로, 새 세션이 앞의 일을 전혀 기억하지 못한 채 시작한다는 점을 들었다. 그래서 그가 설계한 하네스는 첫 세션이 진행 기록 파일, 기능 목록, 첫 git 커밋을 만들고, 이후의 세션은 작업 위치를 확인한 뒤 git 로그와 진행 기록, 기능 목록부터 읽고 일을 시작하게 했다 [Justin Young, Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) (게시: 2025-11-26). 대화를 요약해 새 컨텍스트 윈도에서 이어 가는 압축(compaction)에서도 같은 문제가 생긴다. Claude Code 문서는 대화에서만 준 지시는 압축 뒤에 사라질 수 있으니 지침 파일에 적으라고 안내하고, 프로젝트 루트의 `CLAUDE.md`는 압축 뒤에 디스크에서 다시 읽어 넣는다고 설명한다 [Anthropic, How Claude remembers your project](https://code.claude.com/docs/en/memory) (확인: 2026-11-22; Claude Code 문서, 버전 표기 없음). 컨텍스트가 비워지거나 줄어든 뒤에 남는 것은 파일에 적힌 내용이다.
 
 그렇다고 앞 대화 전체를 다음 대화에 그대로 넣는 것이 답은 아니다. Chroma의 Kelly Hong 등은 18개 모델로 입력 길이와 성능의 관계를 실험했는데, 그중 LongMemEval 실험에서는 같은 질문 306개에 관련 대화 기록만 넣은 입력(평균 약 300토큰)과 전체 대화 기록(약 11만 3천 토큰)을 넣은 입력을 비교했다. 보고서는 모든 모델에서 관련 부분만 넣은 쪽의 성능이 뚜렷하게 높았다고 밝힌다 [Kelly Hong, Anton Troynikov, Jeff Huber, Context Rot: How Increasing Input Tokens Impacts LLM Performance](https://www.trychroma.com/research/context-rot) (게시: 2025-07-14). 저자가 보고서에 연결된 저장소의 GPT-4.1 결과 파일을 보고서의 LLM 판정 그대로 세어 보면, 관련 기록만 넣었을 때(평균 269토큰)는 306개 중 267개(87.3%), 전체 기록을 넣었을 때(평균 112,673토큰)는 191개(62.4%)를 맞혔다 [chroma-core, context-rot](https://github.com/chroma-core/context-rot) (`results/gpt_4_1_longmemeval_*_evaluated.csv`, 커밋 af80a08, 확인: 2026-11-22). 대화 기록을 묻는 질의응답 실험이므로 코딩 에이전트의 작업에 그대로 옮길 수는 없다. 다만 이 결과는 앞의 기록을 통째로 넘기기보다 다음 회차에 필요한 부분을 골라 넘기는 쪽을 택할 근거가 된다.
 
@@ -36,7 +36,7 @@ PROGRESS.md를 읽고 지금 상황을 요약해 줘. 사람이 무엇을 정해
 
 넷째는 컨텍스트 윈도 밖에 남겨 두었다가 다음 회차에 읽는 것이다. 앞의 Young의 진행 기록과 기능 목록, git 커밋이 여기에 해당한다. Anthropic의 같은 글은 에이전트가 메모 파일이나 할 일 목록처럼 컨텍스트 윈도 밖에 기록을 남기는 방식을 구조화된 메모(structured note-taking)라고 부른다 [Prithvi Rajasekaran 외, Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (게시: 2025-09-29). 기온 데이터 작업에서는 세 종류의 기록이 여기에 있다. 에이전트가 쓰는 `PROGRESS.md`, 채점기가 쓰는 `logs/attempts.csv`, 사람이 쓰는 `SPEC.md`의 바꾼 기록이다.
 
-LangChain은 컨텍스트를 다루는 전략을 쓰기(write), 고르기(select), 줄이기(compress), 나누기(isolate)의 넷으로 정리했다 [LangChain, Context Engineering](https://www.langchain.com/blog/context-engineering-for-agents) (게시: 2025-07-02). 위의 둘째 시점은 고르기, 셋째는 줄이기와 나누기, 넷째는 쓰기에 해당한다. 첫째 시점은 이 전략들을 적용하기 전에 정해 두는 기본값이다. 다음 표는 기온 데이터 작업의 파일을 이 구분으로 나눈 것이다.
+LangChain은 컨텍스트를 다루는 전략을 쓰기(write), 고르기(select), 줄이기(compress), 나누기(isolate)의 넷으로 정리했다 [LangChain, Context Engineering](https://www.langchain.com/blog/context-engineering-for-agents) (게시: 2025-07-02). 위의 셋째 시점은 줄이기와 나누기, 넷째는 쓰기에 해당한다. 첫째와 둘째 시점은 모두 고르기에 속한다. 이 글은 고르기의 기억(memories) 항목에서 Claude Code의 `CLAUDE.md`와 Cursor, Windsurf의 규칙(rules) 파일을 "항상" 컨텍스트에 불러오는 좁은 범위의 파일로 소개한다. 이 절에서 두 시점을 나눈 것은 누가 언제 고르는지가 다르기 때문이다. 첫째 시점의 지침 파일은 사람이 미리 골라 두어 실행할 때마다 자동으로 들어가고, 둘째 시점의 자료는 에이전트가 실행 중에 필요하다고 판단할 때 골라 읽는다. 이 구분은 LangChain 글에는 없는 저자의 구분이다. 다음 표는 기온 데이터 작업의 파일을 이 구분으로 나눈 것이다.
 
 | 파일 | 컨텍스트에 들어가는 시점 | 쓰는 쪽 | 이번 실행에서 |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ LangChain은 컨텍스트를 다루는 전략을 쓰기(write), 고르기(select
    - 사람이 채점 결과나 결정을 알려 줄 때: 그 내용과 시각
 ```
 
-첫째 줄은 판정을 에이전트가 옮겨 적은 기록이 아니라 채점기가 직접 남긴 기록에서 읽게 한다. 에이전트가 쓴 진행 기록은 에이전트의 자기 보고다. 판정처럼 도구가 낼 수 있는 사실은 도구가 쓴 파일을 가리키는 편이 옮겨 적는 과정의 누락과 오류를 줄인다. Young도 기능 목록을 JSON 파일로 둔 이유로, 모델이 Markdown 파일보다 JSON 파일을 부적절하게 고치거나 덮어쓰는 일이 적었다는 점을 들었다 [Justin Young, Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (게시: 2025-11-26). 누가 어느 기록을 쓰고 고칠 수 있는지도 설계의 일부다.
+첫째 줄은 판정을 에이전트가 옮겨 적은 기록이 아니라 채점기가 직접 남긴 기록에서 읽게 한다. 에이전트가 쓴 진행 기록은 에이전트의 자기 보고다. 판정처럼 도구가 낼 수 있는 사실은 도구가 쓴 파일을 가리키는 편이 옮겨 적는 과정의 누락과 오류를 줄인다. Young도 기능 목록을 JSON 파일로 둔 이유로, 모델이 Markdown 파일보다 JSON 파일을 부적절하게 고치거나 덮어쓰는 일이 적었다는 점을 들었다 [Justin Young, Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) (게시: 2025-11-26). 누가 어느 기록을 쓰고 고칠 수 있는지도 설계의 일부다.
 
 둘째 규칙은 기록할 사건을 시도에서 멈춤과 사람의 개입으로 넓힌다. 멈춘 일을 남기면 다음 대화가 사람에게 무엇을 물어야 하는지 알 수 있고, 사람이 알려 준 결과를 남기면 진행 기록이 낡지 않는다. 사람이 내린 결정은 진행 기록에만 두지 말고 명세의 바꾼 기록에도 옮긴다. 진행 기록은 이번 작업의 상태이고, 명세는 다음 작업에도 남을 기준이기 때문이다(§6.1).
 
@@ -81,9 +81,15 @@ LangChain은 컨텍스트를 다루는 전략을 쓰기(write), 고르기(select
 
 ## 지침 파일에는 무엇을 둘 것인가 {#sec-context-instruction-files}
 
-매번 들어가는 지침 파일이 실제로 도움이 되는지에 대한 연구 결과는 엇갈린다. Thibaud Gloaguen 등은 여러 LLM과 코딩 에이전트로 실험한 결과, 저장소 단위 지침 파일이 과제 성공률을 전반적으로 높이지 않았고 추론 비용을 평균 20% 넘게 늘렸다고 보고했다. 이 결과는 LLM이 생성한 지침 파일과 개발자가 커밋한 지침 파일 모두에서 나타났다 [Thibaud Gloaguen 외, Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988) (v3 게시: 2026-09-29). 반면 Jai Lal Lulla 등은 저장소 10곳의 PR 124건을 `AGENTS.md`가 있을 때와 없을 때로 나눠 실행해, 파일이 있을 때 실행 시간의 중앙값이 28.64%, 출력 토큰이 16.58% 줄었고 과제 완료 양상은 비슷했다고 보고했다 [Jai Lal Lulla 외, On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents](https://arxiv.org/abs/2601.20404) (v2 게시: 2026-03-30). 두 연구는 서로 다른 지표를 쟀으므로 어느 한쪽이 틀렸다고 볼 수 없다. 두 연구 모두 arXiv 공개본을 기준으로 인용했다.
+매번 들어가는 지침 파일이 실제로 도움이 되는지에 대한 연구 결과는 엇갈린다. Thibaud Gloaguen 등은 저장소 단위 지침 파일이 과제 성공률을 전반적으로 높이지 않았고 추론 비용을 평균 20% 넘게 늘렸다고 보고했다. 실험에는 Claude Code(Sonnet-4.5), Codex(GPT-5.2, GPT-5.1 mini), Qwen Code(Qwen3-30b-coder)의 네 구성을 썼고, 과제는 두 묶음이었다. 하나는 개발자가 만든 지침 파일이 없는 Python 저장소 11곳의 SWE-bench Lite 과제 300개로, 각 에이전트의 초기화 명령으로 지침 파일을 생성해 넣었다. 다른 하나는 개발자가 지침 파일을 커밋해 둔 Python 저장소 12곳에서 모은 버그 수정과 기능 추가 과제 138개로, 지침 파일이 없는 조건은 개발자의 파일을 지워 만들었다. 성공은 에이전트의 패치가 과제마다 준비된 테스트를 모두 통과했는지로 판정했다. LLM이 생성한 파일은 두 묶음에서 평균 해결률을 각각 0.5%, 2% 낮추고 비용을 20%, 23% 늘렸다. 개발자가 쓴 파일은 해결률을 평균 2.4% 높였지만 통계적으로 유의하지 않았고(p=0.21), 단계 수와 비용은 늘렸다(비용 최대 19%). 지침 파일이 있으면 에이전트는 테스트를 더 자주 돌리고 파일을 더 많이 찾아 읽었다 [Thibaud Gloaguen 외, Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988) (v3 게시: 2026-09-29; 4.1–4.3절).
 
-두 연구에서 함께 확인되는 점은 에이전트가 지침 파일의 내용을 잘 따른다는 것이다. Gloaguen 등은 에이전트가 지침을 잘 따랐지만, 모델 제공사들이 권장하는 저장소 개요는 도움이 되지 않았고 표준이 아닌 코딩 관행을 지정하는 데는 쓸모가 있었다고 정리한다. 에이전트가 지침을 잘 따른다면 낡거나 틀린 지침도 그대로 따른다. 지침 파일에 무엇을 넣을지는 다음 기준으로 정할 수 있다.
+반면 Jai Lal Lulla 등은 `AGENTS.md`가 있을 때 실행 시간의 중앙값이 28.64%, 출력 토큰의 중앙값이 16.58% 줄었고 과제 완료 양상은 비슷했다고 보고했다. 이 실험은 Codex CLI와 gpt-5.2-codex 한 가지 구성으로 했다. 루트에 `AGENTS.md`가 있는 저장소 가운데 내용에 코딩 관행, 저장소 구조, 프로젝트 설명이 들어 있는 26곳을 LLM 분류와 사람의 확인으로 고르고, 그중 10곳에서 병합된 작은 PR 124건(추가와 삭제 합계 100줄 이하, 파일 5개 이하, 코드 파일만 변경)을 과제로 삼았다. 과제 설명은 PR의 변경 내용을 본 LLM이 이슈 형식으로 썼고, 과제마다 파일이 있을 때와 없을 때 한 번씩 실행했다. 유의한 차이는 출력 토큰과 실행 시간에서만 나왔고, 입력 토큰과 전체 토큰의 중앙값은 거의 같았다(전체 토큰 중앙값은 1.29% 증가). 결과가 맞는지는 테스트로 재지 않았다. 무작위로 고른 50건을 사람이 보고 과제에 맞는 변경인지 확인한 것이 전부이며, 저자들도 이것이 정확성 평가가 아니라고 밝힌다 [Jai Lal Lulla 외, On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents](https://arxiv.org/abs/2601.20404) (v2 게시: 2026-03-30; 3.1절, 4절, 5절). 두 연구 모두 arXiv 공개본을 기준으로 인용했다.
+
+두 결과가 갈린 이유는 과제, 에이전트, 지침 파일을 만든 방식의 차이로 설명할 수 있다. 과제를 보면 Gloaguen 등은 이슈를 풀고 테스트를 통과해야 하는 과제로 정답률과 비용을 쟀고, Lulla 등은 100줄 이하의 작은 변경을 얼마나 빨리, 얼마나 적은 출력으로 끝내는지를 쟀다. Lulla 등의 과제 설명은 정답 변경을 본 LLM이 썼으므로 고칠 곳이 설명에 드러났을 수 있다. 에이전트를 보면 Lulla 등은 Codex 한 구성만 썼고, Gloaguen 등의 결과도 구성마다 달라서 개발자 파일은 Claude Code를 뺀 나머지 구성에서만 성능을 높였다. 지침 파일을 보면 Gloaguen 등에서 해결률이 떨어진 것은 에이전트의 초기화 명령으로 생성한 파일이었고, 개발자가 쓴 파일은 생성한 파일보다 유의하게 나았다(p=0.038). Lulla 등은 개발자가 저장소에 둔 파일 가운데 관행과 구조를 담은 것만 골라 썼다. 재는 지표도 겹치지 않는다. Gloaguen 등의 비용은 입력까지 포함한 추론 비용이고, Lulla 등에서 줄어든 것은 출력 토큰과 시간이며 전체 토큰은 줄지 않았다. 그래서 두 결과는 서로를 반박하지 않는다. 두 연구를 함께 읽으면, 지침 파일이 정답률을 뚜렷이 높인다는 근거는 아직 없고 효율에 주는 영향은 과제의 크기, 에이전트, 파일을 누가 썼는지에 따라 달라진다고 정리할 수 있다.
+
+남는 불일치도 있다. Lulla 등은 지침 파일이 저장소 구조를 미리 알려 주어 탐색이 줄었을 것이라고 추정했지만 실행 기록으로 확인하지는 않았다. Gloaguen 등은 저장소 개요가 변경할 파일에 닿기까지의 단계 수를 줄이지 못했다고 보고했다. 어느 설명이 맞는지는 실행 기록을 분석한 연구가 더 나와야 판단할 수 있다.
+
+에이전트가 지침 파일의 내용을 잘 따른다는 점은 Gloaguen 등이 확인했다. 지침에 언급된 도구는 실제로 더 자주 쓰였다. 이들은 모델 제공사들이 권장하는 저장소 개요는 도움이 되지 않았고, 표준이 아닌 코딩 관행처럼 코드에 이미 있는 내용 밖의 지시를 적는 데는 쓸모가 있었다고 정리한다. 에이전트가 지침을 잘 따른다면 낡거나 틀린 지침도 그대로 따른다. 지침 파일에 무엇을 넣을지는 다음 기준으로 정할 수 있다.
 
 첫째, 코드를 읽어서는 알 수 없는 것을 쓴다. 저장소 구조나 사용 기술은 에이전트가 파일을 열어 알아낼 수 있지만, 고치면 안 되는 파일이나 프로젝트에서만 쓰는 명령은 알아낼 수 없다. 기온 데이터 작업의 `AGENTS.md` 여섯 줄은 모두 이런 내용이다. 고칠 수 있는 파일은 `loader.py`와 `monthly.py`뿐이라는 것, 고칠 때마다 `python check.py`를 실행한다는 것, 판정별로 무엇을 할지가 적혀 있고 프로젝트 개요는 없다.
 
@@ -93,7 +99,7 @@ LangChain은 컨텍스트를 다루는 전략을 쓰기(write), 고르기(select
 
 넷째, 주기적으로 낡거나 서로 부딪치는 지침을 지운다. Claude Code 문서는 두 규칙이 모순되면 모델이 둘 중 하나를 임의로 고를 수 있다고 경고한다. 기온 데이터 작업에서는 명세 안의 두 조항이 부딪쳤을 때 에이전트가 스스로 고르지 않고 멈췄다(§6.1). `AGENTS.md`에 '하지 말아야 할 일'에 걸리면 사람에게 물으라는 규칙이 있었기 때문이다. 이런 규칙이 없으면 모순은 조용히 한쪽으로 처리된다.
 
-넷째 기준이 왜 필요한지는 이 책의 저장소에서도 확인된다. 저장소의 `CLAUDE.md`는 2026년 7월 12일에 작성되었고, 챕터 파일이 `ko/chapters/` 폴더에 있다고 안내했다. 이 폴더는 9월 21일 커밋 `7071bc1`에서 삭제되었지만 `CLAUDE.md`는 10월 30일 커밋 `5204182`에서 집필 지침을 `AGENTS.md`로 모으고 `CLAUDE.md`를 `@AGENTS.md` 한 줄로 바꿀 때까지 그대로였다. 39일 동안 이 파일을 읽은 에이전트는 없는 폴더를 전제로 작업을 안내받은 셈이다. 바뀐 `AGENTS.md`에서도 챕터 파일이 리드 문단과 섹션 include로 구성되며 섹션을 추가할 때 챕터의 include를 갱신한다는 문장은 남아 있다. 2026-11-22에 `main`(커밋 `7daeaae`)을 확인한 결과, `ko/` 아래에는 챕터 파일이 없고 `ko/_quarto.yml`이 섹션 파일을 장별로 직접 나열한다. 새 꼭지를 만드는 `tools/new-section`의 안내 문구도 아직 `ko/chapters/`에 include를 추가하라고 출력한다.
+넷째 기준이 왜 필요한지는 이 책의 저장소에서도 확인된다. 저장소의 `CLAUDE.md`는 2026년 7월 12일에 작성되었고, 챕터 파일이 `ko/chapters/` 폴더에 있다고 안내했다. 이 폴더는 9월 21일 커밋 `7071bc1`에서 삭제되었지만 `CLAUDE.md`는 10월 30일 커밋 `5204182`에서 집필 지침을 `AGENTS.md`로 모으고 `CLAUDE.md`를 `@AGENTS.md` 한 줄로 바꿀 때까지 그대로였다. 39일 동안 이 파일을 읽은 에이전트는 없는 폴더를 전제로 작업을 안내받은 셈이다. 바뀐 `AGENTS.md`에서도 챕터 파일이 리드 문단과 섹션 include로 구성되며 섹션을 추가할 때 챕터의 include를 갱신한다는 문장은 남아 있다. 2026-11-30에 `main`(커밋 `38be530`)을 다시 확인한 결과, `ko/` 아래에는 챕터 파일이 없고 `ko/_quarto.yml`이 섹션 파일을 장별로 직접 나열한다. 새 꼭지를 만드는 `tools/new-section`의 안내 문구도 아직 `ko/chapters/`에 include를 추가하라고 출력한다.
 
 지침 파일은 코드처럼 실행되지 않기 때문에, 내용이 낡아도 빌드나 테스트가 실패하지 않는다. 그래서 낡은 지침은 누군가 그 지침을 따르다 문제를 만날 때까지 드러나지 않는다. 폴더를 옮기거나 지우는 커밋에서 지침 파일과 도구에 그 경로가 남아 있는지 검색하는 것이 한 가지 방법이다. 이 저장소에서 `grep -rn "ko/chapters" AGENTS.md CLAUDE.md CONTRIBUTING.md tools/`를 실행하면 `tools/new-section`과 `tools/new-chapter`에 남은 경로를 찾는다. 그러나 `AGENTS.md`의 "챕터 파일"처럼 경로 없이 개념으로 적은 문장은 검색에 걸리지 않는다. 구조를 바꿀 때는 검색과 함께 지침 파일을 한 번 다시 읽어 보는 단계가 필요하다.
 
@@ -109,7 +115,7 @@ LangChain은 컨텍스트를 다루는 전략을 쓰기(write), 고르기(select
 
 ## 참고 자료 {.unnumbered}
 
-1. [Justin Young, Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (게시: 2025-11-26).
+1. [Justin Young, Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) (게시: 2025-11-26).
 2. [Prithvi Rajasekaran 외, Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (게시: 2025-09-29).
 3. [Anthropic, How Claude remembers your project](https://code.claude.com/docs/en/memory) (확인: 2026-11-22; Claude Code 문서).
 4. [Anthropic, Extend Claude with skills](https://code.claude.com/docs/en/skills) (확인: 2026-11-22; Claude Code 문서).

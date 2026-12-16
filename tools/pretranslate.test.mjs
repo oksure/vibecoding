@@ -178,6 +178,24 @@ test("translation quality gates reject corrupted section numbers, years, and too
   validateTranslation("Karpathy (2025년 2월)", "Karpathy (February 2025)");
 });
 
+test("the PDF download follows the reading language without changing article links", () => {
+  const html=fixture.replace('<nav>','<div class="sidebar-tools-main"><a href="https://oksure.github.io/vibecoding/pdf/the-state-of-vibe-coding-ko.pdf">PDF</a></div><nav>');
+  const storage=memoryStorage();
+  const boot=()=>{
+    const {document}=parseHTML(embed(html,fixtureMap));
+    vm.runInContext(toggle,vm.createContext({document,localStorage:storage,sessionStorage:memoryStorage()}));
+    return document;
+  };
+  const document=boot(),pdf=()=>document.querySelector('.sidebar-tools-main a').getAttribute('href');
+  assert.match(pdf(),/-ko\.pdf$/);
+  document.querySelector('.vc-language button[lang="en"]').click();
+  assert.match(pdf(),/-en\.pdf$/);
+  assert.equal(document.querySelector('main a').getAttribute('href'),'/chapter#anchor');
+  assert.match(boot().querySelector('.sidebar-tools-main a').getAttribute('href'),/-en\.pdf$/);
+  document.querySelector('.vc-language button[lang="ko"]').click();
+  assert.match(pdf(),/-ko\.pdf$/);
+});
+
 test("reviewed sidebar titles retain every section number and the reported labels", async () => {
   const glossary = JSON.parse(await readFile(new URL("../translations/glossary.ko-en.json", import.meta.url),"utf8"));
   const {validateTranslation} = await import("./_translation_quality.mjs");
