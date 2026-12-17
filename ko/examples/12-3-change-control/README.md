@@ -11,10 +11,11 @@
 | `src/validatePassword.js` | §12.1 요구사항 1.1~1.4 (TOO_SHORT, NO_DIGIT, HAS_WHITESPACE) |
 | `src/signup.js` | §12.2의 `signup()`. 사고가 나기 전, 곧 되돌린 뒤의 코드 |
 | `src/loginExpand.js` | §12.3.4 「확장 단계: 설명을 위한 설계 예시」 |
-| `test/validatePassword.test.js` | 그림 1의 ⑤에서 돌던 테스트 4개 |
+| `test/validatePassword.test.js` | 12장 공통 그림의 ⑤에서 돌던 테스트 4개 |
 | `test/signup-login.test.js` | §12.3.4 습관 5, ⑥의 문의를 옮긴 회귀 테스트 |
 | `test/loginExpand.test.js` | 확장 단계가 기간 안의 계정에만 두 번째 비교를 적용하는지 |
 | `scripts/check-skips.mjs`, `test/skip-baseline.json` | §12.3.3 둘째 대응, 건너뛴 테스트 수 검사 |
+| `scripts/bisect-demo.mjs` | §12.3.1의 `git bisect` 예시. 커밋 1,000개에서 원인 커밋을 찾는다 |
 | `.github/workflows/ci.yml`, `.github/CODEOWNERS` | §12.3.2, §12.3.3의 설정 파일 |
 | `scripts/run-scenarios.mjs` | 본문의 장면을 복사본에서 재현하고 `logs/`에 남기는 스크립트 |
 
@@ -40,6 +41,10 @@
 
 `logs/summary.json`에 위 수치와 Node.js 버전이 있다. 로그의 임시 폴더 경로는 `<repo>`로 바꿨다.
 
+## `git bisect` 예시
+
+2026-12-17에 Windows 10, Git 2.53.0, Node.js v26.13.1에서 실행했다. 임시 저장소에 커밋 1,000개를 쌓고 637번째에서 숫자 검사를 깨뜨렸더니, `git bisect run`이 검사를 10번 돌려 그 커밋을 찾았다. 기록은 `logs/bisect-demo.txt`에 있다.
+
 ## 다시 실행하기
 
 ```bash
@@ -47,6 +52,7 @@ cd ko/examples/12-3-change-control
 node --test                      # 되돌린 뒤의 코드: 8개 통과
 node scripts/check-skips.mjs     # 건너뛴 테스트 수 검사
 node scripts/run-scenarios.mjs   # 장면 재현, logs/ 갱신
+node scripts/bisect-demo.mjs     # git bisect 예시, 임시 폴더에서 실행
 ```
 
 ## GitHub에서 확인한 것
