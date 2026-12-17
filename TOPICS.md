@@ -208,7 +208,7 @@
 | G13 | slop / workslop | `glossary/slop.qmd` |  | 미배정 |
 | G14 | slopsquatting | `glossary/slopsquatting.qmd` |  | 미배정 |
 | G15 | MCP (Model Context Protocol) | `glossary/mcp.qmd` |  | 미배정 |
-| G16 | RAG (retrieval-augmented generation) | `glossary/rag.qmd` |  | 미배정 |
+| G16 | RAG (retrieval-augmented generation) | `glossary/rag.qmd` | 박혜원 | 초안 제출 |
 | G17 | 토큰과 컨텍스트 윈도 | `glossary/tokens-context-window.qmd` |  | 미배정 |
 | G18 | evals (평가) | `glossary/evals.qmd` |  | 미배정 |
 | G19 | guardrails | `glossary/guardrails.qmd` |  | 미배정 |
