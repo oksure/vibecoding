@@ -37,7 +37,9 @@
 
 앞의 회의 장면은 공간 인터페이스에서 무엇을 확인해야 할지 보여 주는 가상 사례다. 실제 제품과 연구는 이 문제에 접근할 출발점을 보여 준다. 실제 제품인 Apple Vision Pro에서는 사람이 눈으로 항목을 바라보고, 손동작이나 음성으로 3차원 인터페이스를 조작할 수 있다.[^c164-vision-pro] 연구에서는 Li 외가 확장현실(extended reality, XR) 앱의 3차원 화면에서 조작할 수 있는 UI 요소와 그 의미를 찾아 자동 테스트에 활용했고, 조작 가능한 영역을 구분해 주었을 때 더 많은 UI 요소를 검사할 수 있음을 보였다.[^c164-xr]
 
-이런 3차원 공간 화면은 이미 전문 현장에서도 쓰이기 시작했다. Spatial Insider의 현장 취재 영상은 미국 Sharp HealthCare의 안과 전문의 Tommy Korn이 Apple Vision Pro를 쓰고 백내장 수술을 집도하는 장면을 보여 준다. 수술 현미경의 실시간 3차원 영상을 ClearSurgery의 소프트웨어(ClearSphere)로 기기에 띄우면, 집도의는 멸균 장갑을 낀 손으로 핀치 동작을 해 화면의 크기와 위치를 수술실 공간 안에 직접 맞춘다. 영상은 미국에서의 사용이 승인된 임상 연구 범위에서 이루어진다고 설명한다.[^c164-surgery-video] 단일 기관 타당성 연구에서는 45건의 백내장 수술 가운데 44건을 Apple Vision Pro를 사용해 시작부터 끝까지 완료했다.[^c164-surgery-study] 이 영상에서는 사람이 직접 화면을 배치하지만, 집도의의 양손이 수술에 묶여 있는 상황에서 공간 화면을 조작하는 에이전트가 현미경 화면의 크기나 위치 조정을 돕는 장면을 가정해 볼 수 있다. 이때 에이전트가 확인할 기준은 창 이동 여부만이 아니다. 집도의의 시야에서 수술 부위와 화면이 겹치지 않는지, 영상이 멈추지 않고 실시간으로 갱신되는지를 함께 확인해야 하며, 최종 조정과 확인 권한은 집도의에게 남겨 두어야 한다.
+이런 3차원 공간 화면은 이미 전문 현장에서도 쓰이기 시작했다. Spatial Insider의 현장 취재 영상은 미국 Sharp HealthCare의 안과 전문의 Tommy Korn이 Apple Vision Pro를 쓰고 백내장 수술을 집도하는 장면을 보여 준다. 수술 현미경의 실시간 3차원 영상을 ClearSurgery의 소프트웨어(ClearSphere)로 기기에 띄우면, 집도의는 멸균 장갑을 낀 손으로 핀치 동작을 해 화면의 크기와 위치를 수술실 공간 안에 직접 맞춘다. 영상은 미국에서의 사용이 승인된 임상 연구 범위에서 이루어진다고 설명한다.[^c164-surgery-video] 단일 기관 타당성 연구에서는 45건의 백내장 수술 가운데 44건을 Apple Vision Pro를 사용해 시작부터 끝까지 완료했다. 나머지 1건에서는 영상이 일시적으로 멈춰 예비 모니터로 전환했다. 이 연구는 즉시 사용할 수 있는 예비 영상 장치를 마련한 조건에서 진행되었다.[^c164-surgery-study]
+
+이 영상에서는 사람이 직접 화면을 배치하지만, 집도의의 양손이 수술에 묶여 있는 상황에서 공간 화면을 조작하는 에이전트가 현미경 화면의 크기나 위치 조정을 돕는 장면을 가정해 볼 수 있다. 이때 에이전트가 확인할 기준은 창 이동 여부만이 아니다. 집도의의 시야에서 수술 부위와 화면이 겹치지 않는지, 영상이 멈추지 않고 실시간으로 갱신되는지를 함께 확인해야 하며, 최종 조정과 확인 권한은 집도의에게 남겨 두어야 한다.
 
 이 수술 사례에서 에이전트의 화면 조정은 아직 가정이다. 그런 기능을 설계한다면 잘못된 이동이나 지연이 생겼을 때 자동 조작을 중단하고 이전 배치나 예비 영상으로 즉시 전환할 수 있게 해야 한다. 실제 적용을 검토하기 전에는 사용 환경에서 안전성과 사용성을 검증하고, 기능과 위험 수준에 맞는 의료기기 규제 요건과 필요한 심사와 승인 절차를 확인해야 한다.[^c164-medical-safety]
 
@@ -106,7 +108,7 @@ Lodge 외는 고등교육 평가 개혁 보고서에서 생성형 AI를 활용�
 
 [^c164-surgery-video]: [Spatial Insider, Using Apple Vision Pro During Surgery (yes, real surgery)](https://www.youtube.com/watch?v=_pORUZ9-054) (확인: 2026-12-07).
 
-[^c164-surgery-study]: [Korn 외, Apple Vision Pro as the Intended Primary Intraoperative Visualization Platform for Complete Cataract Surgery: A Prospective Single-Center Feasibility Study](https://doi.org/10.2147/OPTH.S633394) (게시: 2026-07-29).
+[^c164-surgery-study]: [Korn 외, Apple Vision Pro as the Intended Primary Intraoperative Visualization Platform for Complete Cataract Surgery: A Prospective Single-Center Feasibility Study](https://doi.org/10.2147/OPTH.S633394) (게시: 2026-07-29; 확인: 2026-12-18).
 
 [^c164-medical-safety]: [FDA, Applying Human Factors and Usability Engineering to Medical Devices](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices)와 [FDA, How to Study and Market Your Device](https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-assistance/how-study-and-market-your-device) (확인: 2026-12-15). 두 자료는 사용 오류 위험의 평가와 완화, 의료기기 위험 수준에 따른 규제 경로의 근거다. 본문의 즉시 중단과 이전 배치 또는 예비 영상 전환은 이를 바탕으로 제안한 설계 조건이며, 해당 에이전트 기능이 검증되거나 승인되었다는 뜻은 아니다.
 

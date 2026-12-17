@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400" lang="ko" role="img" aria-labelledby="t d">
+<title id="t">논문 모델 구현의 그래프</title>
+<desc id="d">논문 변환, 모델 구현, 학습 구현, 스모크 테스트 순서로 진행한다. 통과하면 사람이 탐색 범위와 예산을 확인하고, 승인하면 하이퍼파라미터 튜닝과 비교 실험으로 간다. 실패하면 원인 진단으로 가서 원인에 따라 모델 구현이나 학습 구현으로 돌아간다. 논문에 없는 설정이 있거나 같은 원인으로 3번 실패하면 사람 판단으로 가고, 설정을 정한 뒤 모델 구현으로 돌아간다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4D545C"/></marker></defs>
+<rect width="840" height="400" fill="#FFFFFF"/>
+<rect x="15.0" y="43.0" width="90" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="60" y="69.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">논문 변환</text>
+<rect x="155.0" y="43.0" width="90" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="200" y="69.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">모델 구현</text>
+<rect x="295.0" y="43.0" width="90" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="340" y="69.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">학습 구현</text>
+<path d="M500 23.0L568.0 65L500 107.0L432.0 65Z" fill="#E6EEF8" stroke="#2B5C9E" stroke-width="1.4"/>
+<text x="500" y="61.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">스모크</text>
+<text x="500" y="78.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">테스트</text>
+<rect x="670.0" y="37.0" width="150" height="56" rx="7" fill="#FFF3DC" stroke="#B7791F" stroke-width="1.4"/>
+<text x="745" y="61.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">사람 확인:</text>
+<text x="745" y="78.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">탐색 범위와 예산</text>
+<rect x="670.0" y="180.0" width="150" height="50" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="745" y="201.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">하이퍼파라미터</text>
+<text x="745" y="218.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">튜닝</text>
+<rect x="670.0" y="318.0" width="150" height="44" rx="7" fill="#E9F2EA" stroke="#2F6B3C" stroke-width="1.4"/>
+<text x="745" y="344.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">비교 실험</text>
+<rect x="450.0" y="180.0" width="100" height="50" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="500" y="209.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">원인 진단</text>
+<rect x="450.0" y="318.0" width="100" height="44" rx="7" fill="#FFF3DC" stroke="#B7791F" stroke-width="1.4"/>
+<text x="500" y="344.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">사람 판단</text>
+<path d="M105 65L154 65" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M245 65L294 65" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M385 65L431 65" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M568 65L669 65" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="617" y="56.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">통과</text>
+<path d="M745 93L745 179" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="755" y="140.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">승인</text>
+<path d="M745 230L745 317" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="755" y="278.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">튜닝된 설정</text>
+<path d="M500 107L500 179" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="510" y="147.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">실패</text>
+<path d="M450 195L340 195L340 88" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="350" y="154.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">학습 코드 쪽 원인</text>
+<path d="M450 218L215 218L215 88" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="335" y="237.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">모델 쪽 원인</text>
+<path d="M500 230L500 317" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="510" y="270.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">논문에 없는 설정, 또는</text>
+<text x="510" y="287.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">같은 원인으로 3번 실패</text>
+<path d="M450 340L185 340L185 88" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="318" y="331.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">설정 결정 후</text>
+</svg>

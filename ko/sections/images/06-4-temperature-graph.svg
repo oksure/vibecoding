@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="370" viewBox="0 0 840 370" lang="ko" role="img" aria-labelledby="t d">
+<title id="t">기온 데이터 작업의 그래프</title>
+<desc id="d">명세에서 변경을 거쳐 검증으로 간다. 검증을 통과하면 사람 승인으로 가고, 승인하면 PR을 제출하고 거절하면 종료한다. 실패하고 시도가 3번 미만이면 수정한 뒤 다시 검증한다. 시도 3번째도 실패하면 에스컬레이션으로 끝난다. 허용하지 않은 열을 발견하면 사람 판단으로 가고, 결정을 명세 수정에 반영한 뒤 변경으로 돌아간다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4D545C"/></marker></defs>
+<rect width="840" height="370" fill="#FFFFFF"/>
+<rect x="18.0" y="163.0" width="84" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="60" y="189.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">명세</text>
+<rect x="163.0" y="163.0" width="84" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="205" y="189.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">변경</text>
+<path d="M380 148.0L435.0 185L380 222.0L325.0 185Z" fill="#E6EEF8" stroke="#2B5C9E" stroke-width="1.4"/>
+<text x="380" y="189.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">검증</text>
+<rect x="155.0" y="38.0" width="100" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="205" y="64.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">명세 수정</text>
+<rect x="330.0" y="38.0" width="100" height="44" rx="7" fill="#FFF3DC" stroke="#B7791F" stroke-width="1.4"/>
+<text x="380" y="64.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">사람 판단</text>
+<rect x="550.0" y="163.0" width="100" height="44" rx="7" fill="#FFF3DC" stroke="#B7791F" stroke-width="1.4"/>
+<text x="600" y="189.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">사람 승인</text>
+<rect x="725.0" y="163.0" width="100" height="44" rx="7" fill="#E9F2EA" stroke="#2F6B3C" stroke-width="1.4"/>
+<text x="775" y="189.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">PR 제출</text>
+<rect x="725.0" y="38.0" width="100" height="44" rx="7" fill="#E9F2EA" stroke="#2F6B3C" stroke-width="1.4"/>
+<text x="775" y="64.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">종료</text>
+<rect x="330.0" y="293.0" width="100" height="44" rx="7" fill="#F2F1ED" stroke="#8A8F98" stroke-width="1.4"/>
+<text x="380" y="319.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">수정</text>
+<rect x="540.0" y="293.0" width="120" height="44" rx="7" fill="#FBEAE8" stroke="#A8332B" stroke-width="1.4"/>
+<text x="600" y="319.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1C1F23">에스컬레이션</text>
+<path d="M102 185L162 185" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M247 185L324 185" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="284" y="176.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">변경 내역</text>
+<path d="M380 148L380 83" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="390" y="120.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">허용하지 않은 열 발견</text>
+<path d="M330 60L256 60" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="293" y="51.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">결정</text>
+<path d="M205 82L205 162" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="195" y="118.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="end" fill="#4D545C">시도를 0부터</text>
+<text x="195" y="135.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="end" fill="#4D545C">다시 센다</text>
+<path d="M435 185L549 185" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="490" y="176.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">통과</text>
+<path d="M650 185L724 185" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="687" y="176.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="middle" fill="#4D545C">승인</text>
+<path d="M625 163L724 68" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="662" y="112.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="end" fill="#4D545C">거절</text>
+<path d="M366 213L366 292" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="356" y="249.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="end" fill="#4D545C">실패,</text>
+<text x="356" y="266.0" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="end" fill="#4D545C">시도 3번 미만</text>
+<path d="M394 292L394 214" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="403" y="272.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">재검증</text>
+<path d="M416 199L548 296" fill="none" stroke="#4D545C" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="500" y="241.5" font-family="IBM Plex Sans KR, Noto Sans KR, Malgun Gothic, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4D545C">시도 3번째도 실패</text>
+</svg>

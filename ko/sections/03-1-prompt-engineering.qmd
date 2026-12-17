@@ -1,3 +1,4 @@
+<!-- authoritative-lang: ko -->
 # §3.1 AI 코딩과 프롬프트 엔지니어링 {.unnumbered}
 
 "인장 시험 데이터로 항복강도 구하는 코드 짜 줘." 이 한 문장만 받은 AI는 많은 것을 추측해야 한다. 데이터가 어떤 파일 형식인지, 변형률이 백분율인지 소수인지, 항복강도를 0.2% 오프셋 방법으로 구할지 다른 기준으로 구할지, 결과를 숫자로 돌려줄지 그래프로 그릴지가 문장에 없다. 같은 요청에 이런 정보를 덧붙이면 AI가 추측할 부분이 줄고, 돌아오는 코드도 달라진다.
@@ -8,9 +9,9 @@ AI에게 주는 입력을 프롬프트(prompt)라고 한다. 프롬프트 엔지
 
 ## 입력 문장이 모델의 동작을 정하게 되다 {#sec-prompt-engineering}
 
-2020년 OpenAI 연구진은 1,750억 개의 매개변수를 가진 언어 모델 GPT-3를 발표하면서, 모델의 가중치를 바꾸지 않고도 입력 문장만으로 여러 과제를 수행할 수 있음을 보였다. 논문은 이 방식을 사전학습된 언어 모델의 "텍스트 입력을 과제 명세의 한 형태로 쓰는" 방법으로 설명했다. 모델에 지시문과 예시 몇 개를 넣으면, 모델은 그 뒤에 이어질 내용을 예측하는 방식으로 과제를 푼다. 논문은 이것을 인컨텍스트 학습(in-context learning)이라고 불렀다 [Tom B. Brown 외, Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) (2020; §1, §2).
+2019년 OpenAI 연구진은 GPT-2를 발표하면서, 과제별 추가 학습 없이 입력 형식만으로 언어 모델이 일부 과제를 수행할 수 있음을 보였다. 기사 뒤에 "TL;DR:"을 붙이면 요약을 시도했고, "영어 문장 = 프랑스어 문장" 형식의 예시를 앞에 넣으면 번역을 시도했다 [Alec Radford 외, Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (2019; §3). 이듬해 같은 연구진은 1,750억 개의 매개변수를 가진 GPT-3로, 입력의 지시와 예시만으로 여러 과제를 수행하는 방식의 가능성을 더 큰 규모에서 보여 주었다. 논문은 이 방식을 사전학습된 언어 모델의 "텍스트 입력을 과제 명세의 한 형태로 쓰는" 방법으로 설명했다. 모델에 지시문과 예시 몇 개를 넣으면, 모델은 그 뒤에 이어질 내용을 예측하는 방식으로 과제를 푼다. 논문은 이것을 인컨텍스트 학습(in-context learning)이라고 불렀다 [Tom B. Brown 외, Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) (2020; §1, §2).
 
-그전까지는 새 과제를 풀게 하려면 그 과제의 데이터로 모델을 추가 학습시키는 미세조정(fine-tuning)이 일반적이었다. GPT-3 이후에는 같은 모델이라도 입력 문장을 바꾸면 다른 일을 하게 되었다. 프로그램의 동작을 코드로 바꾸듯, 모델의 동작을 입력 문장으로 바꿀 수 있게 된 것이다. 입력 문장이 이런 역할을 맡으면서, 어떤 문장이 더 나은 결과를 내는지 찾고 정리하는 일이 따로 연구되기 시작했다.
+그전까지는 새 과제를 풀게 하려면 그 과제의 데이터로 모델을 추가 학습시키는 미세조정(fine-tuning)이 일반적이었다. GPT-2와 GPT-3를 거치며, 같은 모델에도 입력의 지시와 예시를 바꿔 다른 과제를 맡길 수 있다는 점이 분명해졌다. 입력 문장으로 모델이 수행할 과제를 지정할 수 있게 된 것이다. 다만 같은 입력에 늘 같은 결과를 내는 프로그램과 달리, 모델의 출력은 입력의 형식이나 실행할 때마다 달라질 수 있다. 이 한계는 뒤의 「프롬프트만으로 해결되지 않은 문제」에서 다룬다. 입력 문장이 이런 역할을 맡으면서, 어떤 문장이 더 나은 결과를 내는지 찾고 정리하는 일이 따로 연구되기 시작했다.
 
 ## 대표 기법 두 가지
 
@@ -47,7 +48,7 @@ chain-of-thought(사고의 사슬) 프롬프팅은 모델이 바로 답을 내�
 
 코드 생성에서 프롬프트가 무엇을 담아야 하는지는 코드 생성 모델의 평가 방식에서도 드러난다. 2021년 OpenAI는 코드 학습 모델 Codex를 발표하면서 HumanEval이라는 평가 세트를 함께 공개했다. HumanEval의 각 문제는 함수 이름과 인자, 그리고 함수가 할 일을 설명하는 문서 문자열(docstring)로 이루어져 있고, 모델이 이어서 작성한 함수 본문은 숨겨진 테스트로 채점된다. 이 평가에서 Codex는 한 번 생성한 코드로 28.8%의 문제를 풀었다. 같은 조건에서 GPT-3는 0%, 공개 모델 GPT-J는 11.4%였다. 문제당 100개의 코드를 생성하고 그중 하나라도 테스트를 통과하면 정답으로 치는 조건에서는 Codex의 정답률이 70.2%까지 올라갔다 [Mark Chen 외, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) (2021; 초록).
 
-이 결과에서 두 가지를 읽을 수 있다. 첫째, 코드를 요청하는 프롬프트는 사실상 함수의 명세다. 함수 이름, 입력과 출력, 동작 설명, 예시가 프롬프트에 담긴다. 둘째, 같은 프롬프트로도 결과가 매번 다르며, 그중 맞는 코드를 고르려면 테스트가 필요하다. 프롬프트를 잘 쓰는 일과 결과를 검증하는 일은 처음부터 함께 붙어 있었다.
+이 결과에서 두 가지를 읽을 수 있다. 첫째, HumanEval 같은 평가에서는 프롬프트가 함수의 명세 역할을 한다. 함수 이름, 입력과 출력, 동작 설명, 예시가 프롬프트에 담긴다. 다만 이것은 평가를 위해 문제를 정돈해 둔 형식이며, 실제 요청이 늘 이렇게 정돈되어 있지는 않다. 이 차이는 이 꼭지 마지막의 토론에서 다시 다룬다. 둘째, 같은 프롬프트로도 결과가 매번 다르며, 그중 맞는 코드를 고르려면 테스트가 필요하다. 프롬프트를 잘 쓰는 일과 결과를 검증하는 일은 처음부터 함께 붙어 있었다.
 
 이 꼭지 첫머리의 요청을 이 관점에서 다시 써 보면 다음과 같다. 역시 가상의 예시다.
 
@@ -104,7 +105,7 @@ GPT-3와 ChatGPT가 널리 쓰이면서 프롬프트 작성은 하나의 기술�
 
 ## 프롬프트만으로 해결되지 않은 문제
 
-프롬프트를 잘 써도 결과를 믿을 수 있는 것은 아니었다. 첫째, 같은 내용을 담은 프롬프트라도 형식이 조금만 달라지면 결과가 크게 달라졌다. 2023년 연구는 여러 오픈소스 모델이 구분 기호, 띄어쓰기, 대소문자처럼 의미와 상관없는 형식 변화에 민감하며, LLaMA-2-13B 모델에서는 형식만 바꿔도 정확도가 최대 76%p까지 차이 난다고 보고했다 [Melanie Sclar 외, Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design](https://arxiv.org/abs/2310.11324) (2023; 초록). 한 번 잘 작동한 프롬프트가 다른 모델이나 다른 상황에서도 잘 작동한다는 보장이 없다는 뜻이다.
+프롬프트를 잘 써도 결과를 믿을 수 있는 것은 아니었다. 첫째, 같은 내용을 담은 프롬프트라도 형식이 조금만 달라지면 결과가 크게 달라졌다. 2023년 연구는 여러 오픈소스 모델이 구분 기호, 띄어쓰기, 대소문자처럼 의미와 상관없는 형식 변화에 민감하며, LLaMA-2-13B 모델에서는 형식만 바꿔도 정확도가 최대 76%p까지 차이 난다고 보고했다 [Melanie Sclar 외, Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design](https://arxiv.org/abs/2310.11324) (2023; 초록). 이후 더 큰 모델에서는 이 민감도가 줄었지만 사라지지는 않았다. 2024년 연구는 같은 내용을 일반 텍스트, Markdown, JSON, YAML 형식으로 바꿔 GPT-3.5-turbo와 GPT-4에 주었다. GPT-3.5-turbo는 코드 번역 과제에서 형식에 따라 성능이 최대 40%까지 달라졌고, GPT-4는 이런 변화에 더 강했다 [Jia He 외, Does Prompt Formatting Have Any Impact on LLM Performance?](https://arxiv.org/abs/2411.10541) (2024; 초록). 한 번 잘 작동한 프롬프트가 다른 모델이나 다른 상황에서도 잘 작동한다는 보장이 없다는 뜻이다.
 
 둘째, 문법적으로 그럴듯한 코드도 실행하면 틀리거나 안전하지 않을 수 있었다. GitHub Copilot이 생성한 코드를 보안 관점에서 분석한 연구는 89개 시나리오에서 생성된 1,689개 프로그램 가운데 약 40%에서 취약점을 발견했다 [Hammond Pearce 외, Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions](https://arxiv.org/abs/2108.09293) (IEEE S&P 2022; 초록). 연구와 공학에서는 계산이 조용히 틀리는 경우가 오류로 멈추는 경우보다 더 위험하다. 앞의 항복강도 함수가 단위를 잘못 해석해도 숫자는 출력되므로, 결과를 직접 확인하지 않으면 틀린 값이 그대로 쓰인다.
 
@@ -114,7 +115,7 @@ GPT-3와 ChatGPT가 널리 쓰이면서 프롬프트 작성은 하나의 기술�
 
 ## 토론: 처음부터 자세히 설명할 것인가, 대화하며 고칠 것인가 {#sec-prompt-engineering-discussion}
 
-앞의 항복강도 예시는 필요한 조건을 처음부터 모두 적은 요청이었다. 실제로 AI에게 코드를 요청할 때 모든 사람이 이렇게 하지는 않는다. 짧게 시작해 결과를 보며 대화로 고쳐 나가는 사람도 많다. 이 질문을 수업의 중간발표 토론 주제로 내고, 3장 저자들과 수강생들에게 각자 어떻게 요청하는지 물었다.
+앞의 항복강도 예시는 필요한 조건을 처음부터 모두 적은 요청이었다. 실제로 AI에게 코드를 요청할 때 모든 사람이 이렇게 하지는 않는다. §2.2에서 본 Sarkar와 Drosos의 영상 분석에서도 실제 요청에는 막연한 미적 요구와 구체적인 기술 조건이 한데 섞여 있었다. HumanEval의 문제처럼 정돈된 명세는 평가를 위한 형식이고, 실제 요청은 그보다 짧거나 덜 정돈된 채로 시작해 결과를 보며 대화로 고쳐 나가기도 한다. 이 질문을 수업의 중간발표 토론 주제로 내고, 3장 저자들과 수강생들에게 각자 어떻게 요청하는지 물었다.
 
 ::: {.callout-tip}
 ## 수강생들은 AI에게 코드를 어떻게 요청하는가
@@ -142,19 +143,21 @@ GPT-3와 ChatGPT가 널리 쓰이면서 프롬프트 작성은 하나의 기술�
 
 ## 참고 자료 {.unnumbered}
 
-1. [Tom B. Brown 외, Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) (2020).
-2. [Jason Wei 외, Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) (2022).
-3. [Takeshi Kojima 외, Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916) (2022).
-4. [Mark Chen 외, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) (2021).
-5. [Andrej Karpathy, X 게시물 (Thread Reader 보관본)](https://threadreaderapp.com/thread/1617979122625712128) (게시: 2023-01-24).
-6. [Jane Thier, Fortune, Someone with a 'hacker spirit' can earn over $300,000 for a new kind of job centered around ChatGPT-like assistants](https://fortune.com/2023/03/09/new-ai-jobs-chatgpt-like-assistants/) (게시: 2023-03-09).
-7. [Sander Schulhoff 외, The Prompt Report: A Systematic Survey of Prompting Techniques](https://arxiv.org/abs/2406.06608) (2024).
-8. [Microsoft, 2025: The year the Frontier Firm is born](https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born) (게시: 2025-04-23).
-9. [Korn Ferry, The Hottest Job of the Year Goes Cold](https://www.kornferry.com/insights/this-week-in-leadership/the-hottest-job-of-the-year-goes-cold) (게시: 2025-04-29).
-10. [OpenAI, Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/) (게시: 2024-09-12).
-11. [OpenAI, Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices) (확인: 2026-11-15).
-12. [Anthropic, Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/chain-of-thought) (확인: 2026-11-15).
-13. [Melanie Sclar 외, Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design](https://arxiv.org/abs/2310.11324) (2023).
-14. [Miles Turpin 외, Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting](https://arxiv.org/abs/2305.04388) (2023).
-15. [Hammond Pearce 외, Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions](https://arxiv.org/abs/2108.09293) (2021; IEEE S&P 2022).
-16. [Philippe Laban 외, LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (2025).
+1. [Alec Radford 외, Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (2019).
+2. [Tom B. Brown 외, Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) (2020).
+3. [Jason Wei 외, Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) (2022).
+4. [Takeshi Kojima 외, Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916) (2022).
+5. [Mark Chen 외, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) (2021).
+6. [Andrej Karpathy, X 게시물 (Thread Reader 보관본)](https://threadreaderapp.com/thread/1617979122625712128) (게시: 2023-01-24).
+7. [Jane Thier, Fortune, Someone with a 'hacker spirit' can earn over $300,000 for a new kind of job centered around ChatGPT-like assistants](https://fortune.com/2023/03/09/new-ai-jobs-chatgpt-like-assistants/) (게시: 2023-03-09).
+8. [Sander Schulhoff 외, The Prompt Report: A Systematic Survey of Prompting Techniques](https://arxiv.org/abs/2406.06608) (2024).
+9. [Microsoft, 2025: The year the Frontier Firm is born](https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born) (게시: 2025-04-23).
+10. [Korn Ferry, The Hottest Job of the Year Goes Cold](https://www.kornferry.com/insights/this-week-in-leadership/the-hottest-job-of-the-year-goes-cold) (게시: 2025-04-29).
+11. [OpenAI, Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/) (게시: 2024-09-12).
+12. [OpenAI, Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices) (확인: 2026-11-15).
+13. [Anthropic, Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/chain-of-thought) (확인: 2026-11-15).
+14. [Melanie Sclar 외, Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design](https://arxiv.org/abs/2310.11324) (2023).
+15. [Jia He 외, Does Prompt Formatting Have Any Impact on LLM Performance?](https://arxiv.org/abs/2411.10541) (2024).
+16. [Miles Turpin 외, Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting](https://arxiv.org/abs/2305.04388) (2023).
+17. [Hammond Pearce 외, Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions](https://arxiv.org/abs/2108.09293) (2021; IEEE S&P 2022).
+18. [Philippe Laban 외, LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) (2025).
