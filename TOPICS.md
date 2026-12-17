@@ -202,8 +202,8 @@
 | G7 | loop engineering | `glossary/loop-engineering.qmd` |  | 미배정 |
 | G8 | agent harness / harness engineering | `glossary/agent-harness.qmd` |  | 미배정 |
 | G9 | spec-driven development | `glossary/spec-driven-development.qmd` | 원종빈 | 초안 제출 |
-| G10 | subagent / 멀티에이전트 | `glossary/subagent.qmd` |  | 미배정 |
-| G11 | human-in-the-loop | `glossary/human-in-the-loop.qmd` |  | 미배정 |
+| G10 | subagent / 멀티에이전트 | `glossary/subagent.qmd` | 권순우 | 초안 제출 |
+| G11 | human-in-the-loop | `glossary/human-in-the-loop.qmd` | 권순우 | 초안 제출 |
 | G12 | hallucination | `glossary/hallucination.qmd` | 박혜원 | 초안 제출 |
 | G13 | slop / workslop | `glossary/slop.qmd` |  | 미배정 |
 | G14 | slopsquatting | `glossary/slopsquatting.qmd` |  | 미배정 |
@@ -211,7 +211,7 @@
 | G16 | RAG (retrieval-augmented generation) | `glossary/rag.qmd` | 박혜원 | 초안 제출 |
 | G17 | 토큰과 컨텍스트 윈도 | `glossary/tokens-context-window.qmd` |  | 미배정 |
 | G18 | evals (평가) | `glossary/evals.qmd` |  | 미배정 |
-| G19 | guardrails | `glossary/guardrails.qmd` |  | 미배정 |
+| G19 | guardrails | `glossary/guardrails.qmd` | 권순우 | 초안 제출 |
 | G20 | Software 2.0 / 3.0 | `glossary/software-2-3.qmd` |  | 미배정 |
 | G21 | agile (애자일) | `glossary/agile.qmd` | 원종빈 | 초안 제출 |
 
