@@ -1,2 +1,75 @@
+<!-- authoritative-lang: ko -->
 # §3.2 에이전틱 코딩의 등장 {.unnumbered}
 
+2022년 말 채팅 창의 AI는 코드를 작성할 수는 있었지만 직접 실행해 볼 수는 없었다. 따라서 코드를 실행하고 오류를 AI에게 다시 전달하는 일은 사람이 맡았다. 2025년의 AI는 목표가 주어지면 도구를 써서 코드의 실행과 수정을 이어 갈 수 있다. 사람의 역할도 결과를 검토하고 추가 작업 여부를 결정하는 것으로 바뀌었다. 이는 에이전틱 코딩의 등장으로 생긴 변화이다. 이 절에서는 이 변화를 가능하게 한 기술적 변화, 현재 에이전트의 성능 수준, 그리고 이에 대한 개발자들의 반응을 차례로 다룬다.
+
+에이전틱 코딩이란 AI가 할당받은 목표를 이룰 때까지 도구를 쓰며 결과에 도달하는 방식을 뜻한다. Django 웹 프레임워크의 공동 개발자인 Simon Willison([Simon Willison, About](https://simonwillison.net/about/) (확인: 2026-11-13))은 에이전트를 "An LLM agent runs tools in a loop to achieve a goal."이라고 정의하며, 목표가 주어지면 AI가 도구를 반복해서 쓰며 스스로 결과까지 나아가는 것이 현재 에이전트의 역할임을 짚었다([Simon Willison, I think "agent" may finally have a widely enough agreed upon definition](https://simonwillison.net/2025/Sep/18/agents/) (게시: 2025-09-18)). Anthropic은 미리 정해 둔 순서대로 모델과 도구를 호출하는 워크플로(workflow)와, 모델이 스스로 다음 행동에 맞는 도구를 정하는 에이전트를 구분해야 한다고 하였다([Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents) (게시: 2024-12-19)). 이는 같은 AI라도 다음 행동을 스스로 정하느냐에 따라 전혀 다른 존재로 보아야 한다는 의미이다. 이 절에서는 이 구분에 따라 에이전틱 코딩 등장 전을 대화 단계, 이후를 에이전트 단계로 나누어 본다.
+
+## 대화 단계에서 에이전트 단계로 {#sec-agentic-coding-shift}
+
+2022년 11월 ChatGPT가 공개되면서 채팅 창에서 AI에게 코드를 받아 쓰는 방식이 빠르게 퍼졌다. 2024년 6월, 당시 Sourcegraph에 있던 개발자 Steve Yegge는 이 방식을 채팅 중심 프로그래밍(chat-oriented programming), 줄여서 CHOP이라 부르며 "coding via iterative prompt refinement"라고 설명했다([Steve Yegge, The Death of the Junior Developer](https://sourcegraph.com/blog/the-death-of-the-junior-developer) (게시: 2024-06-24)). 프롬프트를 고쳐 가며 원하는 코드를 얻어 낸다는 이 설명은, 초창기 AI 코딩에서 더 나은 결과를 얻는 일이 사람이 프롬프트를 고치는 데 달려 있었음을 보여 준다.
+
+이 방식에서 AI는 자기가 쓴 코드가 실제로 어떻게 돌아가는지 알 수 없었고, 코드와 실행 결과를 옮기는 일은 모두 사람의 몫이었다. §2.2에서 본 바이브 코딩의 순환에서도 프로그램을 실행하고 오류를 다시 전달하는 일은 사람이 맡았다. 에이전트 단계에서는 이 일을 AI가 넘겨받는다. 그러려면, 곧 AI가 실행 결과를 직접 보고 수정하려면 다음 네 가지가 함께 바뀌어야 했다.
+
+첫 번째는 AI의 출력이다. 2023년 6월 OpenAI는 모델이 미리 정한 형식으로 함수 호출 내용을 내놓으면 프로그램이 그 함수를 실행할 수 있는 기능을 공개했고([OpenAI, Function calling and other API updates](https://openai.com/index/function-calling-and-other-api-updates) (게시: 2023-06-13)), 2024년 5월에는 Anthropic도 Claude의 도구 사용 기능을 정식으로 출시했다([Anthropic, Claude can now use tools](https://claude.com/blog/tool-use-ga) (게시: 2024-05-30)). 이 기능으로 AI의 답은 사람이 읽는 글에 머물지 않고, 프로그램이 바로 실행할 수 있는 명령이 될 수 있었다. 2024년 10월 Anthropic은 AI가 화면을 보고 마우스와 키보드를 조작해 다른 프로그램을 다루는 기능(computer use)도 공개 베타로 내놓으면서, 아직 실험 단계여서 오류가 잦다고 밝혔다([Anthropic, Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku](https://www.anthropic.com/news/3-5-models-and-computer-use) (게시: 2024-10-22)). 도구 호출이 내부에서 어떻게 작동하는지는 §8.3에서 다룬다.
+
+두 번째는 한 번에 다룰 수 있는 정보의 양이다. 2020년의 GPT-3는 한 번에 2,048토큰 분량의 정보만 입력받을 수 있었지만([Brown 외, Language models are few-shot learners](https://arxiv.org/abs/2005.14165) (NeurIPS 2020, 2.1절)), 2023~2024년 무렵에는 20만에서 100만 토큰 분량을 받는 모델이 나왔다([Anthropic, Introducing Claude 2.1](https://www.anthropic.com/news/claude-2-1) (게시: 2023-11-21); [Google, Our next-generation model: Gemini 1.5](https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/) (게시: 2024-02-15)). 덕분에 AI가 대용량의 파일과 로그 기록을 한꺼번에 볼 수 있게 되었다. 전달받은 정보에서 무엇을 골라 쓸지는 §3.3에서 다룬다.
+
+세 번째는 AI가 일하는 작업 환경이다. 2024년 3월 Cognition은 도구를 갖춘 AI인 Devin을 공개했다([Cognition, Introducing Devin](https://cognition.com/blog/introducing-devin) (게시: 2024-03-12)). 같은 해 Princeton과 Stanford 연구진은 SWE-agent를 만들면서, 파일을 한 번에 보여 주는 대신 100줄씩 보여 주는 명령과 문법 오류가 생기면 수정을 되돌리는 편집 명령을 만들어 AI가 도구를 쓰기 쉽게 했다([Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793) (NeurIPS 2024)). Anthropic도 에이전트를 만들며 "we actually spent more time optimizing our tools than the overall prompt"라고 밝혀, 에이전트의 성능이 프롬프트만큼이나 AI에게 어떤 도구를 쥐여 주느냐에 달려 있음을 시사했다([Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents) (게시: 2024-12-19)).
+
+네 번째는 모델을 훈련하는 방식이다. 2025년 5월 OpenAI는 실제 코딩 작업을 수행하고 성공하면 보상을 주는 강화학습으로 훈련한 codex-1을 출시했다([OpenAI, Introducing Codex](https://openai.com/index/introducing-codex/) (게시: 2025-05-16)). 그럴듯한 답을 내는 데서 끝나지 않고, 테스트를 통과해야 성공으로 치는 방식이다.
+
+이러한 변화들은 제품으로 이어졌다. 2024년 11월에는 AI 코드 편집기인 Windsurf와 Cursor에 명령을 실행하는 초기 에이전트가 들어갔다(§1.4). Anthropic은 2025년 2월 컴퓨터 터미널에서 작동하는 Claude Code를 공개했고([Anthropic, Claude 3.7 Sonnet and Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet) (게시: 2025-02-24)), 같은 해 5월 OpenAI는 Codex를([OpenAI, Introducing Codex](https://openai.com/index/introducing-codex/) (게시: 2025-05-16)), GitHub은 Copilot 코딩 에이전트를 내놓았다([GitHub, GitHub Introduces Coding Agent for GitHub Copilot](https://github.com/newsroom/press-releases/coding-agent-for-github-copilot) (게시: 2025-05-19)). 이렇게 에이전트 단계는 2023년 InterCode처럼 AI가 코드의 실행 결과를 돌려받으며 문제를 풀게 한 선행 연구에서 출발했다([Yang 외, InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback](https://arxiv.org/abs/2306.14898) (게시: 2023-06-26)). 이를 거쳐 2024년에는 저장소 단위 작업과 도구 설계 연구가 확장되었고, 2025년에는 제품으로 자리 잡았다.
+
+## 에이전트의 성능은 얼마나 나아졌나 {#sec-agentic-coding-performance}
+
+에이전트가 실제로 얼마나 일을 잘하는지 잴 때 많이 쓰는 시험이 SWE-bench이다. SWE-bench는 Python 오픈소스 프로젝트 12곳에 실제로 올라온 버그 신고 2,294건을 AI에게 주고, 고친 비율을 점수로 매긴다. 2023년 처음 공개됐을 때 가장 좋은 모델인 Claude 2의 해결률은 1.96%였다([Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) (ICLR 2024)).
+
+2024년 3월 Cognition은 Devin이 SWE-bench에서 13.86%의 해결률을 기록했다고 밝혔다([Cognition, Introducing Devin](https://cognition.com/blog/introducing-devin) (게시: 2024-03-12)). 하지만 이 결과는 전체 2,294건 중 무작위로 고른 25%에서 잰 것이었고, Devin이 어떤 모델을 쓰는지 공개되지 않아 모델의 차이인지 도구의 차이인지 판정하기 어렵다. 이후 Answer.AI가 Devin에게 한 달 동안 실제 작업 20개를 맡긴 결과 성공은 3건에 그쳐([Answer.AI, Thoughts On A Month With Devin](https://www.answer.ai/posts/2025-01-08-devin.html) (게시: 2025-01-08)), 발표된 점수와 실제 작업에서의 성과 사이에 차이가 있을 수 있음을 보여 주었다.
+
+작업 방식의 효과는 모델을 고정한 비교에서 더 분명하게 드러난다. 앞서 본 SWE-agent 연구는 모델을 GPT-4 Turbo로 고정하고 SWE-bench 전체 2,294건을 두 가지 방식으로 풀게 했다. 하나는 검색된 코드를 보고 한 번에 수정안을 만드는 방식(검색 증강 생성, RAG)이고, 다른 하나는 직접 파일을 찾아 고치고 실행 결과를 확인하며 반복 수정하는 방식(SWE-agent)이다. 해결률은 앞의 방식이 1.31%, 뒤의 방식이 12.47%였다([Yang 외, SWE-agent](https://arxiv.org/abs/2405.15793) (NeurIPS 2024, 표 1)). 같은 모델이라도 한 번에 답하게 하느냐, 실행 결과를 보며 고쳐 나가게 하느냐에 따라 결과가 열 배 가까이 달라진 것이다.
+
+이후 SWE-bench 점수는 빠르게 올랐다. 2024년 8월 OpenAI는 SWE-bench Verified를 공개했다. 기존 SWE-bench 2,294건 가운데 무작위로 고른 1,699건을 Python 개발자 93명이 검토해, 버그 설명이 애매하거나 올바른 수정도 오답 처리하는 문제들을 걸러 내고 문제가 없다고 확인된 500건으로 구성한 시험이다. 공개 당시 GPT-4o의 해결률은 기존 SWE-bench에서 16%, Verified에서 33.2%로, 같은 모델이라도 어느 시험으로 재느냐에 따라 점수가 달랐다([OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) (게시: 2024-08-13)). Vals.ai의 집계에 따르면 2026년 9월 Verified의 최고 점수는 97.0%였다([Vals.ai, SWE-bench Verified](https://www.vals.ai/benchmarks/swebench) (확인: 2026-11-13; 2026-09-01 갱신분; 모델: Claude Opus 5, 실행 환경: mini-SWE-agent)). 다만 이 점수는 500건으로 잰 것이어서, 전체 2,294건으로 잰 앞의 12.47%와 바로 비교할 수는 없다. 게다가 OpenAI는 이미 2026년 2월에 Verified 점수의 보고를 중단했다. 문제의 출처가 공개 저장소였기 때문에 최신 모델들이 정답 코드를 그대로 재현할 수 있었고, 모델이 유독 자주 틀린 문제를 검토해 보니 상당수에 테스트 결함이 있었다는 이유였다([OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) (게시: 2026-02-23)). 시험을 만든 쪽이 스스로 신뢰성에 의문을 제기할 만큼, 이제는 높은 점수만으로 모델의 실제 실력을 판단하기 어려워진 것이다.
+
+이처럼 SWE-bench 점수만으로는 기준이 모호하기 때문에, 에이전트의 발전을 다른 방식으로 재는 방법도 등장했다. AI 평가 기관인 METR(Model Evaluation and Threat Research)([METR, About](https://metr.org/about) (확인: 2026-11-13))은 228개의 작업을 AI 에이전트에게 사람 도움 없이 풀게 하고, AI가 50%의 확률로 성공하는 작업이 사람 전문가 기준으로 몇 시간짜리인지를 잰다([METR, Time Horizon 1.1](https://metr.org/blog/2026-01-29-time-horizon-1-1/) (게시: 2026-01-29)). 여기서 사람의 기준은 평균 경력 약 5년의 전문가가 작업을 처음 보고 풀었을 때 걸린 시간이다([Kwa 외, Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) (2.2절, 3.1절)). METR의 결과에 따르면 이 시간은 2023년 GPT-4의 약 4분에서 2026년 2월 Claude Opus 4.6의 약 12시간으로 늘었고([METR, Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/) (확인: 2026-11-13; 벤치마크 버전: Time Horizon 1.1)), 2024년 이후에는 약 89일마다 2배가 되었다([METR, Time Horizon 1.1](https://metr.org/blog/2026-01-29-time-horizon-1-1/) (게시: 2026-01-29)). 다만 긴 작업일수록 사람이 직접 풀어 잰 기준이 적어, METR은 16시간을 넘는 측정값은 신뢰성이 낮다고 밝혔다. 따라서 이 수치는 정확한 값이라기보다, 에이전트가 맡을 수 있는 작업의 길이가 빠르게 늘고 있다는 흐름을 가늠하는 근거로 볼 수 있다.
+
+## 개발자들의 반응 {#sec-agentic-coding-reactions}
+
+개발자들은 AI를 많이 쓰고 효과도 느끼지만, 그 결과를 그대로 믿지는 않는다. Stack Overflow 2025 개발자 설문에서 응답자의 84%는 개발에 AI 도구를 쓰고 있거나 쓸 계획이라고 답했고, AI 에이전트를 쓰는 응답자의 약 69%는 에이전트 덕분에 생산성이 늘었다고 답했다. 하지만 같은 설문에서 AI가 낸 결과를 믿는다는 응답은 32.7%(매우 신뢰 3.1%, 다소 신뢰 29.6%)였고, 믿지 않는다는 응답은 45.7%(다소 불신 26.1%, 매우 불신 19.6%)로 더 많았다. 가장 큰 불만으로는 "AI solutions that are almost right, but not quite"가 66.0%로 가장 많이 꼽혔다([Stack Overflow, 2025 Developer Survey: AI](https://survey.stackoverflow.co/2025/ai) (확인: 2026-11-13)). 거의 맞지만 완전히 맞지는 않는다는 이 불만은, 작업 전반을 AI에게 맡기지 못하고 사람이 최종적으로 결과를 따져 봐야 하는 이유를 보여 준다. 이렇게 틀린 출력의 유형은 §9.1에서 다룬다. 한편 2026년 설문에서는 언제 AI를 믿어도 되는지를 물었는데, 응답자의 48%가 답을 쉽게 검증할 수 있을 때 믿는다고 답했다([Stack Overflow, 2026 Developer Survey: AI](https://survey.stackoverflow.co/2026/ai) (확인: 2026-12-14)). 다만 질문 방식이 2025년과 달라 두 해의 수치를 이어서 비교하기는 어렵다.
+
+AI 에이전트에게 일을 얼마나 맡길 수 있는지는 Anthropic 내부 조사에서 가늠할 수 있다. Anthropic이 2025년 8월 자사 엔지니어와 연구자 132명에게 물었을 때, 이들은 업무의 약 60%에 Claude를 쓴다고 답했지만, 절반 이상은 완전히 맡길 수 있는 일이 업무의 0~20%에 그친다고 했다. 함께 진행한 인터뷰에 따르면 주로 맡기는 일은 결과를 확인하기 쉽거나, 한 번 쓰고 버릴 디버깅 코드처럼 잘못돼도 피해가 작은 일이었다. 반면 설계나 높은 수준의 판단이 필요한 일은 대체로 직접 했다([Anthropic, How AI is transforming work at Anthropic](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic) (게시: 2025-12-02)). 에이전트를 가장 가까이에서 만드는 사람들조차 결과를 쉽게 확인할 수 있거나 위험이 작은 일을 중심으로 맡기고 있는 셈이다.
+
+## 정리 {#sec-agentic-coding-summary}
+
+에이전틱 코딩의 등장으로 AI는 실행 결과를 직접 보고 고칠 수 있게 됐다. 사람이 매 단계마다 관여하는 일은 줄었지만, 무엇을 맡길지 정하고, 돌아온 결과가 맞는지 판단해 추가 작업을 요청할지 정하는 일은 여전히 사람에게 있다. 맡길 일을 어떻게 설명할지는 §3.3과 §3.4에서, 그 판단을 돕는 테스트와 검증 방법은 10장에서 다룬다.
+
+### 참고 자료
+
+1. [Simon Willison, About](https://simonwillison.net/about/) (확인: 2026-11-13).
+2. [Simon Willison, I think "agent" may finally have a widely enough agreed upon definition](https://simonwillison.net/2025/Sep/18/agents/) (게시: 2025-09-18).
+3. [Anthropic, Building effective agents](https://www.anthropic.com/research/building-effective-agents) (게시: 2024-12-19).
+4. [Steve Yegge, The Death of the Junior Developer](https://sourcegraph.com/blog/the-death-of-the-junior-developer) (게시: 2024-06-24).
+5. [OpenAI, Function calling and other API updates](https://openai.com/index/function-calling-and-other-api-updates) (게시: 2023-06-13).
+6. [Anthropic, Claude can now use tools](https://claude.com/blog/tool-use-ga) (게시: 2024-05-30).
+7. [Anthropic, Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku](https://www.anthropic.com/news/3-5-models-and-computer-use) (게시: 2024-10-22).
+8. [Brown 외, Language models are few-shot learners](https://arxiv.org/abs/2005.14165) (NeurIPS 2020).
+9. [Anthropic, Introducing Claude 2.1](https://www.anthropic.com/news/claude-2-1) (게시: 2023-11-21).
+10. [Google, Our next-generation model: Gemini 1.5](https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/) (게시: 2024-02-15).
+11. [Cognition, Introducing Devin](https://cognition.com/blog/introducing-devin) (게시: 2024-03-12).
+12. [Yang 외, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793) (NeurIPS 2024).
+13. [OpenAI, Introducing Codex](https://openai.com/index/introducing-codex/) (게시: 2025-05-16).
+14. [Anthropic, Claude 3.7 Sonnet and Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet) (게시: 2025-02-24).
+15. [GitHub, GitHub Introduces Coding Agent for GitHub Copilot](https://github.com/newsroom/press-releases/coding-agent-for-github-copilot) (게시: 2025-05-19).
+16. [Yang 외, InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback](https://arxiv.org/abs/2306.14898) (게시: 2023-06-26).
+17. [Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) (ICLR 2024).
+18. [Answer.AI, Thoughts On A Month With Devin](https://www.answer.ai/posts/2025-01-08-devin.html) (게시: 2025-01-08).
+19. [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) (게시: 2024-08-13).
+20. [Vals.ai, SWE-bench Verified](https://www.vals.ai/benchmarks/swebench) (확인: 2026-11-13; 2026-09-01 갱신분).
+21. [OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) (게시: 2026-02-23).
+22. [METR, About](https://metr.org/about) (확인: 2026-11-13).
+23. [METR, Time Horizon 1.1](https://metr.org/blog/2026-01-29-time-horizon-1-1/) (게시: 2026-01-29).
+24. [Kwa 외, Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) (2025).
+25. [METR, Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/) (확인: 2026-11-13; 벤치마크 버전: Time Horizon 1.1).
+26. [Stack Overflow, 2025 Developer Survey: AI](https://survey.stackoverflow.co/2025/ai) (확인: 2026-11-13).
+27. [Stack Overflow, 2026 Developer Survey: AI](https://survey.stackoverflow.co/2026/ai) (확인: 2026-12-14).
+28. [Anthropic, How AI is transforming work at Anthropic](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic) (게시: 2025-12-02).

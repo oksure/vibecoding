@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc" lang="ko">
+<title id="title">설계 지구력 가설의 개념도</title>
+<desc id="desc">가로축은 시간, 세로축은 누적 기능이다. 설계에 투자하지 않은 곡선은 처음에 빠르게 오르다가 점점 완만해지고, 설계에 투자한 곡선은 처음에 느리게 오르다가 점점 가팔라진다. 두 곡선은 한 점에서 만나고, 그 뒤로는 설계에 투자한 곡선이 위에 있다. 눈금과 수치는 없다.</desc>
+<rect width="640" height="380" fill="#fff"/>
+<g stroke="#182b3d" stroke-width="2" fill="none">
+<path d="M80 330 H600"/><path d="M80 330 V30"/>
+<path d="M592 324 L600 330 L592 336"/><path d="M74 38 L80 30 L86 38"/>
+</g>
+<text x="600" y="358" text-anchor="end" font-size="16" fill="#182b3d" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif">시간</text>
+<text x="92" y="36" font-size="16" fill="#182b3d" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif">누적 기능</text>
+<path d="M80 330 C170 170 330 140 580 128" fill="none" stroke="#63788c" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M80 330 C230 300 330 190 580 50" fill="none" stroke="#234d6a" stroke-width="3.5"/>
+<path d="M432 139 V330" stroke="#a52b2b" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="432" cy="139" r="6" fill="#a52b2b"/>
+<text x="432" y="352" text-anchor="middle" font-size="15" fill="#a52b2b" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif">두 곡선이 만나는 시점</text>
+<text x="560" y="44" text-anchor="end" font-size="15" fill="#234d6a" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif">설계에 투자함</text>
+<text x="572" y="158" text-anchor="end" font-size="15" fill="#63788c" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif">설계에 투자하지 않음</text>
+</svg>

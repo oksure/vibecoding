@@ -1,0 +1,15 @@
+# 이 블록이 "언제 돌릴지"를 정한다
+on:
+  pull_request:          # PR이 열리거나 갱신될 때
+  push:
+    branches: [main]     # main에 들어간 뒤 한 번 더
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 회귀 테스트
+        run: node --test

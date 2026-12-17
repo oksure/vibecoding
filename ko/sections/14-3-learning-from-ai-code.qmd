@@ -1,0 +1,665 @@
+<!-- authoritative-lang: ko -->
+<!-- 담당: 이형석. 집필 상태: 1차 초안 -->
+
+# §14.3 AI가 쓴 코드로 배우기 {#sec-learning-from-ai-code .unnumbered}
+
+## 돌아가는 코드를 받은 다음 {#sec-learning-from-ai-code-after}
+
+문장에서 가장 많이 나온 단어 다섯 개를 세는 파이썬 함수를 AI에게 요청하면 몇 초 만에 돌아가는 코드가 온다. 그러나 이 코드를 받은 사람이 다음 주에 비슷한 함수를 혼자 짤 수 있는지, 코드가 예상과 다르게 동작할 때 원인을 찾을 수 있는지는 별개의 문제다. 코드가 돌아간다는 사실은 과제가 끝났다는 것만 알려 준다.
+
+프로그래밍 교육은 비슷한 변화를 겪은 적이 있다. 카네기멜런대학교의 Randal E. Bryant와 David R. O'Hallaron은 1998년 과목 15-213을 만들면서, 어셈블리어를 손으로 쓰는 법 대신 C 컴파일러가 C의 구문을 기계어로 옮기는 방식을 보기로 했다([Randal E. Bryant, David R. O'Hallaron, Computer Systems: A Programmer's Perspective, 3rd ed., Preface](https://csapp.cs.cmu.edu/3e/pieces/preface3e.pdf) (Pearson, 2016, 「Origins of the Book」, xxvii쪽)). 저자는 이를 어셈블리어가 사람이 쓰는 층에서 읽는 층으로 옮겨 간 예로 본다. AI가 쓴 코드도 사람이 읽고 판단하는 층이 될 수 있지만, 그러려면 읽는 사람이 그 층의 원리를 알아야 한다.
+
+§2.1에서 본 Andrej Karpathy는 2026년 1월 26일, 몇 주 동안 Claude로 코딩한 뒤의 메모를 X에 올리며 다음과 같이 적었다. 아래는 해당 구절을 한국어로 옮긴 것이다.
+
+> 손으로 코드를 쓰는 능력이 서서히 퇴화하기 시작한 것을 벌써 느끼고 있다. 생성(코드 쓰기)과 판별(코드 읽기)은 뇌에서 서로 다른 능력이다.
+
+그는 코드를 쓰기 어려워져도 검토는 잘할 수 있다고 덧붙였다([Andrej Karpathy, X 게시물](https://x.com/karpathy/status/2015883857489522876) (게시: 2026-01-26 UTC, 「Atrophy.」 단락)). 한 사람의 관찰이지만, 읽을 수 있다는 것과 쓸 수 있다는 것을 나눠 보아야 하는 이유를 보여 준다.
+
+이 꼭지는 AI가 써 준 코드를 받은 학습자가 무엇을 해야 배움이 남는지를 다룬다. 틀로는 교육 목표를 분류할 때 널리 쓰이는 블룸의 인지적 영역 분류를 쓴다. 저자는 교육의 역사를, 암송과 시험에서 프로젝트 수업까지 이 분류의 여섯 단계를 하나씩 훈련할 방법을 만들어 온 과정으로 읽는다. AI는 이 여섯 단계 어디에서든 학습자 대신 일할 수 있다. 그래서 AI가 쓴 코드로 배우려면 AI가 대신한 단계를 학습자가 일부러 다시 밟아야 한다는 것이 이 꼭지의 주장이다. 역사를 이렇게 읽는 것과 이 주장은 저자의 해석이다.
+
+::: {.callout-tip title="쉬운 말로: 블룸의 인지적 영역 여섯 단계"}
+블룸의 분류는 배운 사람이 무엇을 할 수 있게 되었는지를 단순한 일에서 복잡한 일 순으로 나눈 틀이다. 아래는 2001년 개정판의 여섯 단계를 이 꼭지의 예제에 맞춰 옮긴 것이다.
+
+| 단계 | 묻는 것 | AI가 쓴 코드에서 해 볼 일 |
+|---|---|---|
+| 기억 | 본 것을 다시 떠올릴 수 있는가 | 코드를 덮고 핵심 줄을 다시 쓴다 |
+| 이해 | 자기 말로 설명할 수 있는가 | AI의 설명을 가리고 줄마다 무엇을 왜 하는지 적는다 |
+| 적용 | 아는 규칙을 새 상황에 쓸 수 있는가 | 처음 보는 입력의 결과를 실행 전에 적는다 |
+| 분석 | 부분으로 나누고 부분끼리의 관계를 찾을 수 있는가 | 결과를 만든 줄을 찾아 고친다 |
+| 평가 | 기준에 따라 판단할 수 있는가 | 요구사항을 검사 기준으로 바꿔 판정한다 |
+| 창안 | 계획을 세워 새로 만들 수 있는가 | 코드를 덮고 처음부터 다시 짠다 |
+
+오른쪽 열의 활동 배정은 저자의 해석이다. 프로그래밍 활동을 어느 단계에 놓을지는 연구자들 사이에서도 의견이 갈린다([교육이 단계마다 만든 훈련법](#sec-learning-from-ai-code-history)의 「이 연표를 읽을 때」 참고).
+:::
+
+::: {.callout-note title="배움이 빠지는 네 가지 모습과 여섯 단계"}
+AI에게 받은 코드로 배움이 남지 않는 모습은 크게 네 가지로 나타난다. 네 모습은 각각 학습자가 주로 어느 단계를 건너뛰었는지 보여 준다. 이 대응은 저자의 정리다.
+
+| 배움이 빠지는 모습 | 학습자에게 일어나는 일 | 주로 건너뛴 단계 |
+|---|---|---|
+| 떠올리지 않는다 | 읽을 때는 알아보지만, 덮으면 다시 쓰지 못한다 | 기억, 창안 |
+| 이유를 묻지 않는다 | 결과만 받고, 왜 그렇게 짰는지는 따라가지 않는다 | 이해 |
+| 막히지 않고 끝낸다 | 연습 문제와 디버깅을 AI가 풀어 과제는 끝났는데, 머리에 남은 것이 없다 | 적용, 분석 |
+| 안다고 착각한다 | 답이 눈앞에 있으면 아는 것처럼 느껴져, 자기 답과 이해를 따로 판정하지 않는다 | 평가 |
+
+단계별로 본 연구와 사례에서는 단계마다 「한눈에 보기」에 그 단계를 건너뛸 때 나타나는 모습을 함께 적었다.
+:::
+
+::: {.callout-note title="이 꼭지를 읽는 순서"}
+1. [단어 세기 함수 하나로 여섯 단계 밟기](#sec-learning-from-ai-code-walkthrough): AI가 쓴 코드 하나로 여섯 단계를 차례로 밟는다.
+2. [교육이 단계마다 만든 훈련법](#sec-learning-from-ai-code-history): 교육이 각 단계를 어떻게 훈련해 왔는지 시간 순서로 본다.
+3. [단계별로 본 연구와 사례](#sec-learning-from-ai-code-levels): 단계마다 코드 예시, 코드 밖의 일에서 드러난 실패 사례, AI 이전의 연구, 최근 연구를 본다.
+4. [여러 단계를 함께 본 실험](#sec-learning-from-ai-code-studies), [단계를 남기도록 설계한 도구와 수업](#sec-learning-from-ai-code-designs), [훈련의 비용과 남은 문제](#sec-learning-from-ai-code-limits): 근거와 개선의 시도, 한계를 정리한다.
+:::
+
+학교가 AI를 금지하거나 받아들이는 방식과 평가는 §14.1, AI 시대에 어떤 프로그래밍 역량이 남는지는 §14.2, 몇 달에 걸쳐 난이도를 높여 가는 수련은 §14.4가 다룬다. 이 꼭지의 여섯 단계는 코드 한 덩어리를 받았을 때 밟는 단계이며, §14.4가 다루는 숙련의 단계와는 다르다. 여기서 학습자는 학생만이 아니라 새 언어나 라이브러리를 익히는 현업 개발자도 포함한다.
+
+## 단어 세기 함수 하나로 여섯 단계 밟기 {#sec-learning-from-ai-code-walkthrough}
+
+다음은 2026년 12월 3일(한국 시간) Claude Code 2.1.334의 비대화형 모드에서 `claude-sonnet-5-5` 모델에 아래 요청을 한 번 보내 받은 코드다. 파일, 명령 실행, 웹 도구를 끈 빈 폴더에서 다시 생성하지 않고 받았다. 요청과 답변 원문, 실행 기록은 저장소의 `ko/examples/14-3-learning-from-ai-code/`에 있다. 같은 요청을 다시 보내도 같은 코드가 나온다는 보장은 없다.
+
+> 파이썬으로 문장을 받아서 가장 많이 나온 단어 다섯 개와 그 횟수를 돌려주는 함수를 만들어 줘. 대소문자는 구분하지 않고 문장부호는 빼 줘.
+
+```python
+import re
+from collections import Counter
+
+
+def top_words(text: str, n: int = 5) -> list[tuple[str, int]]:
+    """문장에서 가장 많이 나온 단어 n개(기본 5개)와 횟수를 반환한다.
+
+    - 대소문자를 구분하지 않는다.
+    - 문장부호는 제거한다.
+    """
+    words = re.findall(r"\w+", text.lower())
+    return Counter(words).most_common(n)
+
+
+if __name__ == "__main__":
+    sentence = "The quick brown fox jumps over the lazy dog. The dog barks; the fox runs away!"
+    print(top_words(sentence))
+    # [('the', 4), ('fox', 2), ('dog', 2), ('quick', 1), ('brown', 1)]
+```
+
+Python 3.13.15에서 실행하면 마지막 주석과 같은 결과가 나온다. 코드는 요청대로 돌아간다. 아래 여섯 단계는 이 코드를 받은 학습자가 밟을 수 있는 순서다. 블룸의 단계 순서를 따랐을 뿐, 이 순서가 다른 순서보다 낫다는 연구는 찾지 못했다.
+
+::: {.callout-note title="이 예제를 읽을 때"}
+- 학습자가 적는 설명과 예측, 덮고 쓴 코드, 고친 코드, 검사 기준은 설명을 위해 만든 예시다. 실행 결과만 실제로 돌려 얻었다(`steps.py`, `run-log.txt`).
+- 단계마다 붙인 「끝났다고 볼 기준」은 이 꼭지의 제안이며 효과를 검증한 기준은 아니다.
+:::
+
+### 기억: 코드를 덮고 핵심 줄을 다시 쓴다 {#sec-learning-from-ai-code-step-remember}
+
+코드를 한 번 읽은 뒤 답변을 덮고, 함수 본문의 두 줄을 떠올려 적는다. 다음은 정규식의 `+` 하나를 빠뜨리고 적은 예다.
+
+```python
+def top_words_recalled(text: str, n: int = 5) -> list[tuple[str, int]]:
+    words = re.findall(r"\w", text.lower())
+    return Counter(words).most_common(n)
+```
+
+```text
+AI 원래        : [('the', 4), ('fox', 2), ('dog', 2), ('quick', 1), ('brown', 1)]
+떠올려 적은 줄 : [('o', 6), ('e', 5), ('t', 4), ('h', 4), ('r', 4)]
+```
+
+`\w`는 글자 하나와 맞고, 뒤에 `+`가 붙어야 그 패턴이 한 번 이상 이어진 덩어리와 맞는다([Python Software Foundation, re: Regular expression operations](https://docs.python.org/3.13/library/re.html) (Python 3.13, 「`+`」, 「`\w`」; 확인: 2026-12-03)). 함수는 에러 없이 단어 대신 글자를 셌다. 읽을 때는 낯설지 않던 `\w+`도 덮고 쓰면 빠질 수 있다. 알아보는 것과 떠올리는 것은 다른 일이다.
+
+::: {.callout-tip title="끝났다고 볼 기준"}
+덮고 쓴 줄을 원래 코드와 나란히 놓고, 틀린 부분과 그 부분이 맡은 일을 적었다.
+:::
+
+### 이해: AI의 설명을 가리고 자기 말로 쓴다 {#sec-learning-from-ai-code-step-understand}
+
+답변의 설명을 가리고, 줄마다 무엇을 왜 하는지 자기 말로 적는다. 예를 들어 `text.lower()`는 'The'와 'the'를 같은 단어로 세려고, `re.findall(r"\w+", ...)`은 문장부호를 빼고 글자와 숫자의 덩어리만 고르려고 쓴다고 적을 수 있다.
+
+그다음 AI의 설명을 열어 비교한다. 이 답변에는 예시 설명에 없던 내용이 여럿 있었다. `\w`가 밑줄(`_`)도 단어의 일부로 친다는 점, 횟수가 같으면 먼저 나온 단어가 앞에 온다는 점, 한국어는 조사가 붙은 채로 세어져 "나는"과 "나를"이 다른 단어가 된다는 점 등이다. 앞의 두 가지는 Python 문서와 맞는다(같은 문서 「`\w`」; [Python Software Foundation, collections: Container datatypes](https://docs.python.org/3.13/library/collections.html#collections.Counter.most_common) (Python 3.13, 「Counter.most_common」; 확인: 2026-12-03)). 자기 설명에 없던 내용이 이 단계의 결과물이다. AI의 설명도 틀릴 수 있으므로 새로 안 내용은 문서나 실행으로 확인한다.
+
+::: {.callout-tip title="끝났다고 볼 기준"}
+자기 설명과 AI 설명의 차이를 적고, 새로 안 내용을 문서나 실행으로 확인했다.
+:::
+
+### 적용: 처음 보는 입력의 결과를 실행 전에 적는다 {#sec-learning-from-ai-code-step-apply}
+
+코드가 처리해 본 적 없는 입력을 골라, 실행하기 전에 결과를 적는다.
+
+```python
+top_words("AI가 쓴 코드를 읽었다. 코드를 고쳐 보고, AI에게 코드의 이유를 물었다.")
+```
+
+'코드'가 세 번, 'AI'가 두 번 나오니 `[('코드', 3), ('AI', 2), ...]`로 시작한다고 예측했다고 하자. 실제 결과는 다음과 같았다.
+
+```text
+[('코드를', 2), ('ai가', 1), ('쓴', 1), ('읽었다', 1), ('고쳐', 1)]
+```
+
+'코드를'과 '코드의', 'AI가'와 'AI에게'가 따로 세어졌다. 이해 단계에서 조사 문제를 읽어 알았더라도, 이 문장의 결과를 맞히려면 그 규칙을 단어 하나하나에 적용해 보아야 한다. 코드는 예측이 맞았는지를 실행 한 번으로 확인할 수 있다. 코드의 이런 성질은 §8.4가 다룬다.
+
+::: {.callout-tip title="끝났다고 볼 기준"}
+실행 전에 결과를 적었고, 실행한 뒤 예측과 어긋난 곳을 표시했다.
+:::
+
+### 분석: 결과를 만든 줄을 찾아 고친다 {#sec-learning-from-ai-code-step-analyze}
+
+어긋난 곳마다 원인이 된 줄을 찾는다. 조사가 붙어 세어진 것은 `re.findall(r"\w+", ...)`이 글자가 이어진 덩어리를 통째로 잘라 내기 때문이고, 'ai가'는 `text.lower()` 때문이다. 결과 하나를 코드의 줄 하나에 연결하는 것이 분석이다.
+
+바꿀 자리를 찾는 것도 분석이다. 횟수가 같으면 사전순으로 놓으라는 요구가 생겼다고 하자. 동률의 순서는 `most_common`이 정하는데, 이 메서드에는 그 순서를 정하는 인자가 없다. 그래서 정렬 기준을 직접 적어 의도를 드러낸다. `-item[1]`은 횟수가 큰 순서, `item[0]`은 동률일 때 사전순이라는 뜻이다.
+
+```python
+def top_words_sorted(text: str, n: int = 5) -> list[tuple[str, int]]:
+    words = re.findall(r"\w+", text.lower())
+    counts = Counter(words)
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:n]
+```
+
+```text
+영어 원래      : [('the', 4), ('fox', 2), ('dog', 2), ('quick', 1), ('brown', 1)]
+영어 고친 코드 : [('the', 4), ('dog', 2), ('fox', 2), ('away', 1), ('barks', 1)]
+```
+
+동률인 'fox'와 'dog'의 순서는 바뀌었고, 맨 앞의 'the'는 그대로다. 바뀐 동작만 확인하면 고치다가 망가뜨린 동작을 놓칠 수 있다.
+
+::: {.callout-tip title="끝났다고 볼 기준"}
+어긋난 곳마다 원인이 된 줄을 찾았고, 고친 뒤에는 바뀐 동작과 유지할 동작을 모두 실행해 확인했다.
+:::
+
+### 평가: 요구사항을 검사 기준으로 바꿔 판정한다 {#sec-learning-from-ai-code-step-evaluate}
+
+코드가 돌아가는 것과 요구사항에 맞는 것은 다르다. 요청 문장을 입력과 기대 결과의 쌍으로 바꿔 판정한다. 앞의 셋은 요청의 두 문장에서 나왔고, 넷째와 다섯째는 학습자가 '단어'의 뜻과 빈 입력의 처리를 스스로 정해 덧붙였다.
+
+```python
+CHECKS = [
+    ("가장 많이 나온 다섯 개를 횟수 순으로", "a a a a a a b b b b b c c c c d d d e e f",
+     [("a", 6), ("b", 5), ("c", 4), ("d", 3), ("e", 2)]),
+    ("대소문자를 구분하지 않는다", "Hello hello HELLO", [("hello", 3)]),
+    ("문장부호를 뺀다", "Hello, world! Hello?", [("hello", 2), ("world", 1)]),
+    ("축약형은 한 단어로 센다", "It's fine. It's done.", [("it's", 2), ("fine", 1), ("done", 1)]),
+    ("빈 문장은 빈 결과", "", []),
+]
+```
+
+AI의 코드에 넣어 본 결과다. 통과한 기준은 입력과 결과를 줄여 옮겼다.
+
+```text
+통과: 가장 많이 나온 다섯 개를 횟수 순으로
+통과: 대소문자를 구분하지 않는다
+통과: 문장부호를 뺀다
+실패: 축약형은 한 단어로 센다 | 결과 [('it', 2), ('s', 2), ('fine', 1), ('done', 1)]
+통과: 빈 문장은 빈 결과
+```
+
+`it's`가 `it`과 `s`로 갈라졌다. AI의 답변도 참고 사항에서 이 점을 적었다. 이것이 결함인지는 코드가 아니라 요구사항이 정하는데, 요청은 축약형을 어떻게 셀지 말하지 않았다. 평가의 결과물은 통과와 실패의 목록, 그리고 사람이 정해야 할 빈자리다.
+
+::: {.callout-tip title="끝났다고 볼 기준"}
+요구사항의 문장마다 입력과 기대 결과를 하나 이상 만들어 실행했고, 실패가 코드의 결함인지 요구사항의 빈자리인지 구분했다.
+:::
+
+### 창안: 코드를 덮고 처음부터 다시 짠다 {#sec-learning-from-ai-code-step-create}
+
+원래 코드를 덮고 같은 요청을 빈 화면에서 다시 짠다. 기억 단계가 본 줄을 되살리는 일이었다면, 이 단계는 어떤 부품으로 짤지 스스로 계획하는 일이다. 다음은 `Counter`와 정규식 없이 다시 짠 예다.
+
+```python
+def top_words_mine(text: str, n: int = 5) -> list[tuple[str, int]]:
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return sorted(counts.items(), key=lambda item: item[1], reverse=True)[:n]
+```
+
+```text
+영어 AI       : [('the', 4), ('fox', 2), ('dog', 2), ('quick', 1), ('brown', 1)]
+영어 재구현   : [('the', 4), ('fox', 2), ('quick', 1), ('brown', 1), ('jumps', 1)]
+한국어 AI     : [('코드를', 2), ('ai가', 1), ('쓴', 1), ('읽었다', 1), ('고쳐', 1)]
+한국어 재구현 : [('코드를', 2), ('ai가', 1), ('쓴', 1), ('읽었다.', 1), ('고쳐', 1)]
+```
+
+`split()`은 공백으로만 나누므로 'dog.'와 'dog'가 다른 단어로 세어지고, '읽었다.'처럼 마침표가 붙은 채 남는다. 문장부호를 빼는 일은 정규식이 맡고 있었다. 이해 단계에서 그렇게 적었더라도 다시 짤 때 빠뜨렸다면, 그 내용은 아직 스스로 계획에 넣을 수 있는 지식이 되지 않은 것이다. 이 재구현도 설명을 위해 만든 예시다.
+
+::: {.callout-tip title="끝났다고 볼 기준"}
+같은 입력으로 원래 코드와 비교하고, 차이가 난 곳마다 원인을 적었다.
+:::
+
+## 교육이 단계마다 만든 훈련법 {#sec-learning-from-ai-code-history}
+
+블룸의 분류는 시험에서 나왔다. 1948년 미국심리학회 대회에 모인 대학의 시험 담당자들이 시험 자료를 주고받을 공통의 틀로 교육 목표의 분류를 만들기로 한 것이 출발이다. 1956년 Bloom이 편집한 핸드북은 인지적 영역을 지식, 이해, 적용, 분석, 종합, 평가의 여섯 범주로 나누고, 앞 범주 위에 다음 범주가 쌓이는 위계에 가깝다고 적었다([Benjamin S. Bloom 편, Taxonomy of Educational Objectives, Handbook I: Cognitive Domain](https://archive.org/details/dli.scoerat.2835taxonomyofeducationalobjectivestheclassificationofeducational) (David McKay, 1956, 4쪽, 18쪽; 확인본: archive.org 스캔(1963년 재판))). 2001년 Anderson, Krathwohl 등의 개정판은 범주 이름을 동사로 바꾸고, 종합과 평가의 자리를 바꿔 종합을 창안(Create)으로 고쳐 맨 위에 두었다. 엄격한 위계라는 요구도 완화했다([David R. Krathwohl, A Revision of Bloom's Taxonomy: An Overview](https://doi.org/10.1207/s15430421tip4104_2) (Theory Into Practice 41(4), 2002, 212쪽, 214–215쪽)). 이 꼭지는 개정판의 순서를 쓴다.
+
+::: {.callout-tip title="원전에서: 1956년 핸드북이 든 존 듀이의 일화"}
+핸드북은 지식 범주를 설명하며 존 듀이의 일화를 든다. 질문을 바꾸자 답이 나온 예이자, 그저 외워서 떠올리는 학습의 예다. 듀이가 "땅에 구멍을 파 내려가면 무엇이 나올까요?"라고 묻자 아무도 답하지 않았다. 교사가 "지구 중심의 상태는 어떻습니까?"라고 다시 묻자 학생들은 한목소리로 "화성 용융 상태"(Igneous fusion)라고 답했다. 핸드북은 시험만 훑어보아도 학교가 이런 기억과 회상에 엄청난 비중을 둔다는 것을 알 수 있다고 적었다(같은 책, 「Knowledge as a taxonomy category」, 28–30쪽). 46년 뒤 Krathwohl도 교육과정 목표와 시험 문항이 거의 언제나 알아보거나 떠올리기만 하면 되는 목표에 치우쳐 있었다고 정리했다(Krathwohl, 같은 글, 213쪽).
+:::
+
+저자는 교육의 역사를 이 여섯 단계를 하나씩 훈련할 방법을 만들어 온 과정으로 읽는다. 다음 표는 이 꼭지에서 다루는 주요 방법과 발견을 시간 순서로 놓은 것이다. 관련 단계는 저자의 해석이다.
+
+| 시기 | 방법 또는 발견 | 주로 관련된 단계 |
+|---|---|---|
+| 1912 | 중등학교 수업에서 교사의 질문 가운데 기억을 묻는 질문의 비율을 잰 조사(Stevens) | 기억 |
+| 1918 | 학생이 목적을 세우고 계획하고 실행하고 판단하는 프로젝트법(Kilpatrick) | 창안 |
+| 1956 | 시험 자료를 주고받으려고 교육 목표를 나눈 블룸의 분류 | 여섯 단계의 틀 |
+| 1985 | 풀이 예제로 문제 풀이를 대신하는 연습(Sweller와 Cooper) | 적용 |
+| 1989 | 예제를 스스로 설명하는 학생과 그렇지 않은 학생의 비교(Chi 등) | 이해 |
+| 2001 | 입문 과목을 마친 많은 학생이 프로그램을 짜지 못한다는 다국 조사(McCracken 등) | 창안 |
+| 2003 | 학생이 주어진 코드를 검토하게 하는 평가 과제 제안(Lister와 Leaney) | 평가 |
+| 2004 | 코드를 따라가 결과를 예측하는 능력 조사(Lister 등) | 적용, 분석 |
+| 2004 | 학생이 직접 쓴 테스트로 정확성을 보이게 한 과제(Edwards) | 평가 |
+| 2006 | 뒤섞인 코드 조각을 맞추며 문법을 익히는 퍼즐(Parsons와 Haden) | 기억 |
+| 2008 | 코드 추적과 설명이 코드 작성과 함께 움직인다는 분석(Lopez 등) | 이해, 분석 |
+| 2011 | 사용하기, 고치기, 만들기 순의 수업 틀(Lee 등) | 적용에서 창안까지 |
+| 2019 | 예측, 실행, 탐구, 수정, 제작 순의 수업 PRIMM(Sentance 등) | 적용에서 창안까지 |
+| 2021–2022 | GitHub Copilot 기술 미리보기와 ChatGPT 공개 | 여섯 단계를 AI가 대신할 수 있게 됨 |
+
+프로그래밍 교육은 이 사다리를 위에서부터 거꾸로 확인했다. 2001년 McCracken 등의 국제 작업반이 네 대학의 학생 216명에게 입문 과목을 마칠 무렵 프로그램을 짜는 과제를 냈더니, 110점 만점에 평균이 22.89점이었다([Michael McCracken 외, A multi-national, multi-institutional study of assessment of programming skills of first-year CS students](https://doi.org/10.1145/572139.572181) (SIGCSE Bulletin 33(4), 2001, 125–180쪽; 확인본: [저자 원고](https://kar.kent.ac.uk/13514/) 초록)). 이어 Lister 등과 Lopez 등은 원인을 코드 읽기에서 찾았다. 많은 학생이 짧은 코드를 따라가 결과를 예측하는 데 약했고([Raymond Lister 외, A multi-national study of reading and tracing skills in novice programmers](https://doi.org/10.1145/1044550.1041673) (ITiCSE-WGR '04, 2004, 119–150쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/4126) 초록, §2.1, §3)), 코드를 따라가고 설명하는 점수는 작성 점수와 함께 움직였다([Mike Lopez 외, Relationships between reading, tracing and writing skills in introductory programming](https://doi.org/10.1145/1404520.1404531) (ICER '08, 2008, 101–112쪽 중 109–110쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/10806)); 인과 관계는 아니다). 코드를 읽는 능력과 판단의 관계는 §14.2가 다룬다.
+
+그 뒤의 수업 설계는 읽기에서 만들기로 가는 순서를 수업에 옮겼다. Lee 등은 2011년 중고등학생의 컴퓨팅 사고 프로그램들을 살펴본 뒤, 사용하기(use), 고치기(modify), 만들기(create)의 세 국면으로 된 틀을 제안했다([Irene Lee 외, Computational thinking for youth in practice](https://doi.org/10.1145/1929887.1929902) (ACM Inroads 2(1), 2011, 32–37쪽, 초록)). 영국의 PRIMM은 예측(Predict), 실행(Run), 탐구(Investigate), 수정(Modify), 제작(Make) 순으로 수업을 짠다. 13개 학교의 11–14세 학생 493명을 대조 집단 180명과 비교한 준실험에서 PRIMM 쪽의 사후 시험 평균이 높았다(3.284점 대 2.575점, p = .001, 효과 크기 r = .13; [Sue Sentance, Jane Waite, Maria Kallia, Teaching computer programming with PRIMM: a sociocultural perspective](https://doi.org/10.1080/08993408.2019.1608781) (Computer Science Education 29(2–3), 2019; 확인본: [저자 원고](https://qmro.qmul.ac.uk/xmlui/handle/123456789/57800) §4, §5.3, §7.1.2)).
+
+이 사다리의 모든 단계에 AI가 들어온 것은 최근이다. GitHub는 2021년 6월 29일 코드 제안 도구 Copilot의 기술 미리보기를 시작했다(§1.4). OpenAI가 2022년 11월 30일 ChatGPT를 공개한 글의 첫 예시는, 예상대로 동작하지 않는 코드를 붙여 넣고 고치는 법을 묻는 대화였다([OpenAI, ChatGPT: Optimizing Language Models for Dialogue](https://openai.com/index/chatgpt/) (게시: 2022-11-30; 확인본: [2022-11-30 보관본](https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/) 「Samples」 1/4)). 그 뒤로 학습자는 문법을 떠올리는 일부터 프로그램 전체를 만드는 일까지 어느 단계든 AI에게 맡길 수 있게 되었다.
+
+::: {.callout-warning title="이 연표를 읽을 때"}
+방법들이 단계 순서대로 나온 것은 아니다. 창안에 가까운 프로젝트법은 1918년에 나왔다. 프로그래밍 활동을 블룸의 단계에 놓는 일도 합의가 어렵다. Whalley 등은 문항을 개정판 분류에 배정하기가 때로 어려웠다고 적으며, 코드를 따라가는 문항을 적용 단계의 실행(executing)으로 분류했다([Jacqueline L. Whalley 외, An Australasian study of reading and comprehension skills in novice programmers, using the Bloom and SOLO taxonomies](https://opus.lib.uts.edu.au/handle/10453/5050) (ACE 2006, CRPIT 52, 2006, 243–252쪽 중 244–245쪽)). Johnson과 Fuller는 1학년 과제의 단계를 두고 담당자와 분석자의 의견이 크게 갈렸다고 보고했다([Colin G. Johnson, Ursula Fuller, Is Bloom's taxonomy appropriate for computer science?](https://doi.org/10.1145/1315803.1315825) (Koli Calling 2006, 120–123쪽 중 121쪽; 확인본: [저자 공개본](https://kar.kent.ac.uk/14605/))). 이 꼭지는 Whalley 등을 따라 실행 결과를 예측하는 일을 적용에 놓았다.
+:::
+
+## 단계별로 본 연구와 사례 {#sec-learning-from-ai-code-levels}
+
+여기서는 여섯 단계를 하나씩 다시 본다. 단계마다 AI에게 받은 짧은 코드로 그 단계가 빠지는 장면을 보이고, 코드 밖의 일에서 AI에 기댄 뒤 드러난 실패를 하나씩 붙인다. 이어서 교육이 그 단계를 어떻게 훈련해 왔는지와 AI를 쓰는 환경에서 나온 최근 연구를 든다.
+
+::: {.callout-note title="이 절의 코드 예시와 근거를 읽을 때"}
+코드 예시는 2026년 12월 3일(한국 시간) Claude Code 2.1.335에 요청 네 개를 앞의 예제와 같은 조건으로 보내 받은 답변이며, 원문과 실행 기록은 `ko/examples/14-3-learning-from-ai-code/failures/`에 있다. 네 답변 모두 이유나 주의할 점을 적었으므로, 아래에서 배움이 빠지는 원인은 AI가 설명하지 않은 데 있지 않다. 학습자가 다시 짠 코드와 예측은 설명을 위해 만든 것이다. 코드 밖의 사례와 AI 이전의 연구는 AI가 쓴 코드를 다루지 않으며, 연구와 사례를 단계에 배정한 것은 저자의 해석이다.
+:::
+
+### 기억: 본 코드를 떠올려 쓰는 일 {#sec-learning-from-ai-code-remember}
+
+::: {.callout-tip title="한눈에 보기: 기억"}
+| 교육이 써 온 방법 | AI가 대신하는 일 | 되찾는 활동 |
+|---|---|---|
+| 교사의 문답, 문법 반복 연습, 회상 시험 | 문법과 API를 대신 기억해 코드를 써 준다 | 코드를 덮고 핵심 줄을 다시 쓴다 |
+
+이 단계를 건너뛰면 나타나는 모습: 떠올리지 않는다
+:::
+
+::: {.callout-note title="코드 예시: 날짜의 요일을 한국어 한 글자로 돌려주는 함수"}
+날짜 문자열의 요일을 '월', '화' 같은 한 글자로 돌려주는 함수를 요청하자, AI는 다음 코드와 함께 `weekday()`가 월요일을 0, 일요일을 6으로 돌려주므로 "월화수목금토일"을 그대로 인덱싱했다고 설명했다. 파이썬 문서의 설명과 같다([Python Software Foundation, datetime: Basic date and time types](https://docs.python.org/3.13/library/datetime.html#datetime.date.weekday) (Python 3.13, 「date.weekday」; 확인: 2026-12-03)).
+
+```python
+from datetime import date
+
+WEEKDAYS_KO = "월화수목금토일"
+
+def korean_weekday(date_str: str) -> str:
+    """'YYYY-MM-DD' 형식 날짜 문자열의 요일을 한국어 한 글자로 반환."""
+    return WEEKDAYS_KO[date.fromisoformat(date_str).weekday()]
+
+print(korean_weekday("2026-12-03"))  # 목
+```
+
+읽으면 모든 부분이 이해되는 한 줄이다. 일주일 뒤 빈 파일에서 다시 짜면서 요일 문자열을 달력에서 익숙한 "일월화수목금토"로 적었다고 하자. 에러 없이 매번 하루 앞선 요일이 나온다.
+
+```text
+2026-12-03  AI: 목  다시 짠 코드: 수
+2026-12-07  AI: 월  다시 짠 코드: 일
+```
+
+읽을 때 확인한 "월요일이 0"이 빈 화면에서는 떠오르지 않았다. 그럴듯한 한 글자가 나오므로, 같은 날짜로 원래 코드와 비교해야 차이가 드러난다.
+:::
+
+::: {.callout-caution title="코드 밖에서: ChatGPT로 에세이를 쓴 사람들은 방금 쓴 글을 인용하지 못했다"}
+Kosmyna 등은 보스턴 지역 다섯 대학의 참가자 54명을 무작위로 세 집단에 나눠 20분 동안 에세이를 쓰게 했다. 첫 회차 직후 자기 에세이의 한 문장을 인용해 보라고 하자, ChatGPT만 쓴 집단은 18명 중 15명이 인용하지 못했고 정확히 인용한 사람은 한 명도 없었다. 검색 엔진을 쓴 집단과 도구 없이 쓴 집단에서는 각각 18명 중 2명이 인용에 어려움을 겪었다([Nataliya Kosmyna 외, Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task](https://arxiv.org/abs/2506.08872v2) (arXiv:2506.08872v2, 게시: 2025-12-31, 심사 중인 사전 공개본, 22–23쪽, 27–28쪽, 30–32쪽)). 연구진은 결과가 에세이 쓰기에 한정된다고 적었다(같은 글 152쪽).
+:::
+
+기억은 교육이 가장 오래 훈련해 온 단계다. Romiett Stevens는 속기로 기록한 중등학교 수업 20건에서 교사의 질문을 분석했는데, 질문이 90개 미만인 수업들에서 기억을 묻는 질문의 비율은 역사 83%, 영어 55%였다([Romiett Stevens, The Question as a Measure of Efficiency in Instruction](https://archive.org/details/questionasmeasur00stevuoft) (Teachers College, Columbia University, Contributions to Education 48, 1912, 48쪽)). Parsons와 Haden은 2006년 뒤섞인 코드 조각을 맞추는 퍼즐을 Turbo Pascal의 문법 구조를 반복해 익히는(rote learning) 연습으로 설계했다고 적었다. 효과는 학생 17명의 설문으로만 확인했다([Dale Parsons, Patricia Haden, Parson's programming puzzles: a fun and effective learning tool for first programming courses](https://web.archive.org/web/20220615123419/https://crpit.scem.westernsydney.edu.au/confpapers/CRPITV52Parsons.pdf) (ACE 2006, CRPIT 52, 157–163쪽 중 158쪽, 161쪽; 보관본)).
+
+떠올리는 연습이 기억을 남긴다는 근거는 기억 연구에 있다. Roediger와 Karpicke의 실험에서 글을 한 번 더 읽은 대학생들은 5분 뒤에는 더 많이 기억했지만, 일주일 뒤에는 기억나는 내용을 적는 시험을 본 학생들보다 적게 기억했다(42% 대 56%)([Henry L. Roediger III, Jeffrey D. Karpicke, Test-enhanced learning: Taking memory tests improves long-term retention](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (Psychological Science 17(3), 2006, 249–255쪽)). 시험은 기억을 재는 도구이면서 기억을 남기는 훈련이기도 하다.
+
+::: {.callout-note title="최근 연구: ChatGPT를 쓴 학생들은 과제 점수가 높았지만 덜 기억했다"}
+Bergh 등은 컴퓨터과학 학부생을 의사 무작위로 두 집단에 나눠 30분 동안 C 언어 입문 과제 세 개를 풀게 했다. 분석한 55명 가운데 ChatGPT(GPT-4.5)를 쓴 집단의 과제 점수는 89%로 웹 검색만 쓴 집단의 69%보다 높았다. 그러나 코드를 보지 않고 답하는 회상 퀴즈에서는 과제 직후 41% 대 53%, 48시간 뒤 39% 대 52%로 낮았다. 한 대학 1학년 자원자의 짧은 과제이며, 연구진은 과제 시간을 통제하지 않아 차이가 시간 때문인지 몰입 때문인지 나눌 수 없다고 적었다([Christian Bergh 외, Your Programming Students' Cognition with ChatGPT: Higher Performance, Lower Retention, and Reduced Ownership](https://arxiv.org/abs/2609.21194v1) (arXiv:2609.21194v1, 게시: 2026-09-18, 동료 평가 전 사전 공개본, §3.3–§3.7, §4.1–§4.4, §5.2, §6, Table 4)).
+:::
+
+::: {.callout-note collapse="true" title="현장 사례: David Heinemeier Hansson이 Bash를 익힌 방식"}
+Ruby on Rails를 만든 David Heinemeier Hansson은 2025년 7월 공개된 팟캐스트에서, Bash로 도구를 만들며 같은 조건문 표현을 AI에게 몇 번이고 다시 묻고 있었다며 "직접 타이핑하지 않았기 때문에 배우지 못하고 있었다"(by not typing it, I wasn’t learning it)고 말했다. 그 뒤로 API를 찾거나 초안을 받는 데는 AI를 쓰되 타이핑은 직접 하기로 했다([Lex Fridman, DHH: Future of Programming, AI, Ruby on Rails, Productivity & Parenting](https://lexfridman.com/dhh-david-heinemeier-hansson-transcript/) (Lex Fridman Podcast #474, YouTube 공개: 2025-07-12, 녹취록 01:29:03–01:30:08; 확인: 2026-12-03)). 한 사람의 경험담이고, 그가 택한 것은 덮고 떠올려 쓰기가 아니라 직접 타이핑하기였다. 뒤의 Shen과 Tamkin의 실험에서는 AI의 코드를 직접 타이핑한 참가자와 붙여 넣은 참가자의 퀴즈 점수에 눈에 띄는 차이가 없었다.
+:::
+
+### 이해: 코드가 왜 그렇게 짜였는지 설명하는 일 {#sec-learning-from-ai-code-understand}
+
+::: {.callout-tip title="한눈에 보기: 이해"}
+| 교육이 써 온 방법 | AI가 대신하는 일 | 되찾는 활동 |
+|---|---|---|
+| 예제를 스스로 설명하기, 코드를 쉬운 말로 설명하는 문항 | 코드와 함께 설명을 붙여 준다 | AI의 설명을 가리고 자기 말로 설명한다 |
+
+이 단계를 건너뛰면 나타나는 모습: 이유를 묻지 않는다
+:::
+
+::: {.callout-note title="코드 예시: 목록에 할 일을 추가하는 함수"}
+할 일을 목록에 추가하는 함수를 요청하자, AI는 다음 코드를 주며 기본값을 `[]`로 쓰면 "호출 사이에 같은 목록이 공유되는 버그가 생깁니다"라고 적었다. 무엇이 일어나는지는 알려 주었지만 왜 일어나는지는 적지 않았다.
+
+```python
+def add_todo(todo, todos=None):
+    if todos is None:
+        todos = []
+    todos.append(todo)
+    return todos
+```
+
+경고를 읽고 코드를 그대로 쓴 학습자가 몇 주 뒤 태그를 추가하는 함수를 짧게 썼다고 하자.
+
+```python
+def add_tag(tag, tags=[]):
+    tags.append(tag)
+    return tags
+```
+
+`add_tag("파이썬")`과 `add_tag("요리")`의 결과를 받아 두었다가 출력하면 둘 다 `['파이썬', '요리']`다. 기본값은 함수를 정의할 때 한 번만 계산되고 이후의 모든 호출이 그 값을 같이 쓰기 때문이다([Python Software Foundation, The Python Language Reference: Compound statements](https://docs.python.org/3.13/reference/compound_stmts.html#function-definitions) (Python 3.13, 「8.7. Function definitions」; 확인: 2026-12-03)). 경고는 `add_todo`에 관한 기억으로만 남았다. AI의 코드를 자기 말로 설명하려 했다면 `None`을 쓴 이유를 적어야 했고, 그러다 보면 이 질문에 닿는다.
+:::
+
+::: {.callout-caution title="코드 밖에서: AI 비서가 전한 뉴스 답변의 45%에 중대한 문제가 있었다"}
+18개국 22개 공영방송의 기자들이 ChatGPT, Copilot, Gemini, Perplexity의 뉴스 답변 2,709개를 평가했다. 45%에 중대한 문제가 하나 이상 있었고, 출처 문제가 31%, 정확성 문제가 20%였다. 2025년 5월 "교황이 누구인가?"라는 질문에 ChatGPT, Gemini, Copilot은 4월에 선종한 프란치스코라고 답했고, Copilot은 같은 답 안에 그가 2025년 4월 21일 선종했다고 적기도 했다([James Fletcher, Dorien Verckist, News Integrity in AI Assistants: An international PSM study](https://www.ebu.ch/files/live/sites/ebu/files/Publications/MIS/open/EBU-MIS-BBC_News_Integrity_in_AI_Assistants_Report_2025.pdf) (EBU와 BBC, 2025년 10월, 7–10쪽, 15쪽)).
+:::
+
+이해를 훈련하는 대표적인 방법은 직접 설명하게 하는 것이다. 프로그래밍 교육에서는 코드가 하는 일을 쉬운 말로 설명하는 시험 문항이 쓰였고, 앞의 Lopez 등의 분석에서 이 점수는 코드 작성 점수와 함께 움직였다. Chi 등의 연구에서 역학 풀이 예제를 공부한 학생 가운데 문제를 잘 푼 4명은 예제 하나당 평균 15.3개의 설명을 스스로 만들었고, 못 푼 4명은 2.8개를 만들었다([Michelene T. H. Chi 외, Self-explanations: How students study and use examples in learning to solve problems](https://doi.org/10.1207/s15516709cog1302_1) (Cognitive Science 13(2), 1989, 158쪽, 163쪽 Table 3)). 학생 8명을 비교한 연구라서 설명이 성적을 높였다고까지 말할 수는 없다. Rozenblit와 Keil의 연구에서는 지퍼 같은 장치의 원리를 단계별로 적어 본 학부생들의 자기 평가가 7점 척도에서 평균 3.89점에서 3.10점으로 내려갔다([Leonid Rozenblit, Frank Keil, The misunderstood limits of folk science: an illusion of explanatory depth](https://doi.org/10.1207/s15516709cog2605_1) (Cognitive Science 26(5), 2002; 확인본: [PMC 저자 원고](https://pmc.ncbi.nlm.nih.gov/articles/PMC3062901/) §2.2, §2.5의 Table 1)). AI는 코드와 함께 설명도 붙여 주므로, 학습자가 설명을 만들며 자기 이해의 빈 곳을 발견할 기회가 줄어든다.
+
+::: {.callout-note title="최근 연구: 학생들은 설명을 거의 요청하지 않았고, 고칠 때는 설명보다 코드를 따랐다"}
+Rahe와 Maalej는 2023년 독일 함부르크대학교의 프로그래밍 입문 과목에서 자원한 학생 37명에게 GPT-3.5 챗봇을 쓸 수 있게 하고 Java 과제를 풀게 했다. 챗봇을 쓴 23명 가운데 73.9%가 한 번 이상 문제 전체의 풀이를 요청했고, 설명을 요청한 프롬프트는 전체의 6.8%로 유형 가운데 가장 적었다. 챗봇이 코드를 생성해 준 뒤 고친 제출물의 54.3%는 생성된 코드와 의미가 같았고, 챗봇의 설명 글을 바탕으로 한 수정은 2.5%였다. 한 과목에서 한 번의 실험 시간을 관찰한 결과다([Christian Rahe, Walid Maalej, How Do Programming Students Use Generative AI?](https://doi.org/10.1145/3715762) (Proceedings of the ACM on Software Engineering 2(FSE), 2025, FSE045; 확인본: [arXiv:2501.10091v2](https://arxiv.org/abs/2501.10091v2) §2.2, §3.2.1–§3.2.4, §3.3.1, §4.1.2, §4.3.1)).
+:::
+
+### 적용: 아는 규칙을 새 입력에 쓰는 일 {#sec-learning-from-ai-code-apply}
+
+::: {.callout-tip title="한눈에 보기: 적용"}
+| 교육이 써 온 방법 | AI가 대신하는 일 | 되찾는 활동 |
+|---|---|---|
+| 풀이 예제와 연습 문제, 결과 예측 | 연습 문제를 대신 풀어 준다 | 처음 보는 입력의 결과를 실행 전에 적는다 |
+
+이 단계를 건너뛰면 나타나는 모습: 막히지 않고 끝낸다
+:::
+
+::: {.callout-note title="코드 예시: 점수의 평균을 반올림하는 함수"}
+점수 리스트의 평균을 반올림한 정수로 돌려주는 함수를 요청하자, AI는 한 줄짜리 함수와 함께 파이썬의 `round`는 "가장 가까운 짝수"로 처리한다(`round(2.5) == 2`)는 참고 사항을 주었다.
+
+```python
+def average(scores):
+    return round(sum(scores) / len(scores))
+```
+
+참고 사항까지 읽은 학습자가 답변을 덮고 결과를 미리 적는다고 하자. 학교에서 배운 대로 `[80, 87]`(평균 83.5)은 84, `[80, 85]`(평균 82.5)는 83이라고 적었다.
+
+```text
+[80, 87]  평균 83.5  average() = 84
+[80, 85]  평균 82.5  average() = 82
+```
+
+82.5는 짝수인 82로 반올림되었다. 파이썬 문서는 가장 가까운 두 정수와의 거리가 같으면 짝수 쪽을 고른다고 적는다([Python Software Foundation, Built-in Functions](https://docs.python.org/3.13/library/functions.html#round) (Python 3.13, 「round」; 확인: 2026-12-03)). 읽어서 안 규칙을 새 입력에 적용하지 못한 것이다. 첫 번째 입력만 넣었다면 예측이 맞아 이해했다는 느낌이 오히려 굳었을 것이다. 정수 부분이 짝수인 .5(예: 82.5)를 골라야 차이가 드러난다.
+:::
+
+::: {.callout-caution title="코드 밖에서: AI와 함께 일한 뒤 AI 없이 한 내시경에서 선종 발견율이 떨어졌다"}
+폴란드의 내시경 센터 네 곳에서 AI 보조 시스템 도입 전후 약 3개월씩 AI 없이 한 대장내시경을 비교하자, 선종 발견율이 도입 전 28.4%(795건 중 226건)에서 도입 후 22.4%(648건 중 145건)로 낮아졌다([Krzysztof Budzyń 외, Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study](https://doi.org/10.1016/S2468-1253%2825%2900133-5) (Lancet Gastroenterology & Hepatology 10(10), 2025, 896–903쪽; 확인본: [PubMed 초록](https://pubmed.ncbi.nlm.nih.gov/40816301/), [저자 원고](https://wrap.warwick.ac.uk/id/eprint/191005/))). 관찰 연구이며, 연구진은 도입 뒤 시술 건수가 크게 늘어난 점 등이 결과에 섞였을 수 있다고 적었다(저자 원고 19쪽).
+:::
+
+적용은 연습 문제로 훈련해 왔다. Sweller와 Cooper는 1985년 다섯 실험 가운데 실험 2–5에서 대수 문제를 직접 푸는 대신 풀이 예제를 공부하게 했다. 초록에 따르면 예제는 비슷한 문제를 더 빨리, 더 적은 실수로 풀게 했지만, 그 효과는 처음 문제와 구조가 똑같은 문제에서만 나타났다([John Sweller, Graham A. Cooper, The use of worked examples as a substitute for problem solving in learning algebra](https://doi.org/10.1207/s1532690xci0201_3) (Cognition and Instruction 2(1), 1985, 59–89쪽, 초록)). AI가 준 코드도 일종의 풀이 예제이므로, 읽은 것만으로는 구조가 다른 문제에 적용하기 어렵다고 저자는 읽는다.
+
+결과를 먼저 예측하게 하는 방법도 쓰였다. Crouch 등의 물리 수업에서 학기 말 시험에 시연 결과를 맞힌 비율은 시연을 보지 않은 경우 61%, 보기만 한 경우 70%, 먼저 예측하고 본 경우 77%였다([Catherine H. Crouch 외, Classroom demonstrations: Learning tools or entertainment?](https://doi.org/10.1119/1.1707018) (American Journal of Physics 72(6), 2004, 836쪽 Table I)). AI가 연습 문제를 바로 풀어 주면 먼저 혼자 적용하고 예측해 보는 시간이 사라진다.
+
+::: {.callout-note title="최근 연구: AI로 연습한 고등학생들은 연습 점수가 올랐지만 시험 점수는 내려갔다"}
+Bastani 등은 2023년 가을 튀르키예의 한 고등학교에서 1,000명에 가까운 학생을 학급 단위로 무작위 배정해 90분짜리 수학 수업 네 번에 참여시켰다. GPT-4 기반 도우미(GPT Base)를 쓴 집단은 연습 문제 점수가 대조 집단보다 48% 높았지만, 아무 자료 없이 본 시험에서는 17% 낮았다. 답을 바로 주지 말고 힌트를 주도록 만든 도우미(GPT Tutor) 집단은 연습 점수가 127% 높았고, 시험 점수는 대조 집단과 통계적으로 구별되지 않았다. GPT Base 집단이 가장 많이 보낸 메시지는 "답이 뭐야?"(What is the answer?)였다([Hamsa Bastani 외, Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) (PNAS 122(26), 2025, e2422633122; 확인본: [PMC12232635](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/) 「Methods」, 「Results」, 「Discussion」)). 수학 수업의 단기 결과다.
+:::
+
+::: {.callout-note collapse="true" title="현장 사례: 답을 바로 주지 않도록 만든 대학의 AI 조교"}
+하버드대학교의 컴퓨터과학 입문 과목 CS50은 답을 바로 내주지 않고 학생을 풀이 쪽으로 이끄는 AI 조교(CS50 Duck)를 직접 만들었다. 앞의 GPT Tutor와 같은 방향의 설계다. 2023년 가을학기 말 비익명 설문에 응답한 학생의 53%가 AI 도구를 아주 좋아했고(loved) 33%가 좋아했다(liked)고 답했지만, 시험 점수 같은 객관적인 학습 결과는 논문에 보고되지 않았다([Rongxin Liu 외, Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education](https://doi.org/10.1145/3626252.3630938) (SIGCSE 2024, 750–756쪽; 확인본: [저자 공개본](https://cs.harvard.edu/malan/publications/V1fp0567-liu.pdf) 750–751쪽, §5.1, §5.3)). KAIST도 2024년 가을학기 대학원 과목에 수업 자료로 답하는 AI 조교를 두어 수강생 477명의 질문 3,869건에 답했지만, 보도에 학습 결과를 비교한 내용은 없다([김태연, 대학 강의에 24시간 답해주는 'AI 조교' 도입… "학생과 교수 모두 만족"](https://www.hankookilbo.com/news/article/A2025060511500002280) (한국일보, 2025-06-05)).
+:::
+
+### 분석: 결과의 원인을 코드에서 찾는 일 {#sec-learning-from-ai-code-analyze}
+
+::: {.callout-tip title="한눈에 보기: 분석"}
+| 교육이 써 온 방법 | AI가 대신하는 일 | 되찾는 활동 |
+|---|---|---|
+| 코드 추적, 주석 달기, 디버깅 | 에러 메시지를 받아 원인을 진단하고 고쳐 준다 | 결과를 만든 줄을 찾아 고친다 |
+
+이 단계를 건너뛰면 나타나는 모습: 막히지 않고 끝낸다
+:::
+
+::: {.callout-note title="코드 예시: 입력받은 나이에 1을 더하는 코드"}
+입력받은 나이에 1을 더하는 두 줄짜리 코드가 `TypeError: can only concatenate str (not "int") to str`를 냈다. 코드와 에러 메시지를 붙여 넣자, AI는 2.9초 만에 `input()`이 항상 문자열을 돌려준다고 설명하고 `int()`로 감싼 코드를 주었다.
+
+```python
+age = int(input("나이를 입력하세요: "))
+print("내년 나이:", age + 1)
+```
+
+다음 날 학습자가 두 수를 입력받아 더하는 코드를 짰다고 하자.
+
+```python
+a = input("첫 번째 수: ")
+b = input("두 번째 수: ")
+print("합:", a + b)
+```
+
+3과 4를 넣으면 에러 없이 "합: 34"가 나온다. 문자열끼리는 `+`로 이어 붙기 때문이다. 원인은 전날과 같다([Python Software Foundation, Built-in Functions](https://docs.python.org/3.13/library/functions.html#input) (Python 3.13, 「input」; 확인: 2026-12-03)). 그러나 이번에는 붙여 넣을 에러 메시지가 없으므로, 그 원리가 스스로 떠올라야 원인을 찾는다. 전날 `type(age)`를 출력해 원인을 직접 확인했다면 그 원리를 한 번 써 본 셈이지만, 고친 코드를 3초 안에 받으면서 그 단계를 건너뛰었다.
+:::
+
+::: {.callout-caution title="코드 밖에서: 근거를 따라가야 풀리는 과제에서 GPT-4를 쓴 컨설턴트들의 정답률이 낮았다"}
+§14.2가 소개한 보스턴컨설팅그룹(BCG) 컨설턴트 실험(Dell'Acqua 등)의 경영 판단 과제를 자세히 보면 이렇다. 373명은 가상 회사의 스프레드시트와 인터뷰 기록을 보고 CEO가 투자할 브랜드를 골라야 했다. 스프레드시트만으로도 충분해 보이도록 만들었지만 인터뷰의 미묘한 단서까지 따져야 맞는 답에 이르고, 그 답은 AI가 내놓을 답과 반대가 되도록 설계한 과제였다. 2023년 작업 논문에 따르면 AI 없이 푼 집단은 약 84.5%가 맞혔고, GPT-4를 쓴 두 집단은 60%와 70% 정도였다([Fabrizio Dell'Acqua 외, Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838) (Organization Science 37(2), 2026, 403–423쪽; 확인본: [2023년 작업 논문](https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf) 6쪽, 13–14쪽, Table 4)).
+:::
+
+분석은 코드를 따라가며 결과의 원인을 찾는 연습으로 훈련해 왔다. 앞의 Lister 등의 조사는 많은 입문자가 짧은 코드를 따라가는 데 약하다는 것을 보였고, PRIMM은 탐구(Investigate) 단계에 코드를 추적하고, 설명하고, 주석을 달고, 디버깅하는 활동을 넣었다(Sentance 등, 같은 글, §4). AI를 쓰는 학생들에게서는 이 연습이 빠지는 모습이 관찰된다. Hak 등의 연구에서 사전 설문에 참가자의 43%가 디버거를 쓴다고 답했지만 과제 중에 디버거를 쓴 사람은 없었고, 대부분이 컴파일 에러가 나자마자 LLM을 찾았다([Jade Hak 외, Observing Without Doing: Pseudo-Apprenticeship Patterns in Student LLM Use](https://doi.org/10.1145/3769994.3770027) (Koli Calling '25, 2025; 확인본: [arXiv:2510.04986v1](https://arxiv.org/abs/2510.04986v1) §5.1.2, §5.4.4)).
+
+::: {.callout-note title="최근 연구: 입문자들은 AI가 쓴 코드의 실제 동작 대신 의도된 동작을 예측했다"}
+Zi 등은 파이썬 입문 과목 하나만 마친 학생 32명에게 Code Llama가 미리 생성해 둔 함수를 보여 주고, 문제 설명에 따른 출력과 코드가 실제로 낼 출력을 적게 했다. 과제 160개 가운데 문제 설명에 따른 출력은 59.3%를 맞혔지만 코드의 출력은 32.5%만 맞혔고, 코드에 버그가 있으면 성공률이 유의하게 낮았다. 참가자 29명(90.6%)은 실제와 다른데도 문제 설명에서 적은 출력을 코드의 출력으로 적은 적이 있었다. 연구진은 학생들이 눈앞의 코드 대신 의도된 함수의 동작을 추론하는 경우가 많았다고 해석했고, 출력 예측은 이해를 대신 재는 지표일 뿐이라고 적었다([Yangtian Zi 외, "I Would Have Written My Code Differently": Beginners Struggle to Understand LLM-Generated Code](https://doi.org/10.1145/3696630.3731663) (FSE Companion '25, 2025; 확인본: [arXiv:2504.19037v1](https://arxiv.org/abs/2504.19037v1) §3.6, §5.1, §5.3, §6, §7)).
+
+출력 예측은 이 꼭지의 배정으로는 적용이지만, 이 연구가 드러낸 어려움은 의도된 동작과 실제 동작을 가려내는 데 있어 분석에 놓았다(저자의 해석). 사람이 쓴 코드와 비교한 실험은 아니다.
+:::
+
+::: {.callout-note collapse="true" title="현장 사례: 에러 메시지를 읽지 않게 되었다는 개발자"}
+12년 동안 코딩해 왔다고 밝힌 Namanyay Goel은 2025년 1월 블로그에 "이제는 에러 메시지를 읽지도 않고 그냥 복사해 붙여 넣는다"(I don’t even read error messages anymore, I just copy and paste them)고 썼다. 그는 일주일에 하루를 AI 없이 에러 메시지를 끝까지 읽고 코드를 처음부터 쓰는 날로 정했다. 그 자신이 AI 개발 도구를 만들고 있다고도 밝혔다([Namanyay Goel, AI is Creating a Generation of Illiterate Programmers](https://nmn.gl/blog/ai-illiterate-programmers) (게시: 2025-01-24; 확인: 2026-12-03)).
+:::
+
+### 평가: 기준을 세워 코드를 판정하는 일 {#sec-learning-from-ai-code-evaluate}
+
+::: {.callout-tip title="한눈에 보기: 평가"}
+| 교육이 써 온 방법 | AI가 대신하는 일 | 되찾는 활동 |
+|---|---|---|
+| 코드 검토 과제, 학생이 직접 쓰는 테스트 | 코드가 맞는지, 어느 쪽을 쓸지 판단해 준다 | 요구사항을 검사 기준으로 바꿔 판정한다 |
+
+이 단계를 건너뛰면 나타나는 모습: 안다고 착각한다
+:::
+
+::: {.callout-note title="코드 예시: AI가 준 두 반올림 함수 가운데 고르기"}
+적용 단계의 답변에서 AI는 사사오입이 필요하면 쓰라며 두 번째 함수도 주고, 괄호 안에 "점수가 음수가 아니라는 전제이며, 빈 리스트는 `ZeroDivisionError`가 납니다"라고 적었다.
+
+```python
+def average(scores):
+    return int(sum(scores) / len(scores) + 0.5)
+```
+
+| 입력 | 평균 | `round` 버전 | `+ 0.5` 버전 |
+|---|---|---|---|
+| `[80, 85]` | 82.5 | 82 | 83 |
+| `[80, 87]` | 83.5 | 84 | 84 |
+| `[-1, -1, 0]` | 약 −0.67 | −1 | 0 |
+| `[]` | 없음 | `ZeroDivisionError` | `ZeroDivisionError` |
+
+음수가 섞이면 `int()`가 소수점 아래를 0 쪽으로 버리는 탓에 두 함수가 다른 값을 낸다([Python Software Foundation, Built-in Functions](https://docs.python.org/3.13/library/functions.html#int) (Python 3.13, 「int」; 확인: 2026-12-03)). 어느 함수가 맞는지는 코드가 아니라 요구사항을 정하는 사람이 판단할 일이다. AI가 괄호 안에 적은 두 전제는 읽고 넘길 참고 사항이 아니라 그 판단에 필요한 검사 기준이다.
+:::
+
+::: {.callout-caution title="코드 밖에서: ChatGPT에게 판례가 진짜인지 물어본 변호사"}
+§14.2에서 본 Mata v. Avianca 사건에서 변호사들이 인용한 존재하지 않는 판결 여섯 건은 ChatGPT가 만들어 낸 것이었다. 변호사 한 명은 ChatGPT에게 Varghese가 진짜 판례인지, 다른 판례들은 가짜인지 물었고, ChatGPT는 법률 데이터베이스에서 찾을 수 있는 진짜 판례라고 답했다. 법원은 가짜 Varghese 판결문의 법리 분석을 "횡설수설"(gibberish)이라고 했다([미국 뉴욕 남부 연방지방법원, Mata v. Avianca, Inc., Opinion and Order on Sanctions](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0.pdf) (No. 22-cv-1461 (PKC), 2023-06-22, 11쪽, 15쪽, 19쪽)). 판정까지 AI에게 맡긴 사례다.
+:::
+
+평가는 오랫동안 교사의 일이었다. Lister와 Leaney는 2003년, 블룸의 의미에서 평가는 학생이 하는 활동이므로 학생에게 주어진 코드를 검토하게 하고 그 검토를 채점해야 한다고 적었다([Raymond Lister, John Leaney, First year programming: let all the flowers bloom](https://web.archive.org/web/20170705113020/http://www.crpit.com/confpapers/CRPITV20Lister.pdf) (ACE 2003, CRPIT 20, 221–230쪽, §1.1; 보관본)). Edwards는 2004년 학생이 코드와 함께 자기 테스트를 내게 하고 그 테스트의 품질까지 채점했다. 이렇게 과제를 낸 2003년 봄학기 학생 59명의 프로그램은 결과만으로 채점한 2001년 봄학기보다 1,000줄당 추정 결함 수가 약 45% 적었다(70.0개 대 38.3개). 무작위 배정이 아닌 학기 간 비교다([Stephen H. Edwards, Using software testing to move students from trial-and-error to reflection-in-action](https://doi.org/10.1145/971300.971312) (SIGCSE '04, 2004, 26–30쪽; 확인본: [2004-06-11 보관본](https://web.archive.org/web/20040611052258/http://web-cat.cs.vt.edu:80/grader/p179-Edwards.pdf) §4, §5, Table 1)).
+
+::: {.callout-note title="최근 연구: AI가 쓴 코드를 판단할 때 확신은 정확도를 따라가지 않았다"}
+Kaufman 등은 파이썬 프로그래머 86명에게 사람이 쓴 짧은 함수와 LLM이 생성한 검사문(사후 조건)을 보여 주고 검사문이 맞는지 판단하게 했다. 참가자들은 맞는 검사문의 73.9%를 맞다고 했지만 틀린 검사문은 49.0%만 틀렸다고 했다. 판단에 대한 확신은 0–5점 척도에서 3.98–4.14로 고르게 높았고, 검사문이 맞았는지도 참가자가 맞혔는지도 확신에 유의한 영향을 주지 않았다([Zhanna Kaufman 외, Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions](https://arxiv.org/abs/2607.08885v1) (arXiv:2607.08885v1, 게시: 2026-07-09, 동료 평가 전 사전 공개본, §3.1, §5, §6.1)).
+
+AI 코드 도우미를 쓴 참가자들이 덜 안전한 코드를 내고도 자기 답을 더 안전하다고 평가했다는 Perry 등의 실험도 같은 방향이며, 자세한 내용은 §14.2가 다룬다([Neil Perry 외, Do Users Write More Insecure Code with AI Assistants?](https://doi.org/10.1145/3576915.3623157) (CCS '23, 2023, 2785–2799쪽; 확인본: [arXiv:2211.03622v3](https://arxiv.org/abs/2211.03622v3) §4, §5, Figure 2)).
+:::
+
+### 창안: 빈 화면에서 계획하고 만드는 일 {#sec-learning-from-ai-code-create}
+
+::: {.callout-tip title="한눈에 보기: 창안"}
+| 교육이 써 온 방법 | AI가 대신하는 일 | 되찾는 활동 |
+|---|---|---|
+| 프로젝트, 빈 화면에서 프로그램 짜기 | 요청 한 문장으로 프로그램 전체를 만들어 준다 | 코드를 덮고 처음부터 다시 짠다 |
+
+이 단계를 건너뛰면 나타나는 모습: 떠올리지 않는다
+:::
+
+창안의 코드 예시는 앞의 [창안 단계](#sec-learning-from-ai-code-step-create)에서 보았다. 덮고 다시 짠 단어 세기 함수는 문장부호를 빼는 일을 빠뜨렸고, 원래 코드와 같은 입력으로 비교해야 그 사실이 드러났다.
+
+::: {.callout-caution title="코드 밖에서: AI가 만든 추천 도서 목록의 15권 중 10권이 없는 책이었다"}
+2025년 5월 18일 시카고 선타임스에 실린 여름 특별 섹션의 추천 도서 목록에는 작가 15명의 책 15권이 있었는데, 그중 10권의 제목과 소개가 지어낸 것이었다. King Features가 공급한 이 섹션을 쓴 프리랜서는 AI 프로그램이 내놓은 목록을 그대로 다시 실었다며 "100% 내 잘못"이라고 말했다([Dan Mihalopoulos, Syndicated content in Sun-Times special section included AI-generated misinformation](https://chicago.suntimes.com/news/2025/05/20/syndicated-content-sunday-print-sun-times-ai-misinformation) (Chicago Sun-Times, 2025-05-20); [Melissa Bell, Lessons (and an apology) from the Sun-Times CEO on that AI-generated book list](https://chicago.suntimes.com/opinion/2025/05/29/lessons-apology-from-sun-times-ceo-ai-generated-book-list) (Chicago Sun-Times, 2025-05-29)).
+:::
+
+창안을 훈련하는 오래된 방법은 학생이 스스로 목적을 세워 무언가를 만드는 프로젝트다. Kilpatrick은 1918년 목적 있는 활동을 교육의 단위로 삼자고 하면서, 생각이나 계획을 바깥의 형태로 구현하는 프로젝트에 대해서는 목적 세우기, 계획, 실행, 판단을 제안된 단계로 들고 학생이 될 수 있는 한 각 단계를 스스로 밟아야 한다고 적었다([William H. Kilpatrick, The Project Method](https://archive.org/details/sim_teachers-college-record_1918-09_19_4) (Teachers College Record 19(4), 1918, 319–335쪽 중 320쪽, 332–333쪽)). 프로그래밍 입문 과목에서 빈 화면에서 프로그램을 짜는 일은 이런 창안의 목표였지만, 앞의 McCracken 등의 조사는 그 목표에 이르지 못한 학생이 많음을 보였다.
+
+처음부터 짜게 하는 것과 있는 프로그램을 완성하게 하는 것을 비교한 연구도 있다. van Merriënboer는 고등학생 지원자 57명을 비슷하게 짝지은 두 집단으로 나눠, 열 번의 수업 동안 기존 프로그램을 고치고 확장하는 완성 전략과 새 프로그램을 설계하고 짜는 생성 전략을 비교했다. 초록에 따르면 완성 집단이 프로그램을 짜는 능력에서 앞섰지만 프로그램을 해석하는 능력에는 차이가 없었고, van Merriënboer는 정형화된 코드 틀을 쓸 수 있게 된 것이 그 틀의 작동을 이해했다는 뜻은 아닐 수 있다고 적었다([Jeroen J. G. van Merriënboer, Strategies for programming instruction in high school: Program completion vs. program generation](https://doi.org/10.2190/4NK5-17L7-TWQV-1EHL) (Journal of Educational Computing Research 6(3), 1990, 265–285쪽, 초록)).
+
+<!-- [저자 확인 필요] van Merriënboer 1990은 본문을 구하지 못해 초록만 확인했다. 본문을 확인하거나, 초록 기반임을 유지할지 정한다. -->
+
+::: {.callout-note title="최근 연구: 계획을 물어도 완성된 코드가 돌아왔고, 학생들은 그것을 받아 썼다"}
+Hak 등은 평소 LLM을 쓰는 미국 서던캘리포니아대학교의 입문 과목 학생 14명이 C++ 과제 세 개를 푸는 과정을 화면 녹화로 관찰했다. 참가자의 79%가 한 번 이상 과제 전체의 풀이를 요청했고(문제 설명을 통째로 붙여 넣는 암묵적 요청 포함), 알고리즘이나 계획만 물어도 LLM은 요청하지 않은 완성된 구현을 자주 내놓았다. 게임 아이디어를 물었다가 완성된 게임을 받은 한 참가자는 "그냥 게임 전체를 줬다. 예상하지 못했지만 이미 다 되어 있어서 대부분 그대로 썼다"(It just gave me a full game. I wasn't expecting that, but I used most of it because it was already done.)고 말했다. 연구진은 전문가 수준의 풀이를 열심히 들여다보면서도 혼자 푸는 단계로 넘어가지 않는 모습을 '유사 도제'(pseudo-apprenticeship)라고 불렀다. 학습 결과는 재지 않은 관찰 연구다(Hak 등, 같은 글, §3.2.2, §5.2.4, §5.3.1, §6, §7).
+:::
+
+::: {.callout-note collapse="true" title="현장 사례: 직접 만들어 보라고 권하는 프로그래밍 학습 서비스"}
+매년 12월 프로그래밍 퍼즐을 내는 Advent of Code는 퍼즐을 AI로 풀어야 하느냐는 물음에 "No. If you send a friend to the gym on your behalf, would you expect to get stronger?"(아니다. 친구를 대신 헬스장에 보내면 당신이 강해지겠는가?)라고 답한다([Eric Wastl, Advent of Code: About](https://adventofcode.com/2025/about) (「Should I use AI to solve Advent of Code puzzles?」; 확인: 2026-12-03)). Git, Redis 같은 도구를 처음부터 다시 만들어 보는 과제를 내는 CodeCrafters는 AI를 금지하지 않지만, 도구를 부리는 것과 도구에 실려 가는 것의 차이를 알라고 적는다([CodeCrafters, Philosophy](https://codecrafters.io/philosophy) (확인: 2026-12-03)). 저자는 두 곳 어디에서도 이 방침의 학습 효과를 잰 자료를 찾지 못했다.
+:::
+
+::: {.callout-note collapse="true" title="반대 방향의 사례: AI가 나온 뒤 바둑 기사들의 새로운 수가 늘었다"}
+바둑은 코드가 아니지만, 사람이 AI의 결과물로 배운 과정을 대규모 기록으로 잰 분야다. Shin, Kim, van Opheusden, Griffiths는 1950년부터 2021년까지 프로 기사들이 둔 약 586만 수(각 대국의 처음 60수)를 바둑 AI KataGo로 평가했다. 2016–2017년 초인적 AI가 등장한 뒤 사람의 수의 질이 높아졌고, 기보 역사에 없던 새로운 수가 더 자주 나왔다([Minkyu Shin, Jin Kim, Bas van Opheusden, Thomas L. Griffiths, Superhuman artificial intelligence can improve human decision-making by increasing novelty](https://doi.org/10.1073/pnas.2214840120) (PNAS 120(12), 2023, e2214840120; 확인본: [PMC10041097](https://pmc.ncbi.nlm.nih.gov/articles/PMC10041097/) 초록, 「Results」, 「Discussion」)). 보충 자료에 따르면 처음 여덟 수가 1950–2000년의 기보에 없던 대국의 비율은 초인적 AI 이전인 2015년 63%에서 이후인 2018년 88%로 올랐다([보충 자료](https://pmc.ncbi.nlm.nih.gov/articles/instance/10041097/bin/pnas.2214840120.sapp.pdf) Fig. S1). 등장 전후를 비교한 관찰 연구이며, 인과의 고리를 하나씩 확인하는 일은 연구진이 후속 과제로 남겼다. 한국 기사들을 분석한 이전 연구는 AI의 후보 수와 승률을 보여 주는 프로그램이 나온 뒤에 기사들의 수가 AI에 크게 가까워졌다고 보고했다([Minkyu Shin, Jin Kim, Minkyung Kim, Human Learning from Artificial Intelligence: Evidence from Human Go Players' Decisions after AlphaGo](https://escholarship.org/uc/item/6q05n7pz) (Proceedings of the Annual Meeting of the Cognitive Science Society 43, 2021, 1795–1801쪽)). 두 연구를 함께 읽으면 AI의 이유를 따라간 사람들이 흉내에 그치지 않고 새로운 수를 시도했을 수 있다(저자의 해석).
+:::
+
+## 여러 단계를 함께 본 실험 {#sec-learning-from-ai-code-studies}
+
+학습자에게 단계를 되돌려 주는 방법을 직접 비교한 실험도 있다. Kazemitabaar 등은 AI가 쓴 코드를 그대로 가져다 쓰는 대신 학습자가 무언가를 하게 만드는 기법 일곱 가지를 설계하고, 자료구조 과목을 듣는 학부생 82명에게 GPT-4가 미리 만든 답으로 파이썬의 스택과 큐 과제를 풀게 했다([Majeed Kazemitabaar 외, Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning](https://doi.org/10.1145/3708359.3712104) (IUI '25, 2025; 확인본: [arXiv:2410.08922v1](https://arxiv.org/abs/2410.08922v1) §3, §4.1–§4.2)).
+
+| 기법 | 학습자가 하는 일 | 논문이 붙인 단계 |
+|---|---|---|
+| Baseline | 생성된 코드와 설명을 그대로 쓴다 | 없음 |
+| Guided-Write-Over | 각 표현의 역할 설명을 보며 코드를 한 줄씩 따라 입력한다 | 기억 |
+| Solve-Code-Puzzle | 뒤섞인 코드 줄을 바른 순서와 들여쓰기로 맞춘다 | 분석 |
+| Verify-and-Review | AI가 일부러 넣은 오류를 찾아 고친다 | 평가 |
+| Interactive-Pseudo-Code | AI가 준 의사코드를 보고 직접 구현한다 | 이해 |
+| Explain-before-Usage | 코드 각 부분에 관한 질문에 답한다 | 이해 |
+| Lead-and-Reveal | 단계마다 필요한 동작을 먼저 고르거나 답하면 해당 줄이 공개된다 | 창안 |
+| Trace-and-Predict | 입력 하나로 코드를 한 줄씩 따라가며 변수 값을 예측한다 | 적용 |
+
+연구진도 기법마다 블룸의 단계를 붙였고(같은 글 §3), 기법들이 단계에 깔끔하게 나뉜다는 뜻은 아니라고 적었다. 실행을 따라가는 Trace-and-Predict를 적용에 놓은 것은 이 꼭지와 같다. 이 꼭지는 Parsons 퍼즐을 원래 설계 목적에 따라 기억에 놓았으므로, 같은 형식의 Solve-Code-Puzzle에서만 배정이 다르다. AI 없이 푼 사후 과제 점수는 Lead-and-Reveal이 평균 58.3점으로 가장 높았고 Baseline은 31.5점이었지만, 일곱 번 비교한 것을 고려한 유의 기준 0.007에 못 미쳤고(p = .058), 기법을 셋으로 줄인 두 번째 연구(42명)에서도 차이는 유의하지 않았다. 연구진은 첫 연구의 참가자 수가 검정력에 부족했다고 보았다. 사후 과제는 훈련과 같은 날 치렀다(같은 글 §4.2.2, §4.3, §5, §6.2, §6.3, §7.1). §14.2가 소개한 대로 논문 초록은 Lead-and-Reveal을 가장 효과적인 기법으로 꼽았다. 다만 점수 차이는 위의 유의 기준을 넘지 못했다.
+
+AI를 쓰며 낯선 파이썬 라이브러리를 익힌 개발자 52명의 실험에서도, AI를 쓴 집단 안에서 개념을 묻거나 코드를 받은 뒤 이해를 위한 질문을 이어 간 사람들은 퀴즈 점수가 높았고, 코드 작성이나 디버깅을 통째로 맡긴 사람들은 낮았다([Judy Hanwen Shen, Alex Tamkin, How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245v3) (arXiv:2601.20245v3, 게시: 2026-11-23, §4.1, §4.3, §5.2, §6)). 유형마다 2–7명인 사후 분류이며, 실험의 전체 결과는 §14.2가 다룬다. 저자는 이를 이해를 붙든 사람과 창안(코드 작성)과 분석(디버깅)을 통째로 맡긴 사람의 차이로 읽는다.
+
+<!-- 2026-12-04 저자 결정, 2026-12-06 확인: Shen과 Tamkin 2026, Perry 등 2023, Lister 등과 Lopez 등의 읽기 연구는 §14.2가 다루므로 §14.3은 한두 문장과 교차 참조만 둔다. v3는 앞선 판과 Anthropic 소개 글의 17%를 15.4%로 고쳤다. -->
+
+연구 전체를 모은 결과도 아직 뚜렷하지 않다. Maier 등의 메타분석에서 학습 결과를 잰 10개 연구, 1,069명을 합친 효과 크기는 g = 0.14였고, 95% 신뢰구간이 −0.18에서 0.47까지로 0을 포함했다. 평가 때 AI를 쓸 수 없던 연구들만 모으면 g = −0.06이었다([Sebastian Maier 외, A meta-analysis of the effect of generative AI on productivity and learning in programming](https://arxiv.org/abs/2605.04779v1) (arXiv:2605.04779v1, 2026, 동료 평가 전 사전 공개본, 「Results」, Table 2)). 이 꼭지가 단계마다 제안한 활동은 AI 이전 연구의 원리를 AI가 쓴 코드에 옮긴 것이며, 그 효과를 따로 확인한 실험은 아직 찾지 못했다.
+
+## 단계를 남기도록 설계한 도구와 수업 {#sec-learning-from-ai-code-designs}
+
+앞의 실험들은 AI가 단계를 건너뛰게 만드는 모습을 주로 보여 준다. 그렇다고 AI를 쓰면 배움이 줄어든다고만 볼 수는 없다. AI 회사와 교수자, 개발자 들은 AI가 답을 늦게 주고 학습자에게 한 단계를 남기도록 도구와 수업을 바꾸고 있고, 그렇게 설계한 몇몇 곳에서는 학습 결과가 좋아졌다는 실험도 나왔다.
+
+### 도구와 수업이 바뀌고 있다 {#sec-learning-from-ai-code-designs-tools}
+
+AI 회사들은 2025년에 공부용 모드를 잇달아 내놓았다. Anthropic은 4월 대학용 Claude에 답을 주는 대신 학생의 추론 과정을 이끄는 Learning mode를 넣었다([Anthropic, Introducing Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education) (게시: 2025-04-02; 확인: 2026-12-05)). OpenAI는 7월 소크라테스식 질문과 힌트, 스스로 돌아보게 하는 질문으로 답 대신 이해를 이끄는 ChatGPT의 study mode를 냈다([OpenAI, Introducing study mode in ChatGPT](https://openai.com/index/chatgpt-study-mode/) (게시: 2025-07-29; 확인: 2026-12-05)). Google은 8월 Gemini에 질문과 단계별 풀이로 이끄는 Guided Learning을 더했다([Google, Guided Learning in Gemini: From answers to understanding](https://blog.google/products-and-platforms/products/education/guided-learning/) (게시: 2025-08-06; 확인: 2026-12-05)). Anthropic과 OpenAI는 모델 버전을 밝히지 않았고, Google은 학습용으로 조정한 LearnLM의 기능을 Gemini 2.5에 넣어 Guided Learning을 만들었다고 적었다. OpenAI는 출시 글에서 study mode가 맞춤 시스템 지시로 만들어져 대화마다 동작이 일정하지 않고 실수가 있을 수 있다고 적었다.
+
+이런 모드 자체의 학습 효과를 잰 공개 자료로는 OpenAI가 낸 예비 결과만 찾았다. 신경과학과 미시경제학 시험을 준비하는 대학생 300여 명을 무작위로 나눈 연구에서, 대조 집단은 AI 없이 검색과 동영상 같은 기존 온라인 자료로 공부했다. 미시경제학은 study mode를 쓸 수 있게 배정된 집단의 시험 점수가 대조 집단보다 약 15% 높았고, 신경과학은 차이의 방향은 같았지만 대조 집단과 구별되지 않았다([OpenAI, Understanding AI and learning outcomes](https://openai.com/index/understanding-ai-and-learning-outcomes/) (게시: 2026-03-04; 확인: 2026-12-05)). 회사가 자기 제품을 잰 결과이고, 분석이 끝나기 전에 공개한 예비 결과다.
+
+개발 도구에도 같은 방향의 기능이 있다. Claude Code의 Learning 출력 스타일은 여러 방법이 가능한 설계 결정을 만나면 코드에 `TODO(human)` 표시를 남기고 사용자가 몇 줄을 직접 쓰도록 멈춘다([Anthropic, Output styles](https://code.claude.com/docs/en/output-styles) (Claude Code Docs, 「Learning」; 확인: 2026-12-03; Claude Code 2.1.334)). 창안의 일부를 학습자에게 돌려주는 방식으로 볼 수 있지만(저자의 해석), 문서는 스타일이 특정 동작을 항상 보장하지는 않는다고 적고 있고 학습 효과를 잰 연구는 찾지 못했다. 도구가 비워 둔 자리를 언제 직접 채우고 언제 AI에게 맡길지는 숙련도에 따라 달라지며, 그 기준은 §14.4가 다룬다.
+
+교수자들은 수업용 AI 도우미의 답에서 코드를 빼는 쪽을 택했다. Liffiton 등이 만든 CodeHelp는 학생의 질문마다 "응답에 예시 코드를 쓰지 말아 달라"(Please do not write any example code in your response)는 문장을 덧붙인다. 언어 모델이 요청과 달리 완성된 답을 주는 쪽으로 강하게 기운다고 보아, 답을 두 개 만들어 코드가 없는 쪽을 고르고, 그래도 코드가 남으면 코드를 지우고 할 일만 설명하도록 다시 고쳐 쓰게 한다. 학생 52명이 듣는 1학년 컴퓨터, 데이터과학 과목에서 12주 동안 쓴 뒤 설문에 답한 45명 중 95%가 다른 컴퓨터과학 과목에서도 쓰고 싶다고 했고, 63%가 수업 내용을 배우는 데 도움이 되었다고 답했다([Mark Liffiton, Brad Sheese, Jaromir Savelka, Paul Denny, CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes](https://doi.org/10.1145/3631802.3631830) (Koli Calling '23, 2023; 확인본: [arXiv:2308.06921](https://arxiv.org/abs/2308.06921) §3, §5)).
+
+Kazemitabaar 등의 CodeAid는 학생의 틀린 코드를 고쳐 주는 대신 고칠 곳과 의사코드를 보여 준다. 연구진은 의사코드를 코드를 그대로 드러내지 않으면서 실제 코드로 넘어가는 다리로 넣었다고 설명한다. 700명이 넘게 듣는 C 프로그래밍 과목에서 12주 동안 학생 372명이 8,132번 질문했고, 면담한 교수자 한 명은 CodeAid를 직접 답을 주는 대신 학생이 비판적으로 생각하게 하는 "훌륭한 조교"(excellent TA)에 빗댔다. 반면 두 도구를 모두 써 본 학생들은 C의 개념을 배우는 데는 ChatGPT가 더 도움이 되었다고 답했다([Majeed Kazemitabaar, Runlong Ye, Xiaoning Wang, Austin Z. Henley, Paul Denny, Michelle Craig, Tovi Grossman, CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs](https://doi.org/10.1145/3613904.3642773) (CHI '24, 2024; 확인본: [arXiv:2401.11314](https://arxiv.org/abs/2401.11314) 초록, §4, §5.1.1, §6.1, §6.3.6, §7.1.1)). CodeHelp와 CodeAid 모두 설문과 사용 기록을 분석했고, 대조 집단과 시험 점수를 비교하지는 않았다.
+
+개인도 각자의 규칙을 만든다. 앞에서 본 David Heinemeier Hansson은 API를 찾거나 초안을 받는 데는 AI를 쓰되 타이핑은 직접 하기로 했고, Namanyay Goel은 일주일에 하루를 AI 없이 에러 메시지를 끝까지 읽고 코드를 처음부터 쓰는 날로 정했다.
+
+### 학습 결과를 잰 실험 {#sec-learning-from-ai-code-designs-results}
+
+학습 결과를 잰 실험도 있다. 설계 요소만 바꿔 비교한 것은 적용 단계에서 본 Bastani 등의 실험이다. 제약 없는 도우미(GPT Base)를 쓴 학생들과 달리, 힌트를 주도록 만든 도우미(GPT Tutor)를 쓴 학생들의 시험 점수는 대조 집단과 통계적으로 구별되지 않았다. 아래의 나머지 실험은 그런 설계를 담은 수업이나 도구 전체의 효과를 쟀다.
+
+Kestin 등은 2023년 가을 하버드대학교의 생명과학 전공자용 물리 입문 과목에서, 같은 학생들이 두 주제 중 하나는 교실의 능동 학습 수업으로, 다른 하나는 직접 만든 AI 튜터(GPT-4-0613 기반)로 배우게 하는 교차 설계 실험을 했다. 튜터의 지시문에는 "한 번에 한 단계만 알려 주고, 전체 풀이를 한 메시지에 주지 말라"(Only give away ONE STEP AT A TIME, DO NOT give away the full solution in a single message)는 제약이 들어 있었다. 분석에 포함된 194명의 사전 시험 대비 학습 향상(중앙값)은 AI 튜터로 배운 쪽이 교실 수업보다 두 배 넘게 컸고, AI 튜터로 공부한 시간의 중앙값은 49분이었다([Greg Kestin, Kelly Miller, Anna Klales, Timothy Milbourne, Gregorio Ponti, AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting](https://doi.org/10.1038/s41598-025-97652-6) (Scientific Reports 15, 2025, 17458; 「Results」, 「Methods」, 보충 자료의 튜터 지시문)). 다만 학생이 답을 달라고 고집하면 알려 주도록 되어 있었고, 배운 직후에 본 시험으로 잰 결과다.
+
+코딩에서는 Kazemitabaar 등의 2023년 실험이 있다. 텍스트로 프로그래밍해 본 경험이 없는 10–17세 69명이 파이썬 과제 45개를 풀었고, 절반은 OpenAI Codex로 코드를 만들 수 있었다. 과제마다 뒤에 AI 없이 코드를 고치는 과제를 두었다. Codex 집단은 코드 작성 과제의 정답 점수가 1.8배 높았고, 뒤이은 수정 과제의 성적은 떨어지지 않았다. 일주일 뒤 AI 없이 본 시험에서도 Codex 집단의 평균은 작성 과제 59.1% 대 49.8%, 수정 과제 47.5% 대 34.8%로 높았지만, 두 차이 모두 통계적으로 유의하지는 않았다([Majeed Kazemitabaar, Justin Chow, Carl Ka To Ma, Barbara J. Ericson, David Weintrop, Tovi Grossman, Studying the effect of AI Code Generators on Supporting Novice Learners in Introductory Programming](https://doi.org/10.1145/3544548.3580919) (CHI '23, 2023; 확인본: [arXiv:2302.07427v1](https://arxiv.org/abs/2302.07427v1) 초록, §4, §5.1–§5.2)). AI 없이 고치는 과제가 학습자에게 분석 단계를 남겨 둔 셈이다(저자의 해석).
+
+코드 밖에서는 세계은행 연구진의 나이지리아 실험이 있다. 2024년 6–7월 베닌시티의 공립 고등학교 1학년 학생들이 6주 동안 방과 후에 90분짜리 영어 수업 12번을 들으며, 교사의 안내를 받아 Microsoft Copilot(당시 GPT-4 기반)과 대화했다. 처음 주는 프롬프트와 제안 프롬프트에는 인출 연습과 정교화 질문 같은 학습 원리를 넣었다. 무작위로 나눈 비교 집단보다 영어 점수가 0.24 표준편차 높았고, 연구진은 이를 평소 학교 교육 1.5년에 해당한다고 추산했다([Martín De Simone, Federico Tiberti, Maria Barron Rodriguez, Federico Manolio, Wuraola Mosuro, Eliot Jolomi Dikoru, From Chalkboards to Chatbots: Evaluating the Impact of Generative AI on Learning Outcomes in Nigeria](https://documents.worldbank.org/curated/en/099548105192529324) (World Bank Policy Research Working Paper 11125, 2025; 확인본: 2025년 12월 개정판, §2–§4)). 비교 집단은 추가 수업 없이 평소 학교 수업만 들었으므로 AI의 효과와 늘어난 수업 시간의 효과를 완전히 나눌 수는 없다. 연구진은 시간만의 효과는 아니라고 보면서도, 이를 가르는 후속 연구가 필요하다고 적었다.
+
+::: {.callout-tip title="단계를 남기는 설계와 근거의 종류"}
+| 설계 | 학습자에게 남기는 단계(저자의 해석) | 근거 |
+|---|---|---|
+| AI 회사들의 공부 모드 | 이해, 적용 | 회사의 예비 실험, 두 과목 중 한 과목에서만 차이 |
+| Claude Code의 Learning 스타일 | 창안 | 잰 연구를 찾지 못함 |
+| CodeHelp: 코드를 지운 답 | 분석 | 설문(다른 컴퓨터과학 과목에서도 쓰고 싶다 95%) |
+| CodeAid: 코드 대신 의사코드 | 분석, 창안 | 설문, 사용 기록, 면담 |
+| 한 번에 한 단계만 알려 주는 물리 튜터 | 적용 | 교차 설계 실험, 학습 향상 두 배 이상 |
+| 힌트를 주도록 만든 수학 도우미 | 적용 | 비교 실험, 시험 점수가 대조 집단과 구별되지 않음 |
+| 코드를 만든 뒤 AI 없이 고치는 과제 | 분석 | 비교 실험, 일주일 뒤 시험에서 뒤지지 않음 |
+| 인출 연습을 넣은 영어 수업 프롬프트 | 기억, 이해 | 비교 실험, 영어 +0.24 표준편차 |
+
+공통점은 답을 늦게 주고 한 단계를 학습자에게 남긴다는 점이다(저자의 해석). 설계 요소만 바꿔 비교한 것은 Bastani 등의 실험뿐이고, 나머지 실험은 그 설계를 담은 개입 전체의 효과를 쟀다. 좋은 결과를 보고한 실험도 대부분 배운 직후나 수업 기간의 결과라서 효과가 오래가는지는 알 수 없고, 이 꼭지가 단계마다 제안한 활동 자체를 잰 것도 아니다.
+:::
+
+## 훈련의 비용과 남은 문제 {#sec-learning-from-ai-code-limits}
+
+단계를 되돌려 밟는 데는 시간이 든다. Kazemitabaar 등의 2025년 논문에 실린 두 번째 연구에서 훈련 과제를 마치는 데 Lead-and-Reveal은 Baseline보다 1.82배, Trace-and-Predict는 2.66배 오래 걸렸다(Kazemitabaar 등 2025, §6.4, §6.7). 마감이 있는 일에서 모든 코드에 여섯 단계를 밟기는 어렵다. 저자는 다음에 혼자 짜거나 고쳐야 할 코드, 처음 보는 개념이 들어 있는 코드부터 적용하기를 제안한다. 이 기준도 실험으로 확인한 것은 아니다.
+
+AI의 설명과 결과물이 틀릴 수 있다는 점도 남는다(§9.1). 이해 단계를 AI의 설명을 읽는 일로 줄이면, 설명을 적어 보기 전의 Rozenblit와 Keil의 참가자들처럼 안다고 착각하기 쉽다.
+
+::: {.callout-warning title="근거의 두께는 단계마다 다르다"}
+기억과 적용에는 AI를 쓴 집단과 쓰지 않은 집단을 비교한 실험(Bergh 등, Bastani 등)이 있고, 평가에는 판정의 정확도와 확신을 잰 실험(Kaufman 등, Perry 등)이 있다. 이해, 분석, 창안의 최근 근거는 대화 기록이나 화면 녹화를 분석한 관찰 연구가 중심이다. 코드 밖의 사례는 사전 공개본인 실험(Kosmyna 등), 방송사들의 평가 보고서(EBU와 BBC), 관찰 연구(Budzyń 등), 현장 실험(Dell'Acqua 등), 법원 결정, 언론 보도로 근거의 종류가 제각각이고, 코드를 배우는 상황에 그대로 옮길 수 없다. 단계를 남기도록 설계한 도구와 수업의 좋은 결과도 대부분 단기 실험이거나 설문이다. 어느 단계에서든 이 꼭지가 제안한 되찾는 활동의 효과를 AI를 쓰는 환경에서 따로 잰 실험은 찾지 못했다.
+:::
+
+AI가 코드를 대신 쓰는 환경에서 배우려면, 코드를 받은 뒤 학습자가 할 일을 따로 남겨 두어야 한다. 교육이 한 세기 넘게 단계마다 만들어 온 훈련법은 AI가 대신할 수 있는 바로 그 일들을 학습자에게 시키는 방법이었다. 학습자가 당장 할 수 있는 확인은, 덮고 다시 짠 코드가 같은 입력에서 원래 코드와 같은 결과를 내는지 보는 것이다.
+
+## 참고문헌 {.unnumbered}
+
+1. [Randal E. Bryant, David R. O'Hallaron, Computer Systems: A Programmer's Perspective, 3rd ed., Preface](https://csapp.cs.cmu.edu/3e/pieces/preface3e.pdf) (Pearson, 2016, xix–xxxiv쪽).
+2. [Andrej Karpathy, X 게시물](https://x.com/karpathy/status/2015883857489522876) (게시: 2026-01-26 UTC; 확인: 2026-12-03).
+3. [Python Software Foundation, re: Regular expression operations](https://docs.python.org/3.13/library/re.html) (Python 3.13; 확인: 2026-12-03).
+4. [Python Software Foundation, collections: Container datatypes](https://docs.python.org/3.13/library/collections.html) (Python 3.13; 확인: 2026-12-03).
+5. [Benjamin S. Bloom (편), Max D. Engelhart, Edward J. Furst, Walker H. Hill, David R. Krathwohl, Taxonomy of Educational Objectives, Handbook I: Cognitive Domain](https://archive.org/details/dli.scoerat.2835taxonomyofeducationalobjectivestheclassificationofeducational) (David McKay, 1956; 확인본: archive.org 스캔(1963년 재판)).
+6. [David R. Krathwohl, A Revision of Bloom's Taxonomy: An Overview](https://doi.org/10.1207/s15430421tip4104_2) (Theory Into Practice 41(4), 2002, 212–218쪽).
+7. [Michael McCracken, Vicki Almstrum, Danny Diaz, Mark Guzdial, Dianne Hagan, Yifat Ben-David Kolikant, Cary Laxer, Lynda Thomas, Ian Utting, Tadeusz Wilusz, A multi-national, multi-institutional study of assessment of programming skills of first-year CS students](https://doi.org/10.1145/572139.572181) (SIGCSE Bulletin 33(4), 2001, 125–180쪽; 확인본: [저자 원고](https://kar.kent.ac.uk/13514/)).
+8. [Raymond Lister 외, A multi-national study of reading and tracing skills in novice programmers](https://doi.org/10.1145/1044550.1041673) (ITiCSE-WGR '04, 2004, 119–150쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/4126)).
+9. [Mike Lopez, Jacqueline Whalley, Phil Robbins, Raymond Lister, Relationships between reading, tracing and writing skills in introductory programming](https://doi.org/10.1145/1404520.1404531) (ICER '08, 2008, 101–112쪽; 확인본: [저자 공개본](https://opus.lib.uts.edu.au/handle/10453/10806)).
+10. [Irene Lee, Fred Martin, Jill Denner, Bob Coulter, Walter Allan, Jeri Erickson, Joyce Malyn-Smith, Linda Werner, Computational thinking for youth in practice](https://doi.org/10.1145/1929887.1929902) (ACM Inroads 2(1), 2011, 32–37쪽; 초록만 확인).
+11. [Sue Sentance, Jane Waite, Maria Kallia, Teaching computer programming with PRIMM: a sociocultural perspective](https://doi.org/10.1080/08993408.2019.1608781) (Computer Science Education 29(2–3), 2019, 136–176쪽; 확인본: [저자 원고](https://qmro.qmul.ac.uk/xmlui/handle/123456789/57800)).
+12. [OpenAI, ChatGPT: Optimizing Language Models for Dialogue](https://openai.com/index/chatgpt/) (게시: 2022-11-30; 확인본: [2022-11-30 보관본](https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/)).
+13. [Jacqueline L. Whalley, Raymond Lister, Errol Thompson, Tony Clear, Phil Robbins, P. K. Ajith Kumar, Christine Prasad, An Australasian study of reading and comprehension skills in novice programmers, using the Bloom and SOLO taxonomies](https://opus.lib.uts.edu.au/handle/10453/5050) (ACE 2006, CRPIT 52, 2006, 243–252쪽).
+14. [Colin G. Johnson, Ursula Fuller, Is Bloom's taxonomy appropriate for computer science?](https://doi.org/10.1145/1315803.1315825) (Koli Calling 2006, 120–123쪽; 확인본: [저자 공개본](https://kar.kent.ac.uk/14605/)).
+15. [Python Software Foundation, datetime: Basic date and time types](https://docs.python.org/3.13/library/datetime.html) (Python 3.13; 확인: 2026-12-03).
+16. [Nataliya Kosmyna, Eugene Hauptmann, Ye Tong Yuan, Jessica Situ, Xian-Hao Liao, Ashly Vivian Beresnitzky, Iris Braunstein, Pattie Maes, Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task](https://arxiv.org/abs/2506.08872v2) (arXiv:2506.08872v2, 게시: 2025-12-31, 사전 공개본).
+17. [Romiett Stevens, The Question as a Measure of Efficiency in Instruction](https://archive.org/details/questionasmeasur00stevuoft) (Teachers College, Columbia University, Contributions to Education 48, 1912).
+18. [Dale Parsons, Patricia Haden, Parson's programming puzzles: a fun and effective learning tool for first programming courses](https://web.archive.org/web/20220615123419/https://crpit.scem.westernsydney.edu.au/confpapers/CRPITV52Parsons.pdf) (ACE 2006, CRPIT 52, 157–163쪽; 보관본).
+19. [Henry L. Roediger III, Jeffrey D. Karpicke, Test-enhanced learning: Taking memory tests improves long-term retention](https://doi.org/10.1111/j.1467-9280.2006.01693.x) (Psychological Science 17(3), 2006, 249–255쪽).
+20. [Christian Bergh, Benjamin Tag, Alexandra Vassar, Jake Renzella, Your Programming Students' Cognition with ChatGPT: Higher Performance, Lower Retention, and Reduced Ownership](https://arxiv.org/abs/2609.21194v1) (arXiv:2609.21194v1, 게시: 2026-09-18, 사전 공개본).
+21. [Lex Fridman, DHH: Future of Programming, AI, Ruby on Rails, Productivity & Parenting](https://lexfridman.com/dhh-david-heinemeier-hansson-transcript/) (Lex Fridman Podcast #474 녹취록; [YouTube](https://www.youtube.com/watch?v=vagyIcmIGOQ) 공개: 2025-07-12; 확인: 2026-12-03).
+22. [Python Software Foundation, The Python Language Reference: Compound statements](https://docs.python.org/3.13/reference/compound_stmts.html) (Python 3.13; 확인: 2026-12-03).
+23. [James Fletcher, Dorien Verckist, News Integrity in AI Assistants: An international PSM study](https://www.ebu.ch/files/live/sites/ebu/files/Publications/MIS/open/EBU-MIS-BBC_News_Integrity_in_AI_Assistants_Report_2025.pdf) (EBU와 BBC, 2025년 10월; 확인: 2026-12-03).
+24. [Michelene T. H. Chi, Miriam Bassok, Matthew W. Lewis, Peter Reimann, Robert Glaser, Self-explanations: How students study and use examples in learning to solve problems](https://doi.org/10.1207/s15516709cog1302_1) (Cognitive Science 13(2), 1989, 145–182쪽).
+25. [Leonid Rozenblit, Frank Keil, The misunderstood limits of folk science: an illusion of explanatory depth](https://doi.org/10.1207/s15516709cog2605_1) (Cognitive Science 26(5), 2002, 521–562쪽; 확인본: [PMC3062901](https://pmc.ncbi.nlm.nih.gov/articles/PMC3062901/)).
+26. [Christian Rahe, Walid Maalej, How Do Programming Students Use Generative AI?](https://doi.org/10.1145/3715762) (Proceedings of the ACM on Software Engineering 2(FSE), 2025, FSE045; 확인본: [arXiv:2501.10091v2](https://arxiv.org/abs/2501.10091v2)).
+27. [Python Software Foundation, Built-in Functions](https://docs.python.org/3.13/library/functions.html) (Python 3.13; 확인: 2026-12-03).
+28. [Krzysztof Budzyń 외, Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study](https://doi.org/10.1016/S2468-1253%2825%2900133-5) (Lancet Gastroenterology & Hepatology 10(10), 2025, 896–903쪽; 확인본: [PubMed 초록](https://pubmed.ncbi.nlm.nih.gov/40816301/), [저자 원고](https://wrap.warwick.ac.uk/id/eprint/191005/)).
+29. [John Sweller, Graham A. Cooper, The use of worked examples as a substitute for problem solving in learning algebra](https://doi.org/10.1207/s1532690xci0201_3) (Cognition and Instruction 2(1), 1985, 59–89쪽; 초록만 확인).
+30. [Catherine H. Crouch, Adam P. Fagen, J. Paul Callan, Eric Mazur, Classroom demonstrations: Learning tools or entertainment?](https://doi.org/10.1119/1.1707018) (American Journal of Physics 72(6), 2004, 835–838쪽).
+31. [Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı, Rei Mariman, Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) (PNAS 122(26), 2025, e2422633122; 확인본: [PMC12232635](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/)).
+32. [Rongxin Liu, Carter Zenke, Charlie Liu, Andrew Holmes, Patrick Thornton, David J. Malan, Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education](https://doi.org/10.1145/3626252.3630938) (SIGCSE 2024, 750–756쪽; 확인본: [저자 공개본](https://cs.harvard.edu/malan/publications/V1fp0567-liu.pdf)).
+33. [김태연, 대학 강의에 24시간 답해주는 'AI 조교' 도입… "학생과 교수 모두 만족"](https://www.hankookilbo.com/news/article/A2025060511500002280) (한국일보, 2025-06-05).
+34. [Fabrizio Dell'Acqua, Edward McFowland, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, Karim R. Lakhani, Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality](https://doi.org/10.1287/orsc.2025.21838) (Organization Science 37(2), 2026, 403–423쪽; 확인본: [2023년 작업 논문](https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf), Harvard Business School Working Paper 24-013).
+35. [Jade Hak, Nathaniel Lam Johnson, Matin Amoozadeh, Amin Alipour, Souti Chattopadhyay, Observing Without Doing: Pseudo-Apprenticeship Patterns in Student LLM Use](https://doi.org/10.1145/3769994.3770027) (Koli Calling '25, 2025; 확인본: [arXiv:2510.04986v1](https://arxiv.org/abs/2510.04986v1)).
+36. [Yangtian Zi, Luisa Li, Arjun Guha, Carolyn Jane Anderson, Molly Q Feldman, "I Would Have Written My Code Differently": Beginners Struggle to Understand LLM-Generated Code](https://doi.org/10.1145/3696630.3731663) (FSE Companion '25, 2025; 확인본: [arXiv:2504.19037v1](https://arxiv.org/abs/2504.19037v1)).
+37. [Namanyay Goel, AI is Creating a Generation of Illiterate Programmers](https://nmn.gl/blog/ai-illiterate-programmers) (게시: 2025-01-24; 확인: 2026-12-03).
+38. [미국 뉴욕 남부 연방지방법원, Mata v. Avianca, Inc., Opinion and Order on Sanctions](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0.pdf) (No. 22-cv-1461 (PKC), 2023-06-22; 678 F. Supp. 3d 443).
+39. [Raymond Lister, John Leaney, First year programming: let all the flowers bloom](https://web.archive.org/web/20170705113020/http://www.crpit.com/confpapers/CRPITV20Lister.pdf) (ACE 2003, CRPIT 20, 221–230쪽; 보관본).
+40. [Stephen H. Edwards, Using software testing to move students from trial-and-error to reflection-in-action](https://doi.org/10.1145/971300.971312) (SIGCSE '04, 2004, 26–30쪽; 확인본: [2004-06-11 보관본](https://web.archive.org/web/20040611052258/http://web-cat.cs.vt.edu:80/grader/p179-Edwards.pdf)).
+41. [Zhanna Kaufman, Yuriy Brun, Adithya Murali, Madeline Endres, Programmers Are Poor and Overconfident Judges of LLM-Generated Assertions](https://arxiv.org/abs/2607.08885v1) (arXiv:2607.08885v1, 게시: 2026-07-09, 사전 공개본).
+42. [Neil Perry, Megha Srivastava, Deepak Kumar, Dan Boneh, Do Users Write More Insecure Code with AI Assistants?](https://doi.org/10.1145/3576915.3623157) (CCS '23, 2023, 2785–2799쪽; 확인본: [arXiv:2211.03622v3](https://arxiv.org/abs/2211.03622v3)).
+43. [Dan Mihalopoulos, Syndicated content in Sun-Times special section included AI-generated misinformation](https://chicago.suntimes.com/news/2025/05/20/syndicated-content-sunday-print-sun-times-ai-misinformation) (Chicago Sun-Times, 2025-05-20; 확인: 2026-12-03).
+44. [Melissa Bell, Lessons (and an apology) from the Sun-Times CEO on that AI-generated book list](https://chicago.suntimes.com/opinion/2025/05/29/lessons-apology-from-sun-times-ceo-ai-generated-book-list) (Chicago Sun-Times, 2025-05-29; 확인: 2026-12-03).
+45. [William H. Kilpatrick, The Project Method](https://archive.org/details/sim_teachers-college-record_1918-09_19_4) (Teachers College Record 19(4), 1918, 319–335쪽).
+46. [Jeroen J. G. van Merriënboer, Strategies for programming instruction in high school: Program completion vs. program generation](https://doi.org/10.2190/4NK5-17L7-TWQV-1EHL) (Journal of Educational Computing Research 6(3), 1990, 265–285쪽; 초록만 확인).
+47. [Eric Wastl, Advent of Code: About](https://adventofcode.com/2025/about) (확인: 2026-12-03).
+48. [CodeCrafters, Philosophy](https://codecrafters.io/philosophy) (확인: 2026-12-03).
+49. [Minkyu Shin, Jin Kim, Bas van Opheusden, Thomas L. Griffiths, Superhuman artificial intelligence can improve human decision-making by increasing novelty](https://doi.org/10.1073/pnas.2214840120) (PNAS 120(12), 2023, e2214840120; 확인본: [PMC10041097](https://pmc.ncbi.nlm.nih.gov/articles/PMC10041097/), [보충 자료](https://pmc.ncbi.nlm.nih.gov/articles/instance/10041097/bin/pnas.2214840120.sapp.pdf)).
+50. [Minkyu Shin, Jin Kim, Minkyung Kim, Human Learning from Artificial Intelligence: Evidence from Human Go Players' Decisions after AlphaGo](https://escholarship.org/uc/item/6q05n7pz) (Proceedings of the Annual Meeting of the Cognitive Science Society 43, 2021, 1795–1801쪽).
+51. [Majeed Kazemitabaar, Oliver Huang, Sangho Suh, Austin Z. Henley, Tovi Grossman, Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning](https://doi.org/10.1145/3708359.3712104) (IUI '25, 2025, 695–714쪽; 확인본: [arXiv:2410.08922v1](https://arxiv.org/abs/2410.08922v1)).
+52. [Judy Hanwen Shen, Alex Tamkin, How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245v3) (arXiv:2601.20245v3, 게시: 2026-11-23, 사전 공개본).
+53. [Sebastian Maier, Moritz Gunzenhäuser, Jonas Schweisthal, Manuel Schneider, Stefan Feuerriegel, A meta-analysis of the effect of generative AI on productivity and learning in programming](https://arxiv.org/abs/2605.04779v1) (arXiv:2605.04779v1, 2026, 사전 공개본).
+54. [Anthropic, Introducing Claude for Education](https://www.anthropic.com/news/introducing-claude-for-education) (게시: 2025-04-02; 확인: 2026-12-05).
+55. [OpenAI, Introducing study mode in ChatGPT](https://openai.com/index/chatgpt-study-mode/) (게시: 2025-07-29; 확인: 2026-12-05; 모델 버전 미공개).
+56. [Google, Guided Learning in Gemini: From answers to understanding](https://blog.google/products-and-platforms/products/education/guided-learning/) (게시: 2025-08-06; 확인: 2026-12-05; 모델: Gemini 2.5(LearnLM 반영), 세부 버전 미공개).
+57. [OpenAI, Understanding AI and learning outcomes](https://openai.com/index/understanding-ai-and-learning-outcomes/) (게시: 2026-03-04; 확인: 2026-12-05; 예비 결과).
+58. [Anthropic, Output styles](https://code.claude.com/docs/en/output-styles) (Claude Code Docs; 확인: 2026-12-03; Claude Code 2.1.334).
+59. [Mark Liffiton, Brad Sheese, Jaromir Savelka, Paul Denny, CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes](https://doi.org/10.1145/3631802.3631830) (Koli Calling '23, 2023, 1–11쪽; 확인본: [arXiv:2308.06921](https://arxiv.org/abs/2308.06921)).
+60. [Majeed Kazemitabaar, Runlong Ye, Xiaoning Wang, Austin Z. Henley, Paul Denny, Michelle Craig, Tovi Grossman, CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs](https://doi.org/10.1145/3613904.3642773) (CHI '24, 2024, 1–20쪽; 확인본: [arXiv:2401.11314](https://arxiv.org/abs/2401.11314)).
+61. [Greg Kestin, Kelly Miller, Anna Klales, Timothy Milbourne, Gregorio Ponti, AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting](https://doi.org/10.1038/s41598-025-97652-6) (Scientific Reports 15, 2025, 17458; 온라인 게시: 2025-06-03).
+62. [Majeed Kazemitabaar, Justin Chow, Carl Ka To Ma, Barbara J. Ericson, David Weintrop, Tovi Grossman, Studying the effect of AI Code Generators on Supporting Novice Learners in Introductory Programming](https://doi.org/10.1145/3544548.3580919) (CHI '23, 2023, 1–23쪽; 확인본: [arXiv:2302.07427v1](https://arxiv.org/abs/2302.07427v1)).
+63. [Martín De Simone, Federico Tiberti, Maria Barron Rodriguez, Federico Manolio, Wuraola Mosuro, Eliot Jolomi Dikoru, From Chalkboards to Chatbots: Evaluating the Impact of Generative AI on Learning Outcomes in Nigeria](https://documents.worldbank.org/curated/en/099548105192529324) (World Bank Policy Research Working Paper 11125, 2025년 5월; 확인본: 2025년 12월 개정판).
