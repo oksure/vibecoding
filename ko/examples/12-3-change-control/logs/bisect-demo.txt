@@ -1,0 +1,8 @@
+$ node scripts/bisect-demo.mjs
+# 실행일: 2026-12-17, Windows 10
+git version 2.53.0.windows.2 / node v26.13.1
+정상 커밋 뒤에 쌓인 커밋: 1000개
+Bisecting: 499 revisions left to test after this (roughly 9 steps)
+[0d93bda6d496afd663b5cae0a111365c10a81b16] 변경 500
+검사를 돌린 횟수: 10번
+찾은 커밋: 변경 637 (깨뜨린 커밋: 변경 637)
