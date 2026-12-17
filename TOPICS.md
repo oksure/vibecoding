@@ -204,7 +204,7 @@
 | G9 | spec-driven development | `glossary/spec-driven-development.qmd` | 원종빈 | 초안 제출 |
 | G10 | subagent / 멀티에이전트 | `glossary/subagent.qmd` |  | 미배정 |
 | G11 | human-in-the-loop | `glossary/human-in-the-loop.qmd` |  | 미배정 |
-| G12 | hallucination | `glossary/hallucination.qmd` |  | 미배정 |
+| G12 | hallucination | `glossary/hallucination.qmd` | 박혜원 | 초안 제출 |
 | G13 | slop / workslop | `glossary/slop.qmd` |  | 미배정 |
 | G14 | slopsquatting | `glossary/slopsquatting.qmd` |  | 미배정 |
 | G15 | MCP (Model Context Protocol) | `glossary/mcp.qmd` |  | 미배정 |
