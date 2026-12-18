@@ -1,5 +1,5 @@
 <!-- authoritative-lang: ko -->
-<!-- 담당: 이형석. 집필 상태: 1차 초안 -->
+<!-- 담당: 이형석. 집필 상태: 2차 수정본 -->
 
 # §14.3 AI가 쓴 코드로 배우기 {#sec-learning-from-ai-code .unnumbered}
 
@@ -15,7 +15,7 @@
 
 그는 코드를 쓰기 어려워져도 검토는 잘할 수 있다고 덧붙였다([Andrej Karpathy, X 게시물](https://x.com/karpathy/status/2015883857489522876) (게시: 2026-01-26 UTC, 「Atrophy.」 단락)). 한 사람의 관찰이지만, 읽을 수 있다는 것과 쓸 수 있다는 것을 나눠 보아야 하는 이유를 보여 준다.
 
-이 꼭지는 AI가 써 준 코드를 받은 학습자가 무엇을 해야 배움이 남는지를 다룬다. 틀로는 교육 목표를 분류할 때 널리 쓰이는 블룸의 인지적 영역 분류를 쓴다. 저자는 교육의 역사를, 암송과 시험에서 프로젝트 수업까지 이 분류의 여섯 단계를 하나씩 훈련할 방법을 만들어 온 과정으로 읽는다. AI는 이 여섯 단계 어디에서든 학습자 대신 일할 수 있다. 그래서 AI가 쓴 코드로 배우려면 AI가 대신한 단계를 학습자가 일부러 다시 밟아야 한다는 것이 이 꼭지의 주장이다. 역사를 이렇게 읽는 것과 이 주장은 저자의 해석이다.
+이 꼭지는 AI가 써 준 코드를 받은 학습자가 무엇을 해야 배움이 남는지를 다룬다. 틀로는 교육 목표를 분류할 때 널리 쓰이는 블룸의 인지적 영역 분류를 쓴다. 저자는 교육의 역사를, 암송과 시험에서 프로젝트 수업까지 이 분류의 여섯 단계를 하나씩 훈련할 방법을 만들어 온 과정으로 읽는다. AI는 이 여섯 단계 어디에서든 학습자 대신 일할 수 있다. 그래서 AI가 쓴 코드로 배우려면 AI가 대신한 단계를 학습자가 일부러 다시 밟아야 한다는 것이 이 꼭지의 주장이다. 모든 코드에서 여섯 단계를 다 밟자는 뜻은 아니다. 어느 단계를 다시 밟을지는 학습 목표와 학습자의 수준에 따라 고르며, 고르는 기준은 [훈련의 비용과 남은 문제](#sec-learning-from-ai-code-limits)에서 다룬다. 역사를 이렇게 읽는 것과 이 주장은 저자의 해석이다.
 
 ::: {.callout-tip title="쉬운 말로: 블룸의 인지적 영역 여섯 단계"}
 블룸의 분류는 배운 사람이 무엇을 할 수 있게 되었는지를 단순한 일에서 복잡한 일 순으로 나눈 틀이다. 아래는 2001년 개정판의 여섯 단계를 이 꼭지의 예제에 맞춰 옮긴 것이다.
@@ -227,7 +227,7 @@ def top_words_mine(text: str, n: int = 5) -> list[tuple[str, int]]:
 핸드북은 지식 범주를 설명하며 존 듀이의 일화를 든다. 질문을 바꾸자 답이 나온 예이자, 그저 외워서 떠올리는 학습의 예다. 듀이가 "땅에 구멍을 파 내려가면 무엇이 나올까요?"라고 묻자 아무도 답하지 않았다. 교사가 "지구 중심의 상태는 어떻습니까?"라고 다시 묻자 학생들은 한목소리로 "화성 용융 상태"(Igneous fusion)라고 답했다. 핸드북은 시험만 훑어보아도 학교가 이런 기억과 회상에 엄청난 비중을 둔다는 것을 알 수 있다고 적었다(같은 책, 「Knowledge as a taxonomy category」, 28–30쪽). 46년 뒤 Krathwohl도 교육과정 목표와 시험 문항이 거의 언제나 알아보거나 떠올리기만 하면 되는 목표에 치우쳐 있었다고 정리했다(Krathwohl, 같은 글, 213쪽).
 :::
 
-저자는 교육의 역사를 이 여섯 단계를 하나씩 훈련할 방법을 만들어 온 과정으로 읽는다. 다음 표는 이 꼭지에서 다루는 주요 방법과 발견을 시간 순서로 놓은 것이다. 관련 단계는 저자의 해석이다.
+저자는 교육의 역사를 이 여섯 단계를 하나씩 훈련할 방법을 만들어 온 과정으로 읽는다. 이것은 지나고 나서 붙인 해석이다. 아래 표의 방법과 발견은 실제로는 저마다 다른 문제에서 나왔다. Stevens는 교사의 질문으로 수업의 효율을 재려 했고, Kilpatrick은 목적 있는 활동을 교육의 단위로 삼자고 했다. Sweller와 Cooper는 대수를 문제 풀이 대신 풀이 예제로 익히게 했고, Edwards는 학생이 시행착오 대신 테스트로 자기 코드를 돌아보게 하려 했다. Lister와 Leaney처럼 블룸의 분류에서 직접 출발한 제안은 일부다. 방법들이 단계 순서대로 나온 것도 아니어서, 창안에 가까운 프로젝트법은 1918년에 나왔다. 표는 이 꼭지에서 다루는 주요 방법과 발견을 시간 순서로 놓았고, 관련 단계는 저자의 해석이다.
 
 | 시기 | 방법 또는 발견 | 주로 관련된 단계 |
 |---|---|---|
@@ -253,7 +253,7 @@ def top_words_mine(text: str, n: int = 5) -> list[tuple[str, int]]:
 이 사다리의 모든 단계에 AI가 들어온 것은 최근이다. GitHub는 2021년 6월 29일 코드 제안 도구 Copilot의 기술 미리보기를 시작했다(§1.4). OpenAI가 2022년 11월 30일 ChatGPT를 공개한 글의 첫 예시는, 예상대로 동작하지 않는 코드를 붙여 넣고 고치는 법을 묻는 대화였다([OpenAI, ChatGPT: Optimizing Language Models for Dialogue](https://openai.com/index/chatgpt/) (게시: 2022-11-30; 확인본: [2022-11-30 보관본](https://web.archive.org/web/20221130180912/https://openai.com/blog/chatgpt/) 「Samples」 1/4)). 그 뒤로 학습자는 문법을 떠올리는 일부터 프로그램 전체를 만드는 일까지 어느 단계든 AI에게 맡길 수 있게 되었다.
 
 ::: {.callout-warning title="이 연표를 읽을 때"}
-방법들이 단계 순서대로 나온 것은 아니다. 창안에 가까운 프로젝트법은 1918년에 나왔다. 프로그래밍 활동을 블룸의 단계에 놓는 일도 합의가 어렵다. Whalley 등은 문항을 개정판 분류에 배정하기가 때로 어려웠다고 적으며, 코드를 따라가는 문항을 적용 단계의 실행(executing)으로 분류했다([Jacqueline L. Whalley 외, An Australasian study of reading and comprehension skills in novice programmers, using the Bloom and SOLO taxonomies](https://opus.lib.uts.edu.au/handle/10453/5050) (ACE 2006, CRPIT 52, 2006, 243–252쪽 중 244–245쪽)). Johnson과 Fuller는 1학년 과제의 단계를 두고 담당자와 분석자의 의견이 크게 갈렸다고 보고했다([Colin G. Johnson, Ursula Fuller, Is Bloom's taxonomy appropriate for computer science?](https://doi.org/10.1145/1315803.1315825) (Koli Calling 2006, 120–123쪽 중 121쪽; 확인본: [저자 공개본](https://kar.kent.ac.uk/14605/))). 이 꼭지는 Whalley 등을 따라 실행 결과를 예측하는 일을 적용에 놓았다.
+프로그래밍 활동을 블룸의 단계에 놓는 일은 합의가 어렵다. Whalley 등은 문항을 개정판 분류에 배정하기가 때로 어려웠다고 적으며, 코드를 따라가는 문항을 적용 단계의 실행(executing)으로 분류했다([Jacqueline L. Whalley 외, An Australasian study of reading and comprehension skills in novice programmers, using the Bloom and SOLO taxonomies](https://opus.lib.uts.edu.au/handle/10453/5050) (ACE 2006, CRPIT 52, 2006, 243–252쪽 중 244–245쪽)). Johnson과 Fuller는 1학년 과제의 단계를 두고 담당자와 분석자의 의견이 크게 갈렸다고 보고했다([Colin G. Johnson, Ursula Fuller, Is Bloom's taxonomy appropriate for computer science?](https://doi.org/10.1145/1315803.1315825) (Koli Calling 2006, 120–123쪽 중 121쪽; 확인본: [저자 공개본](https://kar.kent.ac.uk/14605/))). 이 꼭지는 Whalley 등을 따라 실행 결과를 예측하는 일을 적용에 놓았다.
 :::
 
 ## 단계별로 본 연구와 사례 {#sec-learning-from-ai-code-levels}
@@ -471,7 +471,7 @@ def average(scores):
 | `[-1, -1, 0]` | 약 −0.67 | −1 | 0 |
 | `[]` | 없음 | `ZeroDivisionError` | `ZeroDivisionError` |
 
-음수가 섞이면 `int()`가 소수점 아래를 0 쪽으로 버리는 탓에 두 함수가 다른 값을 낸다([Python Software Foundation, Built-in Functions](https://docs.python.org/3.13/library/functions.html#int) (Python 3.13, 「int」; 확인: 2026-12-03)). 어느 함수가 맞는지는 코드가 아니라 요구사항을 정하는 사람이 판단할 일이다. AI가 괄호 안에 적은 두 전제는 읽고 넘길 참고 사항이 아니라 그 판단에 필요한 검사 기준이다.
+평균이 음수가 되면 `int()`가 소수점 아래를 0 쪽으로 버리는 탓에 두 함수가 다른 값을 낼 수 있다. 점수에 음수가 섞여도 `[-1, 3]`처럼 평균이 양수이면 이 차이는 생기지 않는다([Python Software Foundation, Built-in Functions](https://docs.python.org/3.13/library/functions.html#int) (Python 3.13, 「int」; 확인: 2026-12-03)). 어느 함수가 맞는지는 코드가 아니라 요구사항을 정하는 사람이 판단할 일이다. AI가 괄호 안에 적은 두 전제는 읽고 넘길 참고 사항이 아니라 그 판단에 필요한 검사 기준이다.
 :::
 
 ::: {.callout-caution title="코드 밖에서: ChatGPT에게 판례가 진짜인지 물어본 변호사"}
@@ -588,7 +588,7 @@ Kestin 등은 2023년 가을 하버드대학교의 생명과학 전공자용 물
 
 ## 훈련의 비용과 남은 문제 {#sec-learning-from-ai-code-limits}
 
-단계를 되돌려 밟는 데는 시간이 든다. Kazemitabaar 등의 2025년 논문에 실린 두 번째 연구에서 훈련 과제를 마치는 데 Lead-and-Reveal은 Baseline보다 1.82배, Trace-and-Predict는 2.66배 오래 걸렸다(Kazemitabaar 등 2025, §6.4, §6.7). 마감이 있는 일에서 모든 코드에 여섯 단계를 밟기는 어렵다. 저자는 다음에 혼자 짜거나 고쳐야 할 코드, 처음 보는 개념이 들어 있는 코드부터 적용하기를 제안한다. 이 기준도 실험으로 확인한 것은 아니다.
+단계를 되돌려 밟는 데는 시간이 든다. Kazemitabaar 등의 2025년 논문에 실린 두 번째 연구에서 훈련 과제를 마치는 데 걸린 평균 시간은 Baseline 470.9, Lead-and-Reveal 857.4, Trace-and-Predict 1,251.2로, 각각 Baseline의 1.82배와 2.66배였다. 논문은 이 값에 단위를 적지 않았다. 첫 번째 연구처럼 초 단위로 읽으면 약 8분, 14분, 21분이고, 한 기법으로 훈련하는 데 Baseline보다 약 6분과 13분이 더 든 셈이다. 그만큼 시간을 더 들였지만 AI 없이 푼 사후 과제 점수는 세 기법 사이에 유의한 차이가 없었다(Kazemitabaar 등 2025, §4.4, §6.3, §6.4, §6.7). 마감이 있는 일에서 모든 코드에 여섯 단계를 밟기는 어렵다. 저자는 다음에 혼자 짜거나 고쳐야 할 코드, 처음 보는 개념이 들어 있는 코드부터 적용하기를 제안한다. 밟을 단계도 학습 목표와 학습자의 수준에 따라 고르기를 권한다. 다음에 혼자 짜야 하는 코드라면 기억과 창안을, 코드를 읽고 판정하는 일이 목표라면 이해와 평가를 먼저 밟는다. 문법이 아직 낯선 학습자에게는 기억 단계가 필요하지만, 그 언어에 익숙한 개발자는 처음 보는 개념이 든 부분만 다시 밟아도 된다. 도입부의 「배움이 빠지는 네 가지 모습」 가운데 자기에게 나타나는 모습도 다시 밟을 단계를 가리킨다. 이 기준들도 실험으로 확인한 것은 아니다.
 
 AI의 설명과 결과물이 틀릴 수 있다는 점도 남는다(§9.1). 이해 단계를 AI의 설명을 읽는 일로 줄이면, 설명을 적어 보기 전의 Rozenblit와 Keil의 참가자들처럼 안다고 착각하기 쉽다.
 
