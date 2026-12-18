@@ -17,9 +17,7 @@
 
 코딩 에이전트의 결과를 비교하려면 문제와 성공 기준을 먼저 정해 두어야 한다. 고정 평가셋은 여러 에이전트나 설정을 같은 과제와 채점 기준으로 평가하기 위한 자료이다. 결과를 비교할 때는 테스트뿐 아니라 사용한 도구와 실행 조건도 함께 기록한다.
 
-코드 수정의 성공 여부를 확인할 때는 두 질문을 구별한다. 보고된 오류가 해결되었는지를 보는 *확인 테스트*와, 원래 정상 동작하던 기능이 유지되는지를 보는 *회귀 테스트*이다.[^c104-istqb-reg] 10장의 실제 판정 결과는 Click 사례로 확인하지만, 이 절에서는 검사를 더하거나 빼면 
-
-점수가 어떻게 달라지는지 직접 보이기 위해 검사 목록을 마음대로 바꿀 수 있는 가상의 과제 관리 앱을 함께 쓴다. 과제 관리 앱이 오늘 마감인 미완료 과제를 ‘지연’으로 잘못 표시한다고 가정하자. 다음 표처럼 날짜와 완료 여부에 따른 기대 결과를 미리 정할 수 있다.
+코드 수정의 성공 여부를 확인할 때는 두 질문을 구별한다. 보고된 오류가 해결되었는지를 보는 *확인 테스트*와, 원래 정상 동작하던 기능이 유지되는지를 보는 *회귀 테스트*이다.[^c104-istqb-reg] 10장의 실제 판정 결과는 Click 사례로 확인하지만, 이 절에서는 검사를 더하거나 빼면 점수가 어떻게 달라지는지 직접 보이기 위해 검사 목록을 마음대로 바꿀 수 있는 가상의 과제 관리 앱을 함께 쓴다. 과제 관리 앱이 오늘 마감인 미완료 과제를 ‘지연’으로 잘못 표시한다고 가정하자. 다음 표처럼 날짜와 완료 여부에 따른 기대 결과를 미리 정할 수 있다.
 
 | 검사할 조건 | 기대 결과 | 검사 목적 |
 | --- | --- | --- |
@@ -40,14 +38,11 @@ SWE-bench는 실제 GitHub 이슈를 바탕으로 에이전트의 코드 수정 
 
 10장이 함께 쓰는 Click 이슈 #3487도 SWE-bench 과제와 같은 재료를 갖고 있다. 이슈 본문, 수정 직전 커밋, 공식 수정과 테스트다. 10.2절에서 에이전트가 `out = out or ""`를 `out = "" if out is None else out`으로 바꾼 뒤 같은 검사를 다시 실행한 결과를 두 묶음에 대응시키면 다음과 같다.[^c104-c102]
 
-: 두 후보 패치의 판정을 보여 주는 가상 결과. 패치 A는 위의 코드이고, 패치 B는 완료 표시를 깨뜨린 별도의 수정안으로 가정했다. {#tbl-c104-patch-ab}
-
 | 대응하는 묶음 | 10.2절에서 실행한 검사 | 수정 전 | 수정 후 |
 | --- | --- | --- | --- |
 | `FAIL_TO_PASS` | 빈 bytes와 빈 bytearray에 줄바꿈을 요청한 출력 검사 2개 | 실패 | 통과 |
 | `PASS_TO_PASS` | 나머지 출력 검사 16개 | 통과 | 통과 |
 | `PASS_TO_PASS` | 기존 `tests/test_utils.py` 76개 | 통과 | 통과 |
-
 
 : 10.2절의 패치 전후 실행 결과(2026-11-27)를 SWE-bench의 두 검사 묶음에 대응시킨 표. SWE-bench가 실제로 정한 검사 목록은 아니다. {#tbl-c104-click-grade}
 
@@ -74,7 +69,14 @@ SWE-bench 같은 공개 평가에서 높은 점수를 얻어도 실제 제품의
 
 새로운 과제는 개발 과정에서 반복해서 본 평가 문제와 구별한다. SWE-rebench는 새 소프트웨어 수정 과제를 수집하고, 이슈와 PR의 생성일을 모델 출시일과 대조하여 자료 노출 가능성을 살피는 방법을 제시한다. 다만 최근에 수집했다는 사실만으로 노출되지 않았다고 보장할 수는 없다.[^c104-rebench-new]
 
-평가 결과에는 과제와 판정 기준뿐 아니라 모델, 도구, 실행 조건과 반복 횟수를 함께 남긴다. 같은 시작 코드에서 에이전트 작업을 다시 수행하는 것과 이미 완성한 패치의 테스트만 다시 실행하는 것은 서로 다른 검증이다. 두 실행을 구별해야 공개 점수와 제품에서 확인한 결과를 올바르게 연결할 수 있다.
+평가 결과에는 과제와 판정 기준뿐 아니라 모델, 도구, 실행 조건과 반복 횟수를 함께 남긴다. 같은 시작 코드에서 에이전트 작업을 다시 수행하는 것과 이미 완성한 패치의 테스트만 다시 실행하는 것은 서로 다른 검증이다. 10.3절의 Click 실습이 앞의 경우에 해당한다. 공식 수정 직전 커밋에서 같은 이슈를 에이전트에게 세 번 맡겼고, 세 실행 모두 채점을 통과했지만 도구를 부른 횟수는 7번, 11번, 16번으로 달랐다.[^c104-c103-runs] 반면 채택한 패치 하나에 같은 테스트를 세 번 다시 돌리면 코드와 검사 환경이 같은 결과를 내는지만 확인할 수 있다. 결과를 기록할 때는 두 경우를 나누고, 각각 몇 번 실행했는지 함께 적는다. 두 실행을 구별해야 공개 점수와 제품에서 확인한 결과를 올바르게 연결할 수 있다.
+
+| 다시 실행한 것 | 예 | 확인하는 것 |
+| --- | --- | --- |
+| 에이전트 작업 | 수정 전 커밋에서 같은 이슈를 세 번 맡긴다 (10.3절, 3회) | 에이전트가 매번 요구사항을 충족하는 수정을 만드는가 |
+| 테스트 | 채택한 패치 하나에 같은 테스트를 세 번 실행한다 | 같은 코드와 검사 환경에서 결과가 반복되는가 |
+
+: 두 종류의 반복 실행. 첫 행은 10.3절의 실습이고, 둘째 행은 비교를 위한 예시다. {#tbl-c104-rerun}
 
 ## 평가셋 과적합을 줄이는 운영 {.unnumbered}
 
@@ -87,44 +89,46 @@ SWE-bench 같은 공개 평가에서 높은 점수를 얻어도 실제 제품의
 벤치마크 점수를 읽을 때도 같은 질문을 던진다. 과제 관리 앱에서 기존 기능 세 가지만 검사하면 수정 전 코드도 3/3을 받는다. 오늘 마감인 과제를 검사에 더하면 같은 코드가 3/4가 되고, 날짜 비교를 고친 수정을 적용하면 4/4가 된다. 앞의 두 숫자는 검사 범위가 다르고, 뒤의 두 숫자는 같은 검사에서 수정 전후가 다르다. 공개 점수로 후보 모델과 도구를 좁힌 뒤에는 제품의 요구사항과 과거 결함에서 만든 회귀 테스트, 그리고 설정을 고르는 데 쓰지 않은 과제로 다시 확인한다.
 
 
-[^c104-sim]: Susan Elliott Sim 외, Using Benchmarking to Advance Research: A Challenge to Software Engineering (ICSE 2003, 74~83쪽).
+[^c104-sim]: [Susan Elliott Sim 외, Using Benchmarking to Advance Research: A Challenge to Software Engineering](https://doi.org/10.1109/ICSE.2003.1201189) (ICSE 2003, 74~83쪽). 세 요소를 코딩 에이전트 평가에 대응시킨 마지막 문장은 이 절의 적용이다.
 
-[^c104-helm-box]: Percy Liang 외, Holistic Evaluation of Language Models (arXiv v2, 2023-10-01, 초록과 1절 그림 1).
+[^c104-helm-box]: [Percy Liang 외, Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110v2) (arXiv v2, 2023-10-01, 초록과 1절 그림 1).
 
-[^c104-c103]: 이홍창, 10.3절 에이전트의 행동을 추적하기, ‘다시 돌려 보기 어렵다’와 ‘기록으로 알 수 없는 것’.
+[^c104-c103]: [이홍창, 10.3절 에이전트의 행동을 추적하기](https://oksure.github.io/vibecoding/sections/10-3-agent-observability.html#sec-agent-observability), ‘다시 돌려 보기 어렵다’와 ‘기록으로 알 수 없는 것’.
 
 [^c104-c101]: [이한결, 10.1절 완료 조건과 테스트 설계](https://oksure.github.io/vibecoding/sections/10-1-acceptance-tests.html#sec-acceptance-tests), ‘빈 바이트열 하나로 보는 테스트 설계’, ‘함수 하나에서 디스크에 남은 파일까지’, ‘이 장이 Click 이슈 하나를 함께 쓰는 이유’.
 
-[^c104-humaneval]: Mark Chen 외, Evaluating Large Language Models Trained on Code (arXiv:2107.03374 v2, 2021, 2.2절, 4쪽).
+[^c104-humaneval]: [Mark Chen 외, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) (arXiv:2107.03374 v2, 2021, 2.2절, 4쪽).
 
-[^c104-swe-why]: Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (ICLR 2024, 초록과 1절).
+[^c104-swe-why]: [Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf) (ICLR 2024, 초록과 1절).
 
-[^c104-helm-std]: Percy Liang 외, Holistic Evaluation of Language Models (arXiv v2, 2023-10-01, 초록).
+[^c104-helm-std]: [Percy Liang 외, Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110v2) (arXiv v2, 2023-10-01, 초록). 17.9%와 96.0%는 HELM이 정한 핵심 시나리오를 기준으로 한 비율이다.
 
-[^c104-istqb-reg]: ISTQB, Certified Tester Foundation Level Syllabus v4.0.1 (2024-09-15, 2.2.3절, 30~31쪽).
+[^c104-istqb-reg]: [ISTQB, Certified Tester Foundation Level Syllabus v4.0.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf) (2024-09-15, 2.2.3절, 30~31쪽).
 
-[^c104-nist]: Paul E. Black 외, Guidelines on Minimum Standards for Developer Verification of Software (NISTIR 8397) (2021-10, 2.8절과 3.8절, 인쇄 8쪽과 16~17쪽).
+[^c104-nist]: [Paul E. Black 외, Guidelines on Minimum Standards for Developer Verification of Software (NISTIR 8397)](https://doi.org/10.6028/NIST.IR.8397) (2021-10, 2.8절과 3.8절, 인쇄 8쪽과 16~17쪽). 일반 소프트웨어 검증의 지침이며, 코딩 에이전트 평가에 연결한 부분은 이 절의 적용이다.
 
-[^c104-istqb-principle]: ISTQB, Certified Tester Foundation Level Syllabus v4.0.1 (1.3절의 첫 번째 원칙, 17쪽).
+[^c104-istqb-principle]: [ISTQB, Certified Tester Foundation Level Syllabus v4.0.1](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf) (1.3절의 첫 번째 원칙, 17쪽).
 
-[^c104-swe-task]: Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (ICLR 2024, 2.1~2.3절, 1~3쪽).
+[^c104-swe-task]: [Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf) (ICLR 2024, 2.1~2.3절, 1~3쪽).
 
-[^c104-swe-grade]: Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (ICLR 2024, 부록 A.3~A.4와 그림 8, 18~20쪽). 판정 조건은 SWE-bench, grading.py의 `get_resolution_status`에서도 확인했다(확인: 2026-11-15).
+[^c104-swe-grade]: [Carlos E. Jimenez 외, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf) (ICLR 2024, 부록 A.3~A.4와 그림 8, 18~20쪽). 판정 조건은 [SWE-bench, grading.py](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py)의 `get_resolution_status`에서도 확인했다(확인: 2026-11-15).
 
-[^c104-verified]: OpenAI, Introducing SWE-bench Verified (게시 2024-08-13, 수정 2025-02-24, ‘Our approach’). 과제 수는 SWE-bench, SWE-bench Verified에서 교차 확인했다(확인: 2026-11-15).
+[^c104-verified]: [OpenAI, Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) (게시 2024-08-13, 수정 2025-02-24, ‘Our approach’). 과제 수는 [SWE-bench, SWE-bench Verified](https://www.swebench.com/verified.html)에서 교차 확인했다(확인: 2026-11-15).
 
-[^c104-noise]: OpenAI, Separating Signal from Noise in Coding Evaluations (2026-07-08, ‘Failure modes’).
+[^c104-noise]: [OpenAI, Separating Signal from Noise in Coding Evaluations](https://openai.com/index/separating-signal-from-noise-coding-evaluations/) (2026-07-08, ‘Failure modes’).
 
-[^c104-rebench-challenge]: Ibragim Badertdinov 외, SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents (NeurIPS 2025 Datasets and Benchmarks Track, 3.1절, 6쪽).
+[^c104-rebench-challenge]: [Ibragim Badertdinov 외, SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents](https://papers.neurips.cc/paper_files/paper/2025/file/21bec6ace947b1b58967b945c8ac0f10-Paper-Datasets_and_Benchmarks_Track.pdf) (NeurIPS 2025 Datasets and Benchmarks Track, 3.1절, 6쪽).
 
-[^c104-random]: B. H. Bjarnason 외, On Randomness in Agentic Evals (ICLR 2026 Workshop on Agents in the Wild, arXiv v3 2026-03-25, 2.4.1절과 표 1, 4~5쪽). 
+[^c104-random]: [B. H. Bjarnason 외, On Randomness in Agentic Evals](https://arxiv.org/abs/2602.07150v3) (ICLR 2026 Workshop on Agents in the Wild, arXiv v3 2026-03-25, 2.4.1절과 표 1, 4~5쪽). 워크숍 논문이며 ICLR 본회의 논문과 구별한다.
 
-[^c104-rebench-new]: Ibragim Badertdinov 외, SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents (NeurIPS 2025 Datasets and Benchmarks Track, 3.2절 7쪽, 4절 9쪽).
+[^c104-rebench-new]: [Ibragim Badertdinov 외, SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents](https://papers.neurips.cc/paper_files/paper/2025/file/21bec6ace947b1b58967b945c8ac0f10-Paper-Datasets_and_Benchmarks_Track.pdf) (NeurIPS 2025 Datasets and Benchmarks Track, 3.2절 7쪽, 4절 9쪽).
 
-[^c104-dwork]: Cynthia Dwork 외, Generalization in Adaptive Data Analysis and Holdout Reuse (NIPS 2015).
+[^c104-dwork]: [Cynthia Dwork 외, Generalization in Adaptive Data Analysis and Holdout Reuse](https://papers.nips.cc/paper/5993-generalization-in-adaptive-data-analysis-and-holdout-reuse.pdf) (NIPS 2015, 초록과 1절, 1~2쪽). 코딩 에이전트를 실험한 논문은 아니며, 설정 선택에 연결한 부분은 이 절의 적용이다.
 
-[^c104-c102]: 김선진, 10.2절 에이전트와 함께 디버깅하기, ‘수정 이유와 실행 결과로 패치를 검토하기’와 패치 전후 실행 결과 표(2026-11-27 실행). 건너뛴 71개는 통과에 포함하지 않았다.
+[^c104-c102]: [김선진, 10.2절 에이전트와 함께 디버깅하기](https://oksure.github.io/vibecoding/sections/10-2-debugging-with-agents.html#sec-debugging-with-agents), ‘수정 이유와 실행 결과로 패치를 검토하기’와 패치 전후 실행 결과 표(2026-11-27 실행). 건너뛴 71개는 통과에 포함하지 않았다.
 
-[^c104-c92]: 장진우, 9.2절 너무 많이 고치는 에이전트, ‘테스트를 통과한 과잉 수정’과 ‘테스트가 통과했는데 정산이 틀린 이유’.
+[^c104-c92]: [장진우, 9.2절 너무 많이 고치는 에이전트](https://oksure.github.io/vibecoding/sections/09-2-over-editing-and-regressions.html#sec-over-editing-and-regressions), ‘테스트를 통과한 과잉 수정’과 ‘테스트가 통과했는데 정산이 틀린 이유’.
 
-[^c104-passk]: Mark Chen 외, Evaluating Large Language Models Trained on Code (arXiv:2107.03374 v2, 2021).
+[^c104-passk]: [Mark Chen 외, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) (arXiv:2107.03374 v2, 2021, 초록과 2.1절의 pass@k).
+
+[^c104-c103-runs]: [이홍창, 10.3절 에이전트의 행동을 추적하기](https://oksure.github.io/vibecoding/sections/10-3-agent-observability.html#sec-agent-observability), ‘기록 하나를 따라가 보기’의 Click #3487 3회 실행.
