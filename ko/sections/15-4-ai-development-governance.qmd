@@ -175,6 +175,6 @@ AI 사용 횟수만으로는 도입 효과를 알기 어렵다. 작업 시간과
 
 [13] Weber, K. (2023, October 17). ANZ targets 3,000 engineers to use GitHub Copilot. iTnews. https://www.itnews.com.au/news/anz-targets-3000-engineers-to-use-github-copilot-601195
 
-[14] 星屑の家 [Hoshikuzu no ie]. (2026, August 27). 信頼できるAIエージェントの作り方「pstack」 [How to build a trustworthy AI agent: pstack]. note. https://note.com/stardusthouse/n/nc04e104da49
+[14] 星屑の家 [Hoshikuzu no ie]. (2026, August 27). 信頼できるAIエージェントの作り方「pstack」 [How to build a trustworthy AI agent: pstack]. note. https://note.com/stardusthouse/n/nc04e104da490
 
 [15] Souppaya, M., Scarfone, K., & Dodson, D. (2022, February). Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities (NIST Special Publication 800-218). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-218
