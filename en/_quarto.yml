@@ -18,10 +18,10 @@ book:
     tools:
       - icon: globe
         text: "한국어판 (원문)"
-        href: "/vibecoding/"
+        href: "https://oksure.github.io/vibecoding/"
       - icon: file-pdf
         text: "Download PDF"
-        href: "/vibecoding/pdf/the-state-of-vibe-coding-en.pdf"
+        href: "https://oksure.github.io/vibecoding/pdf/the-state-of-vibe-coding-en.pdf"
   page-footer:
     left: "CC BY-SA 4.0 · SNU Special Topics in Data Science: Vibe Coding"
     right: "[GitHub](https://github.com/oksure/vibecoding)"
@@ -107,15 +107,15 @@ book:
         - sections/13-3-conways-law-and-ai-teams.qmd
     - part: "Chapter 14 · Learning Still Matters When AI Writes Code"
       chapters:
-        - sections/14-1-core-programming-skills.qmd
-        - sections/14-2-learning-from-ai-code.qmd
-        - sections/14-3-building-expertise.qmd
-        - sections/14-4-ai-in-education-and-assessment.qmd
+        - sections/14-1-ai-in-education-and-assessment.qmd
+        - sections/14-2-core-programming-skills.qmd
+        - sections/14-3-learning-from-ai-code.qmd
+        - sections/14-4-building-expertise.qmd
     - part: "Chapter 15 · How Work and Teams Are Changing"
       chapters:
         - sections/15-1-human-ai-workflow.qmd
-        - sections/15-2-measuring-ai-assisted-productivity.qmd
-        - sections/15-3-ai-adoption-playbook.qmd
+        - sections/15-2-ai-adoption-playbook.qmd
+        - sections/15-3-measuring-ai-assisted-productivity.qmd
         - sections/15-4-ai-development-governance.qmd
     - part: "Chapter 16 · How Agents Become a Team"
       chapters:
@@ -125,6 +125,7 @@ book:
         - sections/16-4-computer-use-agents.qmd
     - part: "Chapter 17 · Where Models and Tools Are Headed"
       chapters:
+        - sections/17-0-introduction.qmd
         - sections/17-1-future-model-landscape.qmd
         - sections/17-2-operating-open-weight-models.qmd
         - sections/17-3-future-development-environments.qmd

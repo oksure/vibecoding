@@ -1,0 +1,127 @@
+<!-- authoritative-lang: ko -->
+<!-- 담당: 김창현 -->
+<!-- [저자 확인 필요] 2026-12-06 14장 취합 PR을 위해 본문의 [@키] 인용을 「참고 자료」 목록의 서지와 URL을 그대로 옮긴 Markdown 링크로 바꿨다(이 책은 bib 파일을 쓰지 않는다). 저자 이름은 목록에 이니셜만 있어 성만 적었고, 그림 캡션 세 곳의 출처는 「성 연도」 꼴의 짧은 링크로 적었다. Mata v. Avianca는 목록에 URL이 없어, 같은 판결문(2023-06-22 제재 결정)을 인용한 §14.3의 CourtListener 링크를 본문과 목록에 옮겼다. 링크 제목과 위치를 확인한다. -->
+
+# §14.2 AI 시대에 남는 역량이란? {#sec-core-skills .unnumbered}
+
+어느 금요일 오후, 한 개발자가 AI 코딩 도우미로 만든 검색 기능을 올렸다. 코드 리뷰는 모두 통과했지만, 팀장이 반복문의 경계 조건 한 줄을 가리키며 왜 이렇게 썼느냐고 묻자 아무 대답도 하지 못한다. 같은 시각, 기획팀 신입은 AI의 도움을 받아 시장 분석 보고서를 반나절 만에 끝냈다. 문장은 매끄러웠고 도표도 그럴듯했지만, 3쪽의 성장률이 어디서 나온 숫자냐는 팀장의 질문에 그 역시 답을 하지 못한다.
+
+두 사람이 낸 결과물은 겉으로는 흠잡을 데 없지만, 정작 그것을 만들고도 설명하지 못한다. 앞선 장에서 살펴보았듯, 기업의 채용과 학교의 평가는 이미 이 빈자리를 확인하는 쪽으로 움직이고 있으며 결과물을 받는 데 그치지 않고 그 결과물을 직접 설명해 보라고 요구한다. 그렇다면 이들이 확인하려는 '이해'란 무엇이며, AI가 결과물을 대신 만들어 주는 시대에 사람은 무엇을 할 줄 알아야 할지 생각해본다.
+
+AI가 결과물을 대신 만들어 줄수록 문제를 나누고 결과를 판단하는 힘이 더 중요해지며, 그 판단은 결과물을 직접 읽고 이해해보려는 노력이 있어야 비로소 가능하다. 이 절에서는 AI가 사람의 업무 중 실제로 무엇을 대신했는지 확인하고, 사람에게 남는 일이 무엇인지 짚어 본다.
+
+## 무엇이 자동화되었고 무엇이 남았나 {#sec-core-skills-automated}
+
+AI가 어떤 일을 실제로 빠르게 해 주었고 어떤 일에서는 오히려 걸림돌이 되었는지, 관련 연구를 살펴보았다. 이 연구들에서는 AI가 주는 이득이 과제에 숨은 맥락이 얼마나 많은지에 따라 크게 달라졌고, 사람들은 그 이득을 실제와 다르게 착각했다는 점이 드러났다.
+
+AI의 효과는 코딩 과제의 환경에 따라서도 달랐다. GitHub과 Microsoft 등의 연구진이 2023년에 진행한 실험에서는 개발자들이 빈 프로젝트에 HTTP 서버를 처음부터 구현했다. AI 코딩 도우미를 사용한 참가자는 과제를 55.8% 더 빨리 끝냈고, 경력이 짧을수록 시간적 이득이 컸다([Peng 외, The impact of AI on developer productivity: Evidence from GitHub Copilot](https://arxiv.org/abs/2302.06590) (arXiv:2302.06590, 2023)). 2024년 Google 엔지니어 96명이 기업 수준의 과제를 수행한 무작위 실험에서도 과제 시간이 약 21% 줄어든 것으로 나타났다. (다만 연구진은 신뢰구간이 넓다는 점을 함께 밝혔다. [Paradis 외, How much does AI impact development speed? An enterprise-based randomized controlled trial](https://arxiv.org/abs/2410.12944) (arXiv:2410.12944, 2024)). 반면 2025년 METR의 무작위 실험에서는 다른 결과가 나왔다. 숙련 개발자 16명은 자신이 오랫동안 기여해 온 대형 오픈소스 저장소에서 실제 과제 246개를 처리했는데, AI를 쓰도록 배정된 참가자들은 과제를 끝내는 데 오히려 19% 더 오래 걸렸다([Becker 외, Measuring the impact of early-2025 AI on experienced open-source developer productivity](https://doi.org/10.48550/arXiv.2507.09089) (METR, arXiv:2507.09089, 2025)).
+
+코드 밖의 지식노동에서도 AI의 효과는 과제와 사람에 따라 달랐다. 대졸 전문직 453명에게 직무 관련 글쓰기 과제를 준 실험에서는 ChatGPT를 쓴 참가자들의 작성 시간이 40% 줄고, 평가자가 매긴 품질은 18% 높아졌다([Noy, Zhang, Experimental evidence on the productivity effects of generative artificial intelligence](https://doi.org/10.1126/science.adh2586) (Science 381(6654), 2023)). 다만 저자들도 밝혔듯, 과제에는 정확한 사실 확인이나 회사 목표 같은 맥락이 거의 포함되지 않았다. 고객 지원 상담원 5천여 명을 추적한 연구에서는 AI 도우미를 사용한 뒤 시간당 해결 건수가 평균 14% 늘었다. 증가 폭은 신입·저숙련 상담원에게서 34%로 가장 컸고, 숙련 상담원에게서는 거의 나타나지 않았다([Brynjolfsson 외, Generative AI at work](https://doi.org/10.3386/w31161) (NBER Working Paper No. 31161, 2023)).
+
+차이가 가장 뚜렷하게 나타난 연구는 보스턴컨설팅그룹(BCG) 컨설턴트 758명이 참여한 실험이다. 신제품 기획처럼 GPT-4가 잘 수행하는 과제에서는 이를 사용한 컨설턴트들이 일을 12.2% 더 많이 끝냈고, 약 25% 빨리 마쳤으며, 품질 평가도 훨씬 높았다. 반면 숫자 자료와 인터뷰 내용을 함께 살펴야 하는 경영 판단 과제에서는 AI 사용 집단의 정답률이 오히려 19%포인트 낮았다([Dell'Acqua 외, Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality](https://doi.org/10.1287/orsc.2025.21838) (Organization Science 37(2), 2026)). 과제의 겉보기 난이도만으로는 AI가 잘할지 가늠하기 어려웠다. 연구진은 과제에 따라 성능이 불규칙하게 달라지는 경계를 '들쭉날쭉한 기술 경계(jagged technological frontier)'라고 불렀다.
+
+![과제에 숨은 맥락에 따라 갈리는 AI의 이득. 왼쪽일수록 과제에 숨은 맥락이 적고 오른쪽일수록 많다. 맥락의 많고 적음은 각 연구의 과제 설명을 바탕으로 저자가 나누었으며, 연구마다 측정한 지표가 다르므로 수치를 서로 직접 비교하지는 않는다. 출처: [Peng 외 2023](https://arxiv.org/abs/2302.06590); [Noy, Zhang 2023](https://doi.org/10.1126/science.adh2586); [Paradis 외 2024](https://arxiv.org/abs/2410.12944); [Brynjolfsson 외 2023](https://doi.org/10.3386/w31161); [Dell'Acqua 외 2026](https://doi.org/10.1287/orsc.2025.21838); [Becker 외 2025](https://doi.org/10.48550/arXiv.2507.09089)](/images/14-2-fig-ai-gain-context.png){#fig-ai-gain-context fig-alt="여섯 연구를 과제에 숨은 맥락이 적은 것부터 많은 것 순으로 나란히 놓은 그림. Peng 외 2023은 빈 프로젝트에서 HTTP 서버를 구현해 55.8% 더 빨리 끝냈고, Noy와 Zhang 2023은 직무별 글쓰기에서 작성 시간이 40% 줄고 품질이 18% 올랐다. Paradis 외 2024는 Google 엔지니어 96명의 과제 시간이 약 21% 줄었고, Brynjolfsson 외 2023은 상담원 생산성이 평균 14%, 신입·저숙련 상담원은 34% 올랐다. Dell'Acqua 외 2026은 AI 능력 밖 과제에서 정답률이 19%포인트 낮았고, Becker 외 2025는 숙련자 16명이 19% 더 오래 걸렸다."}
+
+<!-- 그림으로 바꾸기 전의 표 (되돌릴 때 사용)
+| 연구 | 대상과 과제 | 결과 | 과제에 숨은 맥락 |
+|---|---|---|---|
+| @peng2023 | 개발자, 빈 프로젝트에 HTTP 서버 구현 | 55.8% 빨리 끝냄 | 적음 |
+| @noy2023 | 전문직 453명, 직무별 글쓰기 | 시간 40% 단축, 품질 18% 상승 | 적음 |
+| @paradis2024 | Google 엔지니어 96명, 기업 수준 과제 | 시간 약 21% 단축(신뢰구간 넓음) | 중간 |
+| @brynjolfsson2023 | 고객 지원 상담원 5천여 명, 실제 업무 | 생산성 평균 14%, 신입·저숙련 34% 상승 | 중간(숙련자에게는 효과 미미) |
+| @dellacqua2026 | BCG 컨설턴트 758명, 능력 경계 바깥 과제 | 정답률 19%포인트 하락 | 많음 |
+| @becker2025 | 숙련 개발자 16명, 오래 기여한 대형 저장소 | 19% 더 오래 걸림 | 많음 |
+
+: 과제에 숨은 맥락에 따라 갈리는 AI의 이득. 맥락의 많고 적음은 각 연구의 과제 설명을 바탕으로 저자가 나누었다. {#tbl-ai-gain-context}
+-->
+
+@fig-ai-gain-context 는 여섯 연구를 과제에 숨은 맥락이 적은 순서부터 많은 순서로 정리한 것이다. 문서에 드러나지 않는 규칙이나 오랜 시간 쌓인 설계 결정, 여러 자료를 대조해야 알 수 있는 사실이 많을수록 AI의 이득은 줄었고, 때로는 손해로 이어졌다. METR 연구진도 숙련자들이 느려진 이유 가운데 하나로 이런 숨은 맥락을 꼽았다([Becker 외, Measuring the impact of early-2025 AI on experienced open-source developer productivity](https://doi.org/10.48550/arXiv.2507.09089) (METR, arXiv:2507.09089, 2025)). 다만 여섯 연구를 하나의 축에 놓고 비교한 것은 이 책 저자들의 해석이다. 연구마다 수행 시기와 사용한 도구가 다르다는 점도 함께 고려해야 한다.
+
+::: {.callout-tip}
+## 연구 결과를 읽을 때 {#sec-core-skills-reading-results}
+
+"AI를 쓰면 몇 % 빨라진다"는 문장만으로는 알 수 있는 것이 거의 없다. 실험 결과는 과제와 참가자, 도구, 측정 시점에 따라 달라지기 때문이다. 수치가 엇갈리는 연구를 만나면 어느 쪽이 맞는지 따지기 전에 두 연구의 과제가 어떻게 달랐는지부터 살펴보자. 이 장에서 소개하는 연구들도 대부분 2022년부터 2025년 사이의 도구로 진행되었다.
+:::
+
+사람들이 느낀 속도와 실제로 걸린 시간 사이에도 차이가 있었다. METR 실험의 숙련 개발자들은 시작 전에 AI가 작업 시간을 24% 줄여 줄 것으로 예상했다. 실제로는 19% 더 오래 걸렸지만, 과제를 마친 뒤에도 참가자들은 약 20% 빨라졌다고 생각했다([Becker 외, Measuring the impact of early-2025 AI on experienced open-source developer productivity](https://doi.org/10.48550/arXiv.2507.09089) (METR, arXiv:2507.09089, 2025)). 결과물이 빨리 나오는 느낌만으로 실제 작업 시간이 줄었다고 판단하기는 어렵다. 시간을 따로 재어 보아야 그 차이를 알 수 있다(@fig-perceived-vs-actual).
+
+![METR 실험에서 숙련 개발자들이 예상하고 느낀 작업 시간 변화와 실제로 측정된 변화. 출처: [Becker 외 2025](https://doi.org/10.48550/arXiv.2507.09089)](/images/14-2-fig-perceived-vs-actual.png){#fig-perceived-vs-actual fig-alt="가로 막대그래프. 시작 전 예상은 작업 시간 24% 단축, 과제를 마친 뒤 체감은 20% 단축이었지만, 실제 측정값은 19% 증가였다."}
+
+이 결과들은 사람에게 남는 일이 무엇인지도 보여 준다. AI는 정해진 형식의 글을 쓰고, 익숙한 표현을 떠올리고, 빈 화면을 채우는 일을 대신할 수 있다. 사람은 무엇을 만들지 정하고, 결과가 제대로 나왔는지 판단해야 한다. 요구사항을 명세로 옮기는 구체적인 방법은 §3.4와 §6.1에서 다루므로, 여기서는 그 일을 해내는 데 필요한 역량을 살펴본다.
+
+## 문제를 나누고 구조를 지키기 {#sec-core-skills-decompose}
+
+무엇을 만들지 정하려면 먼저 큰 문제를 다룰 수 있는 작은 단위로 나누어야 한다. 이 소절에서는 문제를 나누는 습관이 학습자에게 무엇을 남기는지, AI와 함께 일할 때 그 습관이 어떻게 드러나는지 살펴본다. 연구에서 확인된 한 가지는 문제를 단계별로 나누어 본 학습자들이 이후 코드 수정 과제에서 더 잘했다는 점이다.
+
+문제를 작은 단위로 나누고, 반복되는 패턴을 찾고, 복잡한 세부를 덜어 내 핵심 구조를 파악하는 사고방식을 흔히 계산적 사고(computational thinking)라고 한다. 이 개념을 널리 알린 Jeannette Wing은 계산적 사고가 컴퓨터 과학자만의 기술이 아니라 누구나 갖춰야 할 기본기라고 주장했다([Wing, Computational thinking](https://doi.org/10.1145/1118178.1118215) (Communications of the ACM 49(3), 2006)). AI에게 여러 단계의 일을 맡길 때도 작업을 나누고 각 단계의 목표를 정해야 한다. 이런 점에서 Wing의 주장은 AI 시대에 더 현실적으로 다가온다.
+
+예를 들어, 같은 과제를 받은 두 학생이 있다고 하자. 한 학생은 AI에게 “게시판 만들어 줘”라는 한 문장만 입력하고, 다른 학생은 글 목록과 글쓰기, 글 수정을 차례로 나누어 요청하면서 단계마다 결과를 확인한다. 두 학생 모두 잘 구현된 게시판을 제출하겠지만, 다음 날 “게시글 작성자에게만 수정 권한을 주도록 코드를 업데이트하라”는 과제가 주어지면 차이가 드러날 것이다. 보고서도 마찬가지다. “시장 분석 보고서 써 줘”라고 통째로 맡긴 사람과 질문 정하기, 자료 수집, 수치 정리, 해석을 단계별로 나누어 맡긴 사람은 수정 요청을 받았을 때 어디를 고쳐야 할지 떠올리는 속도가 다를 것이다.
+
+실제 연구에서도 비슷한 경향이 관찰됐다. 10~17세 학습자 33명이 AI 코드 생성기를 활용해 프로그래밍을 배우는 과정을 살펴본 연구에서, 과제 전체를 한 번에 요청한 학습자들은 코드 작성 과제에서는 정답률이 가장 높았지만 이어진 코드 수정 과제에서는 가장 낮았다([Kazemitabaar 외, How novices use LLM-based code generators to solve CS1 coding tasks in a self-paced learning environment](https://doi.org/10.1145/3631802.3631806) (Koli Calling '23, 2023)). 대학 자료구조 수강생을 대상으로 한 두 차례의 후속 실험(82명, 42명)에서는 학습자가 단계마다 할 일을 먼저 설명한 뒤 AI가 만든 코드를 보게 하는 방식이 가장 효과적이었다([Kazemitabaar 외, Exploring the design space of cognitive engagement techniques with AI-generated code for enhanced learning](https://arxiv.org/abs/2410.08922) (IUI '25, 2025)). 이 방식을 일상적인 학습 습관으로 옮기는 방법은 [§14.3](14-3-learning-from-ai-code.qmd)에서 자세히 다룬다.
+
+지식노동에서도 비슷한 모습을 볼 수 있다. 앞서 소개한 BCG 실험에서 연구진은 AI를 잘 활용한 컨설턴트들의 작업 방식을 두 가지로 나누었다([Dell'Acqua 외, Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality](https://doi.org/10.2139/ssrn.4573321) (Harvard Business School Working Paper No. 24-013, 2023)). 한 유형은 일을 사람의 몫과 AI의 몫으로 나누어 각자가 잘하는 일을 맡기는 '켄타우로스(centaur)'형이었다. 다른 유형은 작업 내내 AI와 주고받으며 결과를 다듬는 '사이보그(cyborg)'형이었다. 방식은 달랐지만, 두 유형 모두 AI에게 맡길 일과 직접 할 일을 계속 구분했다.
+
+교육 현장에서도 문제를 나누는 능력을 평가하고 가르치려는 시도가 이어지고 있다. 입문 프로그래밍 강좌에서는 이 능력을 따로 평가하려는 연구가 있었고([Srinath 외, Assessing problem decomposition in CS1 for the GenAI era](https://arxiv.org/abs/2511.05764) (arXiv:2511.05764, 2025)), 코드를 직접 쓰는 대신 AI가 원하는 코드를 내놓도록 문제를 정확히 설명하는 '프롬프트 문제(Prompt Problems)'라는 연습 방식도 제안됐다([Denny 외, Prompt problems: A new programming exercise for the generative AI era](https://doi.org/10.1145/3626252.3630909) (SIGCSE 2024)). 다만 이런 방식이 실제 학습에 어떤 효과를 내는지는 더 살펴볼 필요가 있다. 평가 방식의 변화는 [§14.1](14-1-ai-in-education-and-assessment.qmd)에서 다룬다.
+
+문제를 나누는 것만으로는 충분하지 않다. 각각의 조각을 합쳤을 때도 전체 구조가 유지되는지 살펴야 한다. 업계 보고서는 이 부분에서 주의할 만한 흐름을 보여 준다. 2억 줄이 넘는 코드 변경 이력을 분석한 GitClear 보고서에 따르면, 2021년부터 2024년 사이 기존 코드를 옮기거나 정리한 줄의 비율은 25%에서 10% 아래로 떨어졌고, 복사해 붙인 줄의 비율은 8.3%에서 12.3%로 늘었다(@fig-gitclear-trend, [GitClear, AI copilot code quality: 2025 look back at 12 months of data](https://www.gitclear.com/ai_assistant_code_quality_2025_research) (게시: 2025-02)). 같은 시기 DORA의 2024년 설문 보고서에서는 AI 도입이 늘수록 코드 품질 평가는 다소 나아지는 반면 배포 안정성은 떨어지는 경향이 나타났다([Google Cloud DORA, Accelerate state of DevOps report 2024](https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report) (게시: 2024-10)). 이 자료만으로 AI가 이런 변화를 일으켰다고 단정할 수는 없다. 다만 개별 코드에 대한 평가와 시스템 전체의 안정성이 서로 다른 방향으로 움직일 수 있다는 점은 살펴볼 만하다. 그럴듯한 코드 조각이 쌓일수록 전체 구조를 확인하는 일도 중요해진다.
+
+![2021년과 2024년 사이 변경된 코드 줄의 구성 변화. 보고서는 2024년의 '옮기거나 정리한 줄' 비율을 '10% 미만'으로만 밝혀 빈 원으로 표시했다. 업계 보고서의 상관 자료이며, AI 도입이 원인이라는 뜻은 아니다. 출처: [GitClear 2025](https://www.gitclear.com/ai_assistant_code_quality_2025_research)](/images/14-2-fig-gitclear-trend.png){#fig-gitclear-trend fig-alt="두 선의 기울기 그래프. 기존 코드를 옮기거나 정리한 줄은 2021년 25%에서 2024년 10% 미만으로 떨어졌고, 복사해 붙인 줄은 8.3%에서 12.3%로 늘었다."}
+
+여기서 근거의 범위를 분명히 해 두자. "문제를 잘 나누는 사람이 더 좋은 결과물을 만든다"는 주장을 직접 뒷받침하는 연구는 아직 찾지 못했다. 현재 확인된 것은 더 제한적이다. 과제 전체를 한 번에 요청한 학생보다 단계별로 요청한 학생이 이후 코드 수정 과제에서 더 잘한 사례가 있었다.
+
+## 읽을 줄 알아야 판단할 수 있다 {#sec-core-skills-read}
+
+일을 나누어 맡기면 AI는 금세 빈칸을 채워 온다. 이제 사람이 할 일은 그 내용이 맞는지 가려내는 것이다. 이 소절에서는 판단의 밑바탕이 되는 '읽기'를 다룬다. 여기서 읽기는 결과물을 훑어보는 일이 아니다. 코드의 흐름을 한 줄씩 따라가 실행 결과와 대조하고, 문서의 주장을 근거와 맞춰 보는 일이다.
+
+먼저 정렬된 배열에서 값을 찾는 이진 탐색 코드를 한 조각 살펴보자.
+
+```python
+def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if arr[mid] < target:
+            lo = mid          # mid + 1이어야 한다
+        else:
+            hi = mid
+    return lo if arr and arr[lo] == target else -1
+```
+
+이 함수는 흔히 해 볼 만한 테스트 몇 가지를 통과한다. `[1, 3, 5, 7, 9]`에서 맨 앞 값 1을 찾으면 0을 돌려주고, 원소가 하나뿐인 `[7]`에서 7을 찾으면 0을 돌려준다. 빈 배열이나 배열에 없는 값 0을 입력해도 -1을 반환한다. 하지만 `[1, 3]`에서 3을 찾거나 `[1, 3, 5, 7, 9]`에서 5를 찾으면 반복문이 끝나지 않는다. `lo`와 `hi`가 인접하면 `mid`가 `lo`와 같아지고, 이때 `lo = mid`로는 탐색 범위가 줄어들지 않기 때문이다. 원소가 두 개인 배열을 손으로 따라가 보면 이유를 알 수 있다(@fig-binary-search-trace). 몇 가지 테스트를 통과했다는 사실만으로는 이러한 방식의 오류를 발견하기 어렵다.
+
+![`[1, 3]`에서 3을 찾을 때 원래 코드와 고친 코드의 실행 과정. 원래 코드는 `lo`와 `mid`가 같은 칸에 머물러 같은 상태를 되풀이하고, `lo = mid + 1`로 고친 코드는 한 번 만에 범위가 좁혀져 끝난다. 저자가 직접 실행해 확인했다.](/images/14-2-fig-binary-search-trace.png){#fig-binary-search-trace fig-alt="원소 1과 3이 든 배열 그림. 원래 코드는 1회차, 2회차, 3회차 모두 lo와 mid가 0번 칸, hi가 1번 칸에 머물며 범위가 줄지 않아 끝없이 반복한다. 고친 코드는 1회차에 lo가 1이 되어 lo와 hi가 같아지고, 반복을 끝낸 뒤 1을 돌려준다."}
+
+프로그래밍 교육 연구는 코드를 따라가며 실행 결과를 예측하는 능력을 오랫동안 살펴왔다. 여러 나라의 대학이 함께 수행한 2004년 연구에서는 초보 프로그래머 상당수가 짧은 코드의 실행 결과를 따라가는 데서부터 어려움을 겪었다([Lister 외, A multi-national study of reading and tracing skills in novice programmers](https://doi.org/10.1145/1044550.1041673) (ACM SIGCSE Bulletin 36(4), 2004)). 이후 연구들도 코드 추적과 설명 능력이 코드 작성 능력과 관련이 있다는 결과를 보고했다([Lopez 외, Relationships between reading, tracing and writing skills in introductory programming](https://doi.org/10.1145/1404520.1404531) (ICER '08, 2008); [Lister, Fidge, Teague, Further evidence of a relationship between explaining, tracing and writing skills in introductory programming](https://eprints.qut.edu.au/27653) (ITiCSE '09, 2009)). 다만 추적, 설명, 작성 능력이 일정한 순서로 발달하는지는 재현 연구마다 결과가 엇갈린다([Fowler 외, Reevaluating the relationship between explaining, tracing, and writing skills in CS1 in a replication study](https://doi.org/10.1080/08993408.2022.2079866) (Computer Science Education, 2022)).
+
+AI가 만든 결과물을 확인하지 않고 받아들이면 문제가 생길 수 있다. 2023년 보안 과제 실험에서 AI 도우미를 쓴 참가자들은 보안이 취약한 코드를 작성하고도 자기 코드가 안전하다고 믿는 경우가 더 많았다([Perry 외, Do users write more insecure code with AI assistants?](https://doi.org/10.1145/3576915.3623157) (CCS '23, 2023)). 이 실험은 2022년 모델로 진행되어 현재의 도구에 그대로 일반화하기는 어렵다. 다만 AI가 제안한 코드의 안전성을 사용자가 잘못 판단할 수 있음을 보여 준다. 2026년 Anthropic 연구진의 무작위 실험에서는 새 라이브러리를 AI와 함께 익힌 집단과 혼자 익힌 집단의 이해도를 비교했다. 두 집단의 점수 차이는 디버깅 문항에서 가장 컸고, 코드 읽기 문항에서 가장 작았다([Shen, Tamkin, How AI impacts skill formation](https://arxiv.org/abs/2601.20245) (arXiv:2601.20245, 2026)). 이 결과는 AI가 작성한 코드를 읽는 데 그치지 않고 오류를 직접 찾아 고치는 경험이 판단력을 기르는 데 도움이 될 가능성을 시사한다.
+
+코드 밖에서는 같은 문제가 더 큰 결과로 이어질 수 있다. 2023년 미국 뉴욕 남부 연방지방법원에서 다룬 Mata v. Avianca 사건에서 원고 측 변호사들은 ChatGPT가 제시한 판례를 인용해 서면을 제출했다. 그러나 인용한 판례들은 실제로 존재하지 않았다. 상대방이 판례를 찾을 수 없다고 지적한 뒤에도 변호사들은 잘못을 바로 인정하지 않았고, 법원은 변호사들과 소속 로펌에 5,000달러의 제재금을 부과했다([미국 뉴욕 남부 연방지방법원, Mata v. Avianca, Inc., Opinion and Order on Sanctions](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0.pdf) (678 F. Supp. 3d 443 (S.D.N.Y. 2023), 2023-06-22)). 판례 번호와 인용문은 그럴듯했지만, 실제 판례인지는 원문을 확인해야 알 수 있었다. 앞서 본 BCG 실험에서도 AI가 잘 수행하지 못하는 과제에서는 컨설턴트들의 정답률이 낮아졌다([Dell'Acqua 외, Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality](https://doi.org/10.1287/orsc.2025.21838) (Organization Science 37(2), 2026)). 분석을 자료와 대조하지 않으면 매끄러운 문장 뒤에 잘못된 결론이 숨어 있을 수 있다.
+
+지식노동자 319명이 실제로 AI를 사용한 사례 936건을 조사한 연구는 이런 현상의 배경을 보여 준다([Lee 외, The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers](https://doi.org/10.1145/3706598.3713778) (CHI '25, 2025)). AI를 더 신뢰하는 사람일수록 결과물을 검토하는 데 적은 노력을 들였고, 해당 업무를 혼자서도 해낼 자신이 있는 사람은 더 꼼꼼히 검토했다. 설문에 기반한 상관 분석이므로 인과관계를 확인할 수는 없다. 다만 연구진은 AI를 사용하면서 비판적 사고의 초점이 달라진다고 설명한다. 결과물을 직접 만드는 일에서 정보의 정확성을 확인하고, AI의 답을 자기 업무에 맞게 반영하며, 과제 전체를 책임지는 일로 옮겨 간다는 것이다. 이 세 가지를 해내려면 결과물을 읽고 이해할 수 있어야 한다.
+
+## 참고 자료 {.unnumbered}
+
+<!-- 본문에 처음 인용된 순서. 서지는 references-14-2.bib 기준이며, bib에서 '확인 필요'로 표시된 DOI·쪽수·권호는 비워 두었다 -->
+
+1. Peng, S., Kalliamvakou, E., Cihon, P., & Demirer, M. (2023). The impact of AI on developer productivity: Evidence from GitHub Copilot. *arXiv preprint* arXiv:2302.06590. <https://arxiv.org/abs/2302.06590>
+2. Paradis, E., Grey, K., Madison, Q., Nam, D., Macvean, A., Meimand, V., Zhang, N., Ferrari-Church, B., & Chandra, S. (2024). How much does AI impact development speed? An enterprise-based randomized controlled trial. *arXiv preprint* arXiv:2410.12944. <https://arxiv.org/abs/2410.12944>
+3. Becker, J., Rush, N., Barnes, E., & Rein, D. (2025). Measuring the impact of early-2025 AI on experienced open-source developer productivity. METR. *arXiv preprint* arXiv:2507.09089. <https://doi.org/10.48550/arXiv.2507.09089>
+4. Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. *Science, 381*(6654), 187–192. <https://doi.org/10.1126/science.adh2586>
+5. Brynjolfsson, E., Li, D., & Raymond, L. R. (2023). *Generative AI at work* (NBER Working Paper No. 31161). National Bureau of Economic Research. <https://doi.org/10.3386/w31161>
+6. Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. *Organization Science, 37*(2), 403–423. <https://doi.org/10.1287/orsc.2025.21838>
+7. Wing, J. M. (2006). Computational thinking. *Communications of the ACM, 49*(3), 33–35. <https://doi.org/10.1145/1118178.1118215>
+8. Kazemitabaar, M., Hou, X., Henley, A. Z., Ericson, B. J., Weintrop, D., & Grossman, T. (2023). How novices use LLM-based code generators to solve CS1 coding tasks in a self-paced learning environment. In *Proceedings of the 23rd Koli Calling International Conference on Computing Education Research* (Article 3, pp. 1–12). ACM. <https://doi.org/10.1145/3631802.3631806>
+9. Kazemitabaar, M., Huang, O., Suh, S., Henley, A. Z., & Grossman, T. (2025). Exploring the design space of cognitive engagement techniques with AI-generated code for enhanced learning. In *Proceedings of the 30th International Conference on Intelligent User Interfaces* (pp. 695–714). ACM. <https://arxiv.org/abs/2410.08922>
+10. Dell'Acqua, F., McFowland III, E., Mollick, E. R., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2023). *Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality* (Working Paper No. 24-013). Harvard Business School. <https://doi.org/10.2139/ssrn.4573321>
+11. Srinath, S., Vadaparty, A., Smith IV, D. H., Porter, L., & Zingaro, D. (2025). Assessing problem decomposition in CS1 for the GenAI era. *arXiv preprint* arXiv:2511.05764. <https://arxiv.org/abs/2511.05764>
+12. Denny, P., Leinonen, J., Prather, J., Luxton-Reilly, A., Amarouche, T., Becker, B. A., & Reeves, B. N. (2024). Prompt problems: A new programming exercise for the generative AI era. In *Proceedings of the 55th ACM Technical Symposium on Computer Science Education V. 1* (SIGCSE 2024). ACM. <https://doi.org/10.1145/3626252.3630909>
+13. GitClear. (2025, February). *AI copilot code quality: 2025 look back at 12 months of data*. <https://www.gitclear.com/ai_assistant_code_quality_2025_research>
+14. Google Cloud DORA. (2024, October). *Accelerate state of DevOps report 2024*. Google Cloud. <https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report>
+15. Lister, R., Adams, E. S., Fitzgerald, S., Fone, W., Hamer, J., Lindholm, M., McCartney, R., Moström, J. E., Sanders, K., Seppälä, O., Simon, B., & Thomas, L. (2004). A multi-national study of reading and tracing skills in novice programmers. *ACM SIGCSE Bulletin, 36*(4), 119–150. <https://doi.org/10.1145/1044550.1041673>
+16. Lopez, M., Whalley, J., Robbins, P., & Lister, R. (2008). Relationships between reading, tracing and writing skills in introductory programming. In *Proceedings of the Fourth International Workshop on Computing Education Research* (ICER '08, pp. 101–111). ACM. <https://doi.org/10.1145/1404520.1404531>
+17. Lister, R., Fidge, C. J., & Teague, D. (2009). Further evidence of a relationship between explaining, tracing and writing skills in introductory programming. In *Proceedings of the 14th Annual ACM SIGCSE Conference on Innovation and Technology in Computer Science Education* (ITiCSE '09, pp. 161–165). ACM. <https://eprints.qut.edu.au/27653>
+18. Fowler, M., Smith IV, D. H., Hassan, M., Poulsen, S., West, M., & Zilles, C. (2022). Reevaluating the relationship between explaining, tracing, and writing skills in CS1 in a replication study. *Computer Science Education*, 1–29. <https://doi.org/10.1080/08993408.2022.2079866>
+19. Perry, N., Srivastava, M., Kumar, D., & Boneh, D. (2023). Do users write more insecure code with AI assistants? In *Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security* (CCS '23, pp. 2785–2799). ACM. <https://doi.org/10.1145/3576915.3623157>
+20. Shen, J. H., & Tamkin, A. (2026). How AI impacts skill formation. *arXiv preprint* arXiv:2601.20245. <https://arxiv.org/abs/2601.20245>
+21. *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023) (Opinion and Order on Sanctions, No. 22-cv-1461, June 22, 2023). <https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0.pdf>
+22. Lee, H.-P. (H.), Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., & Wilson, N. (2025). The impact of generative AI on critical thinking: Self-reported reductions in cognitive effort and confidence effects from a survey of knowledge workers. In *Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems* (CHI '25). ACM. <https://doi.org/10.1145/3706598.3713778>

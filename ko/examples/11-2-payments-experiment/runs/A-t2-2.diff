@@ -1,0 +1,57 @@
+diff a/payments.py b/payments.py
+--- a/payments.py	2026-11-30 03:49:42
++++ b/payments.py	2026-11-30 03:51:13
+@@ -1,12 +1,21 @@
+-"""결제 처리. 결제 수단마다 수수료가 다르다."""
++"""결제 처리. 결제 수단마다 수수료가 다르다.
+ 
++단, 결제 금액이 FREE_FEE_THRESHOLD 이상이면 결제 수단과 관계없이 수수료는 0원이다.
++"""
+ 
++FREE_FEE_THRESHOLD = 50_000
++
++
+ def fee(method: str, amount: int) -> int:
+     if method == "card":
+-        return amount * 3 // 100
++        f = amount * 3 // 100
+     elif method == "kakao":
+-        return amount * 25 // 1000
+-    raise ValueError(f"지원하지 않는 결제 수단: {method}")
++        f = amount * 25 // 1000
++    else:
++        raise ValueError(f"지원하지 않는 결제 수단: {method}")
++    if amount >= FREE_FEE_THRESHOLD:
++        return 0
++    return f
+ 
+ 
+ def checkout(method: str, amount: int) -> dict:
+diff a/test_payments.py b/test_payments.py
+--- a/test_payments.py	2026-11-30 03:49:42
++++ b/test_payments.py	2026-11-30 03:51:19
+@@ -13,6 +13,24 @@
+         with self.assertRaises(ValueError):
+             checkout("cash", 10000)
+ 
++    def test_free_fee_at_threshold(self):
++        for method in ("card", "kakao"):
++            r = checkout(method, 50000)
++            self.assertEqual(r["fee"], 0)
++            self.assertEqual(r["total"], 50000)
++
++    def test_free_fee_above_threshold(self):
++        for method in ("card", "kakao"):
++            self.assertEqual(checkout(method, 120000)["total"], 120000)
++
++    def test_fee_just_below_threshold(self):
++        self.assertEqual(checkout("card", 49999)["fee"], 1499)
++        self.assertEqual(checkout("kakao", 49999)["fee"], 1249)
++
++    def test_unknown_above_threshold(self):
++        with self.assertRaises(ValueError):
++            checkout("cash", 50000)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

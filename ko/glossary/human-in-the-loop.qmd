@@ -2,15 +2,10 @@
 
 ## 휴먼 인 더 루프 (human-in-the-loop) {#gl-human-in-the-loop}
 
-자동화된 시스템의 실행 과정에 사람의 확인이나 개입 지점을 명시적으로 두는 설계를 가리키는 말이다. AI 코딩 에이전트 맥락에서는 파일 수정, 명령 실행, 배포처럼 되돌리기 어려운 행동 전에 사람의 승인을 받도록 하는 장치를 뜻한다.
+자동으로 돌아가는 작업 흐름 안에 사람이 확인하거나 결정하는 지점을 미리 정해 두는 설계를 가리키는 말이다. 줄여서 HITL이라고도 쓴다. AI 코딩 에이전트에서는 파일 수정, 명령 실행, 배포처럼 되돌리기 어려운 행동 앞에서 작업을 멈추고 사람의 승인을 기다리는 장치를 뜻한다. 예를 들어 에이전트가 원격 저장소에 코드를 올리기 전에 실행할 명령을 보여 주고, 사람이 허락해야 다음 단계로 넘어간다.
 
-AI 코딩 이전부터 자동화·제어 시스템 분야에서 쓰이던 일반 용어이며, 정확한 최초 유래는 확인이 필요하다.
+제어 시스템의 피드백 루프 안에 사람을 둔다는 표현은 1960년대 항공우주 분야 기술 문헌에서 이미 쓰였다. NASA가 펴낸 우주 발사체 비행 제어 설계 보고서는 한 권을 "Man in the loop"로 따로 두고, 발사체의 제어 루프 안에 사람을 넣는 방법을 다뤘다([R. M. Smith, Analysis and design of space vehicle flight control systems. Volume X: Man in the loop](https://ntrs.nasa.gov/citations/19670020803) (NASA CR-829, 게시: 1967-07)). 사람이 개입하는 정도를 단계로 나눈 예로 Human Rights Watch의 2012년 보고서가 있다. 이 보고서는 자율 무기를 사람이 명령해야만 움직이는 경우(human-in-the-loop), 사람이 지켜보다가 멈출 수 있는 경우(human-on-the-loop), 사람의 개입 없이 움직이는 경우(human-out-of-the-loop)로 나눴다([Human Rights Watch, Losing Humanity: The Case against Killer Robots](https://www.hrw.org/report/2012/11/19/losing-humanity/case-against-killer-robots) (게시: 2012-11-19)). 코딩 에이전트에 옮기면 행동마다 승인을 받는 방식이 첫째에, 실행 기록을 보다가 필요할 때 멈추는 방식이 둘째에 가깝다.
 
-코딩 에이전트 도구에서는 권한 프롬프트, 계획 모드(plan mode), 변경 사항 승인 UI 등의 형태로 구현된다. §5.6에서 다루는 위임의 한계선 논의와 직결된다.
+코딩 에이전트 도구는 이 장치를 권한 설정으로 제공한다. Claude Code의 기본 모드는 대부분의 파일 수정, 셸 명령, 네트워크 요청 전에 사람에게 묻고, 자동 모드(auto mode)에서는 사람 대신 분류 모델이 행동을 검토한다([Anthropic, Configure permissions](https://code.claude.com/docs/en/permissions) (확인: 2026-12-17; Claude Code 문서 기준)). 여러 단계를 잇는 워크플로 도구에서는 승인 지점을 흐름의 한 단계로 둔다. LangGraph의 interrupt는 그래프 실행을 정해 둔 지점에서 멈추고 상태를 저장한 뒤, 사람의 입력을 받아 이어서 실행한다([LangChain, Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) (확인: 2026-12-17)).
 
-::: {.callout-note collapse="true"}
-## 확장 포인터
-- 자동화·제어 분야에서 이 용어가 쓰인 최초 문헌 확인
-- 코딩 에이전트별 human-in-the-loop 구현 방식(승인 UI, plan mode 등) 비교
-- §5.6(언제 멈추고 직접 읽어야 하는가)과의 관계 정리
-:::
+본문에서는 §6.4가 작업 흐름 안에서 사람이 개입할 지점을 정하는 방법을, §12.3이 사람의 승인을 코드 병합의 조건으로 거는 방법을, §16.3과 §16.4가 상시형 에이전트와 화면을 조작하는 에이전트에서 사람이 결정할 지점을 다룬다.

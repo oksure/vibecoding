@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1120" viewBox="0 0 1200 1120" role="img" aria-labelledby="title desc">
+<title id="title">입력 표기가 바뀌면 어느 코드가 바뀔까?</title>
+<desc id="desc">A는 원본 행을 집계와 보고서에 넘겨 두 소스 파일을 바꾼다. B는 입력 모듈에서 공통 기록으로 변환하므로 입력 소스 하나만 바꾼다. 두 설계 모두 입력, 집계, 보고서 세 모듈이다.</desc>
+<rect width="1200" height="1120" fill="#fff"/>
+<text x="48" y="62.6" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="36" font-weight="700" text-anchor="start" fill="#182b3d">입력 표기가 바뀌면 어느 코드가 바뀔까?</text>
+<rect x="48" y="96" width="1104" height="115" rx="14" fill="#f1f5f9" stroke="#d7e0e8" stroke-width="2"/>
+<text x="70" y="135.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#182b3d">같은 주문 기록, 달라진 CSV 표기</text>
+<text x="70" y="177.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#182b3d">열 이름: product_id, order_date  →  sku, ordered_at</text>
+<text x="70" y="202.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#182b3d">날짜: 2026-11-01  →  2026/11/01</text>
+<rect x="48" y="246" width="1104" height="353" rx="14" fill="#f8fafc" stroke="#d7e0e8" stroke-width="2"/>
+<text x="72" y="291.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#182b3d">A  원본 행을 그대로 전달</text>
+<rect x="85" y="370" width="245" height="98" rx="14" fill="#fff" stroke="#234d6a" stroke-width="2"/>
+<text x="207.5" y="406.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">입력</text>
+<text x="207.5" y="439.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">order_source.py</text>
+<rect x="263" y="352" width="62" height="31" rx="6" fill="#234d6a" stroke="#234d6a" stroke-width="1"/>
+<text x="294" y="374.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">유지</text>
+<rect x="390" y="358" width="350" height="128" rx="14" fill="#eaf3fa" stroke="#9eb9ce" stroke-width="2"/>
+<text x="565.0" y="391.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#182b3d">원본 CSV 행</text>
+<text x="565.0" y="431.6" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#182b3d">sku: &quot;0007&quot;</text>
+<text x="565.0" y="467.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">ordered_at: &quot;2026/11/01&quot;</text>
+<rect x="865" y="324" width="245" height="98" rx="14" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
+<text x="987.5" y="360.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">월별 집계</text>
+<text x="987.5" y="393.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">monthly.py</text>
+<rect x="1043" y="306" width="62" height="31" rx="6" fill="#a52b2b" stroke="#a52b2b" stroke-width="1"/>
+<text x="1074" y="328.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">수정</text>
+<rect x="865" y="454" width="245" height="98" rx="14" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
+<text x="987.5" y="490.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">보고서</text>
+<text x="987.5" y="523.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">report.py</text>
+<rect x="1043" y="436" width="62" height="31" rx="6" fill="#a52b2b" stroke="#a52b2b" stroke-width="1"/>
+<text x="1074" y="458.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">수정</text>
+<polyline points="330,419 385,419" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="385.0,419.0 374.2,424.2 374.2,413.8" fill="#63788c"/>
+<polyline points="740,422 795,422 795,373 860,373" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="860.0,373.0 849.2,378.2 849.2,367.8" fill="#63788c"/>
+<polyline points="795,422 795,503 860,503" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="860.0,503.0 849.2,508.2 849.2,497.8" fill="#63788c"/>
+<text x="415" y="585.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#182b3d">원본 형식을 아는 집계와 보고서 2개 수정</text>
+<rect x="48" y="633" width="1104" height="353" rx="14" fill="#f8fafc" stroke="#d7e0e8" stroke-width="2"/>
+<text x="72" y="678.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#182b3d">B  입력에서 공통 기록으로 변환</text>
+<rect x="85" y="757" width="245" height="98" rx="14" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
+<text x="207.5" y="793.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">입력</text>
+<text x="207.5" y="826.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">order_source.py</text>
+<rect x="263" y="739" width="62" height="31" rx="6" fill="#a52b2b" stroke="#a52b2b" stroke-width="1"/>
+<text x="294" y="761.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">수정</text>
+<rect x="390" y="745" width="350" height="128" rx="14" fill="#eaf3fa" stroke="#9eb9ce" stroke-width="2"/>
+<text x="565.0" y="778.4" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#182b3d">공통 주문 기록</text>
+<text x="565.0" y="818.5" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#182b3d">상품 코드: &quot;0007&quot;</text>
+<text x="565.0" y="854.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">주문일: 연월일을 담은 날짜값</text>
+<rect x="865" y="711" width="245" height="98" rx="14" fill="#fff" stroke="#234d6a" stroke-width="2"/>
+<text x="987.5" y="747.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">월별 집계</text>
+<text x="987.5" y="780.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">monthly.py</text>
+<rect x="1043" y="693" width="62" height="31" rx="6" fill="#234d6a" stroke="#234d6a" stroke-width="1"/>
+<text x="1074" y="715.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">유지</text>
+<rect x="865" y="841" width="245" height="98" rx="14" fill="#fff" stroke="#234d6a" stroke-width="2"/>
+<text x="987.5" y="877.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#182b3d">보고서</text>
+<text x="987.5" y="910.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#182b3d">report.py</text>
+<rect x="1043" y="823" width="62" height="31" rx="6" fill="#234d6a" stroke="#234d6a" stroke-width="1"/>
+<text x="1074" y="845.1" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">유지</text>
+<polyline points="330,806 385,806" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="385.0,806.0 374.2,811.2 374.2,800.8" fill="#63788c"/>
+<polyline points="740,809 795,809 795,760 860,760" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="860.0,760.0 849.2,765.2 849.2,754.8" fill="#63788c"/>
+<polyline points="795,809 795,890 860,890" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="860.0,890.0 849.2,895.2 849.2,884.8" fill="#63788c"/>
+<text x="85" y="917.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#182b3d">원본 열과 날짜 표기를</text>
+<text x="85" y="946.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#182b3d">입력 모듈에서 해석</text>
+<text x="415" y="972.2" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#182b3d">입력 소스 1개 수정 / 집계와 보고서 유지</text>
+<rect x="48" y="1024" width="30" height="29" rx="5" fill="#fff4f1" stroke="#a52b2b" stroke-width="4"/>
+<text x="93" y="1045.7" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#182b3d">붉은 테두리와 ‘수정’: 이번 변경에서 바뀐 소스</text>
+<polyline points="50,1081 105,1081" fill="none" stroke="#63788c" stroke-width="3" stroke-linejoin="round"/><polygon points="105.0,1081.0 94.2,1086.2 94.2,1075.8" fill="#63788c"/>
+<text x="120" y="1088.8" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#182b3d">화살표: 주문 기록의 흐름   |   두 설계 모두 입력, 집계, 보고서 세 모듈</text>
+</svg>

@@ -2,15 +2,10 @@
 
 ## 서브에이전트 (subagent / 멀티에이전트) {#gl-subagent}
 
-메인 에이전트가 특정 작업을 별도의 독립된 에이전트 인스턴스에 위임하는 구조, 또는 그렇게 위임받아 실행되는 개별 에이전트를 가리키는 말이다. 위임받은 서브에이전트는 자신의 컨텍스트 창과 도구 접근 범위를 따로 가지며, 작업을 마치면 결과만 메인 에이전트에 반환하는 방식이 일반적이다. 여러 서브에이전트를 동시에 또는 순차로 조율하는 구조를 멀티에이전트 시스템이라 부른다.
+서브에이전트(subagent)는 메인 에이전트에게서 일의 일부를 넘겨받아 따로 처리하고 결과만 돌려주는 에이전트다. 메인 에이전트(main agent)는 사용자와 대화하며 전체 일을 이끄는 에이전트를 말한다. 서브에이전트는 메인 에이전트의 대화가 들어 있지 않은 새 컨텍스트 윈도에서 일을 시작하고, 쓸 수 있는 도구와 권한도 따로 받을 수 있다. 예를 들어 코드베이스 조사만 맡긴 서브에이전트에게는 파일을 고치는 도구를 주지 않고, 찾은 내용의 요약만 돌려받는다. 이렇게 에이전트 여럿이 일을 나눠 맡는 구조 전체를 멀티에이전트 시스템(multi-agent system)이라고 한다.
 
-용어의 정확한 유래는 확인이 필요하다.
+여러 에이전트가 함께 일하는 시스템은 대규모 언어 모델이 나오기 전부터 인공지능의 한 연구 분야였다. Stone과 Veloso는 멀티에이전트 시스템을 분산 인공지능의 하위 분야로 소개하고, 독립된 여러 에이전트의 행동을 다루는 분야라고 설명했다([Peter Stone과 Manuela Veloso, Multiagent Systems: A Survey from a Machine Learning Perspective](https://doi.org/10.1023/A:1008942012299) (Autonomous Robots 8권 3호, 2000)). Claude Code는 2025년 7월 24일 배포한 1.0.60 판에서 사용자가 서브에이전트를 직접 만드는 기능을 추가했다([Anthropic, Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (1.0.60 절; 배포일은 npm 배포 기록 기준)).
 
-컨텍스트 창을 아끼면서 작업을 병렬화하는 수단으로 여러 코딩 에이전트 도구가 이 구조를 채택하고 있다. §8.2에서 다루는 에이전트 해부학의 구성 요소 중 하나다.
+나누면 결과가 좋아지는지를 두고는 엇갈린 사례가 함께 나와 있다. Anthropic은 리더 에이전트 하나와 병렬 서브에이전트로 만든 조사 시스템이 내부 평가에서 단일 에이전트보다 90.2% 높은 성능을 냈지만, 토큰은 일반 채팅의 약 15배를 썼다고 밝혔다([Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) (게시: 2025-06-13)). 하루 앞서 Cognition의 Walden Yan은 서브에이전트들이 서로의 결정을 모른 채 일하면 결과가 어긋난다며 멀티에이전트 구조를 피하라고 주장했다([Walden Yan, Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) (게시: 2025-06-12)). Anthropic은 2026년 10월 글에서 여러 기업 사례를 비교해 보니, 필요한 지식을 스킬로 갖춘 에이전트 하나가 서브에이전트 구조보다 품질이 좋은 경우가 많았고 비용과 지연도 적었다고 정리했다. 같은 글은 컨텍스트가 길어져 성능이 떨어질 때나 여러 일을 깨끗한 컨텍스트에서 병렬로 처리해야 할 때는 서브에이전트가 여전히 쓸모 있다고 보았다([Anthropic, Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (게시: 2026-10-22)).
 
-::: {.callout-note collapse="true"}
-## 확장 포인터
-- 서브에이전트 개념을 처음 제품화한 도구와 시점 확인
-- 서브에이전트 간 컨텍스트 격리 방식이 도구마다 어떻게 다른지 비교
-- §8.2(코딩 에이전트의 해부학)와 정의 정합성 확인
-:::
+본문에서는 §13.3이 사람과 에이전트의 역할을 나누는 방식이 시스템 구조에 남기는 흔적을, §16.1이 서브에이전트에게 일을 맡기고 결과를 돌려받는 방법을, §16.2가 여러 에이전트를 하나의 작업 흐름으로 잇는 설계를 다룬다.

@@ -29,6 +29,8 @@ authoritative-lang: ko
 
 {{< include glossary/spec-driven-development.qmd >}}
 
+{{< include glossary/agile.qmd >}}
+
 {{< include glossary/subagent.qmd >}}
 
 {{< include glossary/human-in-the-loop.qmd >}}

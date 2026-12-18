@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img" aria-labelledby="title desc" lang="ko">
+<title id="title">식별자 이름을 가렸을 때 LLM의 클래스 의도 요약 정확도 변화</title>
+<desc id="desc">ClassEval 벤치마크에서 원본 코드와 식별자 이름을 무의미한 기호로 바꾼 난독화 코드의 클래스 요약 정확도를 네 모델에서 비교한 가로 막대그래프다. DeepSeek V3는 87.7%에서 76.7%로, Qwen3-Coder 480B는 87.2%에서 72.1%로, Llama 4 Maverick은 86.2%에서 66.4%로, GPT-4o는 87.3%에서 58.7%로 모두 하락했다.</desc>
+<rect width="760" height="400" fill="#ffffff"/>
+
+<!-- 범례 -->
+<rect x="200" y="22" width="16" height="16" rx="3" fill="#234d6a"/>
+<text x="223" y="35" font-size="14" font-weight="600" fill="#182b3d" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">원본 코드 (의미 있는 이름)</text>
+<rect x="424" y="22" width="16" height="16" rx="3" fill="#a52b2b"/>
+<text x="447" y="35" font-size="14" font-weight="600" fill="#182b3d" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">이름을 가린 코드 (구문과 동작 동일)</text>
+
+<!-- 눈금선 (x=200 ~ 680, 폭 480px = 100%) -->
+<g stroke="#e2e8f0" stroke-width="1">
+  <line x1="200" y1="58" x2="200" y2="336"/>
+  <line x1="296" y1="58" x2="296" y2="336"/>
+  <line x1="392" y1="58" x2="392" y2="336"/>
+  <line x1="488" y1="58" x2="488" y2="336"/>
+  <line x1="584" y1="58" x2="584" y2="336"/>
+  <line x1="680" y1="58" x2="680" y2="336"/>
+</g>
+<line x1="200" y1="58" x2="200" y2="336" stroke="#182b3d" stroke-width="1.5"/>
+<line x1="200" y1="336" x2="680" y2="336" stroke="#182b3d" stroke-width="1.5"/>
+
+<!-- 가로축 눈금 텍스트 -->
+<g font-size="13" fill="#475569" text-anchor="middle" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">
+  <text x="200" y="356">0%</text>
+  <text x="296" y="356">20%</text>
+  <text x="392" y="356">40%</text>
+  <text x="488" y="356">60%</text>
+  <text x="584" y="356">80%</text>
+  <text x="680" y="356">100%</text>
+</g>
+<text x="440" y="384" font-size="14" font-weight="600" fill="#182b3d" text-anchor="middle" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">ClassEval 클래스 요약 정확도 (%)</text>
+
+<!-- 1. DeepSeek V3: 87.7% (421.0px) -> 76.7% (368.2px) -->
+<text x="186" y="96" font-size="14" font-weight="700" fill="#182b3d" text-anchor="end" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">DeepSeek V3</text>
+<rect x="200" y="72" width="421.0" height="20" rx="3" fill="#234d6a"/>
+<text x="627" y="87" font-size="13" font-weight="600" fill="#234d6a" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">87.7%</text>
+<rect x="200" y="96" width="368.2" height="20" rx="3" fill="#a52b2b"/>
+<text x="574" y="111" font-size="13" font-weight="700" fill="#a52b2b" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">76.7% (-11.0%p)</text>
+
+<!-- 2. Qwen3-Coder 480B: 87.2% (418.6px) -> 72.1% (346.1px) -->
+<text x="186" y="164" font-size="14" font-weight="700" fill="#182b3d" text-anchor="end" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">Qwen3-Coder 480B</text>
+<rect x="200" y="140" width="418.6" height="20" rx="3" fill="#234d6a"/>
+<text x="625" y="155" font-size="13" font-weight="600" fill="#234d6a" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">87.2%</text>
+<rect x="200" y="164" width="346.1" height="20" rx="3" fill="#a52b2b"/>
+<text x="552" y="179" font-size="13" font-weight="700" fill="#a52b2b" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">72.1% (-15.1%p)</text>
+
+<!-- 3. Llama 4 Maverick: 86.2% (413.8px) -> 66.4% (318.7px) -->
+<text x="186" y="232" font-size="14" font-weight="700" fill="#182b3d" text-anchor="end" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">Llama 4 Maverick</text>
+<rect x="200" y="208" width="413.8" height="20" rx="3" fill="#234d6a"/>
+<text x="620" y="223" font-size="13" font-weight="600" fill="#234d6a" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">86.2%</text>
+<rect x="200" y="232" width="318.7" height="20" rx="3" fill="#a52b2b"/>
+<text x="525" y="247" font-size="13" font-weight="700" fill="#a52b2b" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">66.4% (-19.8%p)</text>
+
+<!-- 4. GPT-4o: 87.3% (419.0px) -> 58.7% (281.8px) -->
+<text x="186" y="300" font-size="14" font-weight="700" fill="#182b3d" text-anchor="end" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">GPT-4o</text>
+<rect x="200" y="276" width="419.0" height="20" rx="3" fill="#234d6a"/>
+<text x="625" y="291" font-size="13" font-weight="600" fill="#234d6a" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">87.3%</text>
+<rect x="200" y="300" width="281.8" height="20" rx="3" fill="#a52b2b"/>
+<text x="488" y="315" font-size="13" font-weight="700" fill="#a52b2b" font-family="Malgun Gothic,Apple SD Gothic Neo,Noto Sans CJK KR,sans-serif">58.7% (-28.6%p)</text>
+</svg>

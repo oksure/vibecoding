@@ -1,0 +1,71 @@
+% Build in a temporary directory with Tectonic and Noto Sans CJK KR.
+% tectonic 10-1-testing-diagrams.tex
+% pdftocairo -svg -f 1 -l 1 10-1-testing-diagrams.pdf 10-1-input-combinations.svg
+% pdftocairo -svg -f 2 -l 2 10-1-testing-diagrams.pdf 10-1-test-pyramid.svg
+\documentclass[tikz,border=4bp]{standalone}
+\usepackage{fontspec}
+\setmainfont{Noto Sans CJK KR}
+\setmonofont{Noto Sans Mono CJK KR}[Ligatures=NoCommon]
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{192D39}
+\definecolor{rule}{HTML}{637783}
+\definecolor{pass}{HTML}{365E4F}
+\definecolor{passbg}{HTML}{EDF5F1}
+\definecolor{alert}{HTML}{86421E}
+\definecolor{alertbg}{HTML}{FCF1E7}
+\definecolor{soft}{HTML}{F4F7F8}
+\definecolor{mid}{HTML}{DFEAF0}
+\definecolor{base}{HTML}{C3D9E3}
+\tikzset{
+  book/.style={x=1bp,y=-1bp,text=ink,line join=round,
+    every node/.style={inner sep=0pt,font=\fontsize{17}{22}\selectfont}},
+  cell/.style={draw=pass,fill=passbg,rounded corners=4bp,line width=1bp},
+  leader/.style={draw=rule,line width=1bp}
+}
+
+% A tick and a dashed border distinguish the cases in monochrome, too.
+\newcommand{\tested}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[cell] (0,0) rectangle (184,56);
+    \draw[pass,line width=2.4bp,line cap=round] (17,28) -- (22,33) -- (32,22);
+    \node[pass] at (56,27) {통과};
+    \node at (129,28) {\texttt{#3}};
+  \end{scope}%
+}
+\begin{document}
+\begin{tikzpicture}[book]
+  \fill[white] (0,0) rectangle (514,162);
+  \node at (61,15) {\bfseries 바이트열 입력};
+  \node at (222,15) {\bfseries 줄바꿈 없음};
+  \node at (416,15) {\bfseries 줄바꿈 요청};
+  \node at (61,63) {\texttt{b"X"}};
+  \node at (61,128) {\texttt{b""}};
+  \tested{130}{35}{b"X"}
+  \tested{324}{35}{b"X\textbackslash n"}
+  \tested{130}{100}{b""}
+  \draw[cell,alert,fill=alertbg,line width=1.7bp,dash pattern=on 6bp off 3bp]
+    (324,100) rectangle (508,156);
+  \node[alert] at (416,116) {\bfseries 처음에 빠진 조합};
+  \node[alert] at (416,139) {\texttt{TypeError}};
+\end{tikzpicture}
+
+\begin{tikzpicture}[book]
+  \fill[white] (0,-4) rectangle (510,182);
+  \draw[rule,fill=soft,line width=1.2bp] (139,0) -- (79,80) -- (199,80) -- cycle;
+  \draw[rule,fill=mid,line width=1.2bp] (76,84) -- (202,84) -- (236,129) -- (42,129) -- cycle;
+  \draw[rule,fill=base,line width=1.2bp] (39,133) -- (239,133) -- (273,178) -- (5,178) -- cycle;
+  \node at (139,56) {\bfseries 시스템};
+  \node at (139,106) {\bfseries 통합};
+  \node at (139,155) {\bfseries 단위};
+  \foreach \start/\level in {181/56,219/106,256/155}{
+    \draw[leader] (\start,\level) -- (281,\level);
+    \fill[rule] (\start,\level) circle (2.5bp);
+  }
+  \node[anchor=west] at (290,56) {별도 프로세스로 명령 실행};
+  \node[anchor=west] at (290,106) {\texttt{CliRunner}로 파일 쓰기 확인};
+  \node[anchor=west] at (290,155) {\texttt{BytesIO}로 함수 출력 확인};
+  \draw[leader,-{Stealth[length=7bp,width=6bp]}] (22,102) -- (22,21);
+  \node[anchor=west,align=left] at (33,47) {시험 범위\\넓어짐};
+\end{tikzpicture}
+\end{document}
