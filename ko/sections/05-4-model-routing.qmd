@@ -23,6 +23,8 @@
 
 이러한 문제의식에서 출발하여 많은 관심을 받고 있는 것이 모델 라우팅(model routing)이다 [[1]](https://arxiv.org/abs/2603.04445). 모델 라우팅은 사용자의 요청을 처리하는 데 가장 적합한 모델을 선택하여 할당하는 방식을 의미한다. 어떤 모델에 작업을 할당해야 하는가에 대한 결정은 생성 전(pre-generation)과 생성 후(post-generation)에 이루어질 수 있다. 생성 전에 적합한 모델이 무엇인지 결정하는 경우 사용자의 입력을 바로 AI 모델이 처리하도록 하는 것이 아니라, 사용자의 입력과 질의의 특성에 기반해 가장 적합한 모델에 작업을 할당하는 방식이다. 생성 후에 적합한 모델이 무엇인지 결정하는 것은 캐스케이딩(Cascading)이라고 하며, 모델 라우팅을 설명할 때 함께 자주 등장하는 접근이다. 캐스케이딩은 먼저 작고 빠른 모델로 작업을 수행한 다음 품질 평가를 기반으로 초기 작업 결과가 불충분하다고 판단될 때 더 크고 복잡한 작업을 처리할 수 있는 모델로 순차적으로 상향 조정하여 작업을 처리하는 전략으로, 라우팅과 적절한 모델이 무엇인가에 관한 결정 시점이 다르지만 최적의 모델에 작업을 할당하고자 하는 동일한 목적을 가지고 있다. 생성 전과 생성 후의 두 가지 접근은 상호배타적인 것이 아니며, 두 가지 시점을 결합하여 사용할 수도 있다 [[1]](https://arxiv.org/abs/2603.04445).
 
+예를 들어 온라인 쇼핑몰에 배송 조회 문의와 택배 분실 문의가 들어왔다고 가정해 보자. 생성 전 방식은 분류기가 문의를 먼저 읽고 배송 조회는 작은 모델에, 택배 분실은 고성능 모델에 할당한다. 반면 생성 후 방식은 두 문의 모두 작은 모델이 먼저 답한 다음, 품질 평가를 통과하지 못한 택배 분실 문의만 고성능 모델이 처리하는 방식이다.
+
 ## 모델 라우팅의 패러다임
 
 먼저 모델 라우팅과 관련하여 Moslem과 Kelleher는 모델 라우팅 전략을 (1) 난이도 기반 라우팅, (2) 인간 선호 기반 라우팅, (3) 클러스터링 기반 라우팅, (4) 강화 학습 라우팅, (5) 불확실성 기반 라우팅, (6) 캐스케이딩이라는 6가지 유형의 패러다임으로 구분하였다 [[1]](https://arxiv.org/abs/2603.04445). 각 유형이 어떤 방식을 취하는지는 Moslem과 Kelleher의 문헌을 참고하라.
@@ -52,6 +54,7 @@
 
 * Claude Code (본 실습은 유료 구독 환경에서 이루어진다.)
 * Claude API (max와 ultra 요금제의 경우 월간 API 크레딧이 무료 제공된다.)
+* OpenAI API (폴백 전략을 실습할 때 OpenAI 모델을 호출하기 위해 필요하다.)
 * OpenRouter API (본 실습을 위해서는 API 크레딧 충전이 필요하다.)
 
 본 실습에서 Claude 구독과 API 키 발급과 관련된 내용은 다루지 않는다. 유튜브나 다른 참고 자료를 활용하고, 사용하고 있는 AI 서비스를 활용하여 절차와 방법을 확인할 수도 있다.
@@ -66,7 +69,9 @@
 
 ![OpenRouter BYOK에서 Anthropic API 키를 등록하는 화면](images/05-4-model-routing/03-byok-key-settings.png){#fig-byok-key-settings fig-alt="OpenRouter BYOK의 Anthropic 키 등록 화면. Name 칸에는 Claude가 입력되어 있고 API Key 값은 가려져 있다. Zero data retention은 Use OpenRouter's default, Data region은 Global이 선택되어 있다."}
 
-등록할 AI 서비스를 선택한 후에는 Name, API key를 입력하고 Zero data retention, Data region 등의 설정은 이미지와 같이 선택한다. 여기까지 완료했다면 기본적인 세팅은 완료되었다.
+등록할 AI 서비스를 선택한 후에는 Name, API key를 입력하고 Zero data retention, Data region 등의 설정은 이미지와 같이 선택한다.
+
+Anthropic의 API 키를 등록했다면 OpenAI도 동일하게 적용한다. 제공업체 목록에서 OpenAI를 선택하고, 같은 방법으로 OpenAI의 API 키를 등록한다. 이는 추후 Claude 모델의 호출이 실패했을 때 OpenAI 모델이 작업을 대신 처리하는 폴백 전략을 실습하기 위함이다. BYOK-only routing을 활성화하면 API 키를 등록한 AI 서비스의 모델만 사용할 수 있으므로, OpenAI의 키를 등록하지 않으면 폴백 전략과 이미지 생성 실습에서 OpenAI 모델을 호출할 수 없다. 여기까지 완료했다면 기본적인 세팅은 완료되었다.
 
 ### Auto Router로 라우팅하기
 
@@ -119,17 +124,19 @@ OpenRouter가 선택할 수 있는 모델은 anthropic/claude-haiku-5.5, anthrop
 
 프롬프트를 입력하니 다음과 같은 출력 결과를 제공받았다.
 
-| 민원 구분 | 분류 결과 | 모델 / 추론 수준 |
-| :---- | :---- | :---- |
-| 배송 현황 조회 | tracking | Claude Sonnet 5.5 / low |
-| 배송지 변경 | address_change | Claude Haiku 5.5 / medium |
-| 택배 분실 사고 접수 | lost_parcel | Claude Opus 5.5 / high |
-| 이미지 생성 | image_generation | GPT-5.4 Image 2 / high |
-| 분류 호출 4회 | | Claude Haiku 5.5 |
+| 민원 구분 | 모델 / 추론 수준 |
+| :---- | :---- |
+| 배송 현황 조회 | Claude Sonnet 5.5 / low |
+| 배송지 변경 | Claude Haiku 5.5 / medium |
+| 택배 분실 사고 접수 | Claude Opus 5.5 / high |
+| 이미지 생성 | GPT-5.4 Image 2 / high |
+| 분류 호출 4회 | Claude Haiku 5.5 |
 
 : 직접 정한 기준으로 만든 라우터의 실행 결과 {#tbl-custom-router-result}
 
-기준표를 제공했을 때 배송 현황 조회는 Sonnet, 배송지 변경은 Haiku, 택배 분실 사고 접수는 Opus, 이미지 생성은 GPT-5.4 Image 2로 할당하는 결과를 확인할 수 있다. 이러한 방식을 활용하여 나만의 라우터를 만들 수 있다.
+표의 ‘분류 호출 4회’는 각 요청이 어떤 유형에 해당하는지 판단하기 위해 Claude Haiku 5.5를 네 번 호출했다는 의미이다.
+
+기준표를 제공했을 때 배송 현황 조회는 Sonnet, 배송지 변경은 Haiku, 택배 분실 사고 접수는 Opus, 이미지 생성은 GPT-5.4 Image 2로 할당하는 결과를 확인할 수 있다. 이러한 방식을 활용하여 나만의 라우터를 만들 수 있다. 만약 고객이 배송 현황을 확인하면서 배송지도 함께 바꿔 달라고 요청한다면 어떻게 될까? 이 경우 배송 현황 조회는 Sonnet에, 배송지 변경은 Haiku에 각각 요청한 다음, 두 결과를 종합하여 하나의 답변으로 제시하도록 라우터를 만들 수 있다.
 
 ### 서버 오류에 대비한 폴백
 
@@ -152,9 +159,24 @@ OpenRouter가 선택할 수 있는 모델은 anthropic/claude-haiku-5.5, anthrop
 
 : 서버 오류 시뮬레이션 결과 {#tbl-fallback-result}
 
+실제로 어떤 모델이 답했는지는 OpenRouter가 반환하는 응답의 `model` 값으로 확인할 수 있다. OpenRouter는 최종적으로 요청을 처리한 모델의 이름을 `model`에 담아 반환하며, 비용도 그 모델을 기준으로 계산한다 [[5]](https://openrouter.ai/docs/guides/routing/model-fallbacks). 배송지 변경 민원을 Claude Haiku 5.5에 요청했으나 서버 오류로 GPT-6.1 Terra가 대신 답한 경우, 응답은 다음과 같은 구조를 가진다.
+
+```text
+{
+  "id": "gen-...",
+  "object": "response",
+  "model": "openai/gpt-6.1-terra",
+  "status": "completed",
+  "output": [ ... ]
+}
+```
+
+위 내용은 구조를 설명하기 위해 일부 항목만 남긴 예시이며, 실제 실행 기록은 아니다. 요청한 모델은 `anthropic/claude-haiku-5.5`인데 응답의 `model` 값은 `openai/gpt-6.1-terra`이므로, 폴백이 적용되어 OpenAI 모델이 답했음을 알 수 있다. 반대로 `model` 값이 Claude Haiku 5.5를 가리킨다면 원래 모델이 답한 것이다. Claude Code에 “민원마다 요청한 모델과 응답의 `model` 값을 함께 출력해 줘”라고 요청하면 두 모델을 나란히 확인할 수 있다.
+
 ## 참고문헌
 
 - [1] [Yasmin Moslem, John D. Kelleher, Dynamic Model Routing and Cascading for Efficient LLM Inference: A Survey](https://openreview.net/forum?id=ypRg1TvQaM) (Transactions on Machine Learning Research, 2026; 프리프린트: <https://arxiv.org/abs/2603.04445>).
 - [2] [Yongliang Shen 외, HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face](https://proceedings.neurips.cc/paper_files/paper/2023/hash/77c33e6a367922d003ff102ffb92b658-Abstract-Conference.html) (NeurIPS 2023, 36권 38154–38180쪽; 프리프린트: <https://arxiv.org/abs/2303.17580>).
 - [3] [OpenRouter, Auto Router](https://openrouter.ai/docs/guides/routing/routers/auto-router) (확인: 2026-11-22).
 - [4] [OpenRouter, BYOK](https://openrouter.ai/docs/guides/overview/auth/byok) (확인: 2026-11-22).
+- [5] [OpenRouter, Model Fallbacks](https://openrouter.ai/docs/guides/routing/model-fallbacks) (확인: 2026-12-18).
